@@ -5,9 +5,11 @@ import useScroll from "@/lib/use-scroll"
 import { cx } from "@/lib/utils"
 import { RiCloseLine, RiMenuLine } from "@remixicon/react"
 import Link from "next/link"
-import React from "react"
+import { useRouter } from "next/navigation"
+import React, { useState } from "react"
 import { DatabaseLogo } from "../../../public/DatabaseLogo"
 import { Button } from "../Button"
+import { Searchbar } from "../Searchbar"
 
 export function Navigation() {
   const scrolled = useScroll(15)
@@ -27,13 +29,26 @@ export function Navigation() {
     }
   }, [])
 
+  const [searchTerm, setSearchTerm] = useState<string>("")
+  const router = useRouter()
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(event.target.value)
+  }
+
+  const handleSearchSubmit = () => {
+    if (searchTerm.trim()) {
+      router.push(`https://app.proclogic.be/free/search/${encodeURIComponent(searchTerm)}`)
+    }
+  }
+
   return (
     <header
       className={cx(
-        "fixed inset-x-3 top-4 z-50 mx-auto flex max-w-6xl transform-gpu animate-slide-down-fade justify-center overflow-hidden rounded-xl border border-transparent px-3 py-3 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1.03)] will-change-transform",
-        open === true ? "h-52" : "h-16",
+        "fixed inset-x-3 top-4 z-50 mx-auto flex max-w-6xl transform-gpu animate-slide-down-fade justify-center overflow-hidden rounded-xl border border-transparent px-3 py-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1.03)] will-change-transform",
+        open === true ? "h-58" : "h-16",
         scrolled || open === true
-          ? "backdrop-blur-nav max-w-3xl border-gray-100 bg-white/80 shadow-xl shadow-black/5 dark:border-white/15 dark:bg-black/70"
+          ? "backdrop-blur-nav max-w-5xl border-gray-100 bg-white/80 shadow-xl shadow-black/5 dark:border-white/15 dark:bg-black/70"
           : "bg-white/0 dark:bg-gray-950/0",
       )}
     >
@@ -57,19 +72,35 @@ export function Navigation() {
               >
                 Pricing
               </Link>
-              <Link
-                className="px-2 py-1 text-gray-900 dark:text-gray-50"
-                href={siteConfig.baseLinks.changelog}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  handleSearchSubmit()
+                }}
+                className=" max-w-md mx-auto w-full"
               >
-                Changelog
-              </Link>
+                <Searchbar
+                  type="search"
+                  placeholder="Zoek aanbestedingen"
+                  value={searchTerm}
+                  onChange={handleSearchChange}
+                />
+              </form>
             </div>
           </nav>
-          <Button className="hidden h-10 font-semibold md:flex">
-            Book a demo
-          </Button>
+          <div className=" gap-2 md:flex-row hidden md:flex">
+            <Button className="h-10 font-semibold bg-transparent border border-indigo-500 text-indigo-700 hover:bg-transparent">
+              Aanmelden
+            </Button>
+            <Button className="h-10 font-semibold">
+              Registreer
+            </Button>
+          </div>
           <div className="flex gap-x-2 md:hidden">
-            <Button>Book demo</Button>
+            <Button className="h-10 font-semibold bg-transparent border border-indigo-500 text-indigo-700 hover:bg-transparent text-xs">
+              Aanmelden
+            </Button>
+            <Button className="text-xs">Registreer</Button>
             <Button
               onClick={() => setOpen(!open)}
               variant="light"
@@ -96,8 +127,21 @@ export function Navigation() {
             <li onClick={() => setOpen(false)}>
               <Link href={siteConfig.baseLinks.pricing}>Pricing</Link>
             </li>
-            <li onClick={() => setOpen(false)}>
-              <Link href={siteConfig.baseLinks.changelog}>Changelog</Link>
+            <li>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  handleSearchSubmit()
+                }}
+                className=" max-w-md mx-auto w-full"
+              >
+                <Searchbar
+                  type="search"
+                  placeholder="Zoek aanbestedingen"
+                  value={searchTerm}
+                  onChange={handleSearchChange}
+                />
+              </form>
             </li>
           </ul>
         </nav>

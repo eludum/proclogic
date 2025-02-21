@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "Database",
-  url: "https://database.tremor.so",
+  name: "ProcLogic",
+  url: "https://www.proclogic.be",
   description: "The database for modern applications.",
   baseLinks: {
     home: "/",
