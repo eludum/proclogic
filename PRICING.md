@@ -71,6 +71,7 @@ team +
 - AI-Powered Proposal First Draft
 - AI-Powered Compliance Matrix
 - AI-Powered Compliance Review
+- thought process indepth
 - on prem deployment
 
 
