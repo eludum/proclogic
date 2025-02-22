@@ -1,24 +1,9 @@
 "use client"
 
-import { useRouter } from "next/navigation"
-import { useState } from "react"
-import { Searchbar } from "../Searchbar"
 import HeroImage from "./HeroImage"
+import SearchDialog from "./SearchDialog"
 
 export default function Hero() {
-  const [searchTerm, setSearchTerm] = useState<string>("")
-  const router = useRouter()
-
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(event.target.value)
-  }
-
-  const handleSearchSubmit = () => {
-    if (searchTerm.trim()) {
-      router.push(`https://app.proclogic.be/free/search/${encodeURIComponent(searchTerm)}`)
-    }
-  }
-
   return (
     <section
       aria-labelledby="hero-title"
@@ -35,24 +20,12 @@ export default function Hero() {
         className="mt-6 max-w-lg animate-slide-up-fade text-lg text-gray-700 dark:text-gray-400"
         style={{ animationDuration: "900ms" }}
       >
-        Vind, analyseer en win overheidsopdrachten. <br /> Start vandaag nog!
+        Vind, analyseer en win overheidsopdrachten. <br /> Start vandaag nog met onze gratis zoekfunctie!
       </p>
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          handleSearchSubmit()
-        }}
-        className="mt-12 animate-slide-up-fade max-w-md mx-auto w-full sm:py-1"
-        style={{ animationDuration: "1100ms" }}
-      >
-        <Searchbar
-          type="search"
-          placeholder="Zoek actieve aanbestedingen"
-          value={searchTerm}
-          onChange={handleSearchChange}
-        />
-      </form>
+      <div className="mt-12 animate-slide-up-fade max-w-lg mx-auto w-full sm:py-1 text-center" style={{ animationDuration: "1100ms" }}>
+        <SearchDialog searchTerm="Doorzoek 1.000+ actieve aanbestedingen" />
+      </div>
       <div
         className="relative mx-auto mt-20 h-fit w-full max-w-6xl animate-slide-up-fade"
         style={{ animationDuration: "1400ms" }}

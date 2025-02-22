@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation"
 import React, { useState } from "react"
 import { DatabaseLogo } from "../../../public/DatabaseLogo"
 import { Button } from "../Button"
-import { Searchbar } from "../Searchbar"
+import SearchDialog from "./SearchDialog"
 
 export function Navigation() {
   const scrolled = useScroll(15)
@@ -72,20 +72,7 @@ export function Navigation() {
               >
                 Pricing
               </Link>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  handleSearchSubmit()
-                }}
-                className=" max-w-md mx-auto w-full"
-              >
-                <Searchbar
-                  type="search"
-                  placeholder="Zoek aanbestedingen"
-                  value={searchTerm}
-                  onChange={handleSearchChange}
-                />
-              </form>
+              <SearchDialog />
             </div>
           </nav>
           <div className=" gap-2 md:flex-row hidden md:flex">
@@ -128,20 +115,7 @@ export function Navigation() {
               <Link href={siteConfig.baseLinks.pricing}>Pricing</Link>
             </li>
             <li>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  handleSearchSubmit()
-                }}
-                className=" max-w-md mx-auto w-full"
-              >
-                <Searchbar
-                  type="search"
-                  placeholder="Zoek aanbestedingen"
-                  value={searchTerm}
-                  onChange={handleSearchChange}
-                />
-              </form>
+              <SearchDialog />
             </li>
           </ul>
         </nav>
