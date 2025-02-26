@@ -1,5 +1,7 @@
 proclogic
 
+.tr versie maken 1 pagina
+
 prijs
 
 gratis 
@@ -24,9 +26,10 @@ moment dat website live staat gaat de prijs omhoog
 
 starter
 
+
 >>>>> TRIAL version for 7 days >>>>>>> ??????
 
-139 euro per maand (EXCL BTW)
+89 euro per maand (EXCL BTW) (49 euro per maand ?????? eerste maand deal)
 met mogelijkheid tot  onboarding (training, toevoegen specifieke profillen op maat gemaakt in de achterkant, ondersteuning) (99 euro, 1 keer 1 uur)
 Geïncasseerd als €XXXX jaarlijks (auto-renewal), exclusief eenmalige mogelijke onboardingkosten
 
@@ -43,7 +46,7 @@ gratis +
 
 team
 
-249 euro per maand (EXCL BTW)
+149 euro per maand (EXCL BTW)
 met mogelijkheid tot  onboarding (training, toevoegen specifieke profillen op maat gemaakt in de achterkant, ondersteuning) (99 euro, 1 keer 1 uur)
 wachtlijst COMING SOON wees als eerste op de hoogte
 Geïncasseerd als €XXXX jaarlijks (auto-renewal), exclusief eenmalige onboardingkosten

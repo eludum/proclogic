@@ -33,14 +33,14 @@ export default function Cta() {
             <div>
               <h3
                 id="cta-title"
-                className="inline-block bg-linear-to-t from-gray-900 to-gray-800 bg-clip-text p-2 text-4xl font-bold tracking-tighter text-transparent md:text-6xl dark:from-gray-50 dark:to-gray-300"
+                className="inline-block bg-gradient-to-t from-indigo-700 to-indigo-500 bg-clip-text p-2 text-4xl font-bold tracking-tighter text-transparent md:text-6xl dark:from-indigo-400 dark:to-indigo-300"
               >
-                Ready to get started?
+                Klaar om te beginnen?
               </h3>
               <p className="mx-auto mt-4 max-w-2xl text-gray-600 sm:text-lg dark:text-gray-400">
                 <Balancer>
-                  Launch a new cluster or migrate to Database with zero
-                  downtime.
+                  Ontdek nu hoe ProcLogic u kan helpen meer aanbestedingen te winnen.
+                  Probeer het gratis of vraag een demo aan.
                 </Balancer>
               </p>
             </div>
@@ -51,7 +51,7 @@ export default function Cta() {
                   onSubmit={(e) => e.preventDefault()}
                 >
                   <label htmlFor="email" className="sr-only">
-                    Email address
+                    E-mailadres
                   </label>
                   <Input
                     name="email"
@@ -61,27 +61,60 @@ export default function Cta() {
                     id="email"
                     className="h-10 w-full min-w-0 flex-auto"
                     inputClassName="h-full"
-                    placeholder="Your Work Email "
+                    placeholder="Uw zakelijke e-mailadres"
                   />
                   <Button
-                    className="h-10 w-full sm:w-fit sm:flex-none"
+                    className="h-10 w-full sm:w-fit sm:flex-none bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700"
                     type="submit"
                     variant="primary"
                   >
-                    Get started
+                    Gratis starten
                   </Button>
                 </form>
               </div>
             </div>
-            <p className="mt-4 text-xs text-gray-600 sm:text-sm dark:text-gray-400">
-              Not sure where to start?{" "}
-              <a
-                href="#"
-                className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-500 dark:hover:text-indigo-400"
-              >
-                Talk to sales
-              </a>
-            </p>
+            <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+              <p>
+                Niet zeker waar te beginnen?{" "}
+                <a
+                  href="#"
+                  className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-500 dark:hover:text-indigo-400"
+                >
+                  Praat met een specialist
+                </a>
+              </p>
+              <div className="hidden sm:block h-1 w-1 rounded-full bg-gray-400 dark:bg-gray-600"></div>
+              <p>
+                Op zoek naar een demo?{" "}
+                <a
+                  href="#"
+                  className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-500 dark:hover:text-indigo-400"
+                >
+                  Plan een afspraak
+                </a>
+              </p>
+            </div>
+
+            <div className="mt-8 flex items-center justify-center space-x-6 text-sm">
+              <div className="flex items-center">
+                <svg className="h-5 w-5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"></path>
+                </svg>
+                <span className="ml-2 text-gray-600 dark:text-gray-400">Geen creditcard nodig</span>
+              </div>
+              <div className="flex items-center">
+                <svg className="h-5 w-5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"></path>
+                </svg>
+                <span className="ml-2 text-gray-600 dark:text-gray-400">Direct toegang</span>
+              </div>
+              <div className="flex items-center">
+                <svg className="h-5 w-5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"></path>
+                </svg>
+                <span className="ml-2 text-gray-600 dark:text-gray-400">Altijd opzegbaar</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

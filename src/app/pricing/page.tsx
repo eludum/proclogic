@@ -1,33 +1,24 @@
 "use client"
 import { Badge } from "@/components/Badge"
 import { Button } from "@/components/Button"
-import { Label } from "@/components/Label"
-import { Switch } from "@/components/Switch"
 import { Tooltip } from "@/components/Tooltip"
 import { ArrowAnimated } from "@/components/ui/ArrowAnimated"
 import { Faqs } from "@/components/ui/Faqs"
-import Testimonial from "@/components/ui/Testimonial"
 import { cx } from "@/lib/utils"
 import {
   RiCheckLine,
-  RiCloudLine,
+  RiFileTextLine,
   RiInformationLine,
+  RiNotificationLine,
+  RiSearchLine,
   RiSubtractLine,
-  RiUserLine,
 } from "@remixicon/react"
 import Link from "next/link"
-import React, { Fragment } from "react"
-
-type FixedPrice = string
-
-interface VariablePrice {
-  monthly: string
-  annually: string
-}
+import { Fragment } from "react"
 
 interface Plan {
   name: string
-  price: FixedPrice | VariablePrice
+  price: string
   description: string
   capacity: string[]
   features: string[]
@@ -35,58 +26,62 @@ interface Plan {
   isRecommended: boolean
   buttonText: string
   buttonLink: string
+  isComing?: boolean
 }
 
 const plans: Plan[] = [
   {
-    name: "Starter",
-    price: "$0",
+    name: "Gratis",
+    price: "€0",
     description:
-      "For individuals and freelancers that need a scalable database.",
-    capacity: ["Up to 5 users, 1 admin", "1 workspace"],
+      "Direct toegang tot aanbestedingen zonder gedoe met proefversies.",
+    capacity: ["Onbeperkt aantal gebruikers"],
     features: [
-      "Up to 1000/req. per day",
-      "5 GB max storage",
-      "Community Slack Support",
+      "Zoeken op titel en beschrijving",
+      "Bekijk actieve aanbestedingen",
+      "Zie deadlines en sectoren",
+      "1 document per aanbesteding",
     ],
     isStarter: true,
     isRecommended: false,
-    buttonText: "Get started",
+    buttonText: "Direct beginnen",
     buttonLink: "#",
   },
   {
-    name: "Teams",
-    price: { monthly: "$49", annually: "$39" },
-    description: "For small teams and start-ups that need a scalable database.",
-    capacity: ["Up to 100 users, 3 admins", "Up to 20 workspaces"],
+    name: "Starter",
+    price: "€89",
+    description: "Voor bedrijven onder de nationale publicatiegrens van €143.000.",
+    capacity: ["Onbeperkt aantal gebruikers", "7 dagen gratis proberen"],
     features: [
-      "Unlimited requests",
-      "$0.07 per processed GB",
-      "$0.34 per stored GB",
-      "Slack Connect",
-    ],
-    isStarter: false,
-    isRecommended: false,
-    buttonText: "Start 14-day trial",
-    buttonLink: "#",
-  },
-  {
-    name: "Business",
-    price: { monthly: "$99", annually: "$79" },
-    description:
-      "For larger teams that need more advanced controls and features.",
-    capacity: ["Up to 500 users, 10 admins", "Unlimited workspaces"],
-    features: [
-      "Unlimited requests",
-      "Volume discount",
-      "$0.03 per processed GB",
-      "$0.1 per stored GB",
-      "Single Sign-On (SSO)",
+      "Alles uit Gratis",
+      "Aanbevelingen op maat",
+      "Volgen van publicaties",
+      "Dagelijkse mails (max. 5 per week)",
+      "AI-samenvatting van publicaties",
     ],
     isStarter: false,
     isRecommended: true,
-    buttonText: "Start 14-day trial",
+    buttonText: "Start 7-daagse proefperiode",
     buttonLink: "#",
+  },
+  {
+    name: "Team",
+    price: "€149",
+    description:
+      "Uitgebreide mogelijkheden voor teams die meerdere aanbestedingen volgen.",
+    capacity: ["Onbeperkt aantal gebruikers", "Prioriteit onboarding"],
+    features: [
+      "Alles uit Starter",
+      "Verwerking van alle documenten",
+      "AI-samenvatting van alle bestanden",
+      "Werkruimtes voor interne documenten",
+      "Concurrentieanalyse en rapportages",
+    ],
+    isStarter: false,
+    isRecommended: false,
+    buttonText: "Kom op de wachtlijst",
+    buttonLink: "#",
+    isComing: true,
   },
 ]
 
@@ -103,117 +98,100 @@ interface Section {
 
 const sections: Section[] = [
   {
-    name: "Workspace Features",
+    name: "Zoeken & Weergave",
     features: [
       {
-        name: "Email notifications & webhooks",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: { Starter: true, Teams: true, Business: true },
+        name: "Zoeken op titel en beschrijving",
+        tooltip: "Doorzoek aanbestedingen op relevante trefwoorden en beschrijvingen.",
+        plans: { "Gratis": true, "Starter": true, "Team": true },
       },
       {
-        name: "Workspaces",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: { Starter: "5", Teams: "10", Business: "Unlimited" },
+        name: "Bekijk actieve aanbestedingen",
+        tooltip: "Zie alle aanbestedingen die momenteel actief zijn.",
+        plans: { "Gratis": true, "Starter": true, "Team": true },
       },
       {
-        name: "Storage",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: {
-          Starter: "$0.65 per stored GB",
-          Teams: "$0.34 per stored GB",
-          Business: "Customized¹",
-        },
+        name: "Documenten bekijken",
+        tooltip: "Toegang tot de documenten die bij aanbestedingen worden geleverd.",
+        plans: { "Gratis": "1 document", "Starter": "1 document", "Team": "Alle documenten" },
       },
       {
-        name: "Seats",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: {
-          Starter: "5 users",
-          Teams: "Up to 20 users",
-          Business: "Unlimited",
-        },
+        name: "Deadlines en sectoren",
+        tooltip: "Bekijk belangrijke deadlines en sectorcategorieën.",
+        plans: { "Gratis": true, "Starter": true, "Team": true },
       },
     ],
   },
   {
-    name: "Automation",
+    name: "AI & Intelligentie",
     features: [
       {
-        name: "Service accounts",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: { Starter: true, Teams: true, Business: true },
+        name: "AI-samenvatting beschrijving",
+        tooltip: "Laat AI de belangrijkste punten uit de beschrijving halen.",
+        plans: { "Starter": true, "Team": true },
       },
       {
-        name: "Admin API",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: { Teams: true, Business: true },
+        name: "AI-samenvatting alle documenten",
+        tooltip: "AI verwerkt en vat alle documenten samen voor een compleet overzicht.",
+        plans: { "Team": true },
       },
       {
-        name: "No-Code workflow builder",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: { Starter: "Limited", Teams: "Standard", Business: "Enhanced" },
+        name: "Aanbevelingen op maat",
+        tooltip: "Krijg persoonlijke aanbevelingen die passen bij uw bedrijfsprofiel.",
+        plans: { "Starter": true, "Team": true },
+      },
+      {
+        name: "Concurrentieanalyse",
+        tooltip: "Inzicht in wat concurrenten hebben gewonnen en voor welk bedrag.",
+        plans: { "Team": true },
       },
     ],
   },
   {
-    name: "Analytics",
+    name: "Werkproces",
     features: [
       {
-        name: "Analytics retention",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: { Starter: "7 days", Teams: "1 year", Business: "Unlimited" },
+        name: "Updates via e-mail",
+        tooltip: "Ontvang updates wanneer aanbestedingen worden aangepast.",
+        plans: { "Starter": true, "Team": true },
       },
       {
-        name: "Anomaly detection",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: { Teams: true, Business: true },
+        name: "Dagelijkse relevante publicaties",
+        tooltip: "AI selecteert dagelijks de meest relevante aanbestedingen voor u.",
+        plans: { "Starter": "Max. 5 per week", "Team": "Onbeperkt" },
       },
       {
-        name: "Custom report builder",
-        tooltip:
-          "Consectetur qui culpa ipsum in ea irure duis culpa incididunt.",
-        plans: { Business: true },
+        name: "Werkruimtes",
+        tooltip: "Organiseer uw werk in aparte werkruimtes voor verschillende projecten.",
+        plans: { "Team": true },
+      },
+      {
+        name: "Interne documenten koppelen",
+        tooltip: "Voeg interne documenten zoals prijslijsten toe aan aanbestedingen.",
+        plans: { "Team": true },
       },
     ],
   },
   {
-    name: "Support",
+    name: "Ondersteuning",
     features: [
       {
-        name: "Slack",
-        plans: {
-          Starter: "Community",
-          Teams: "Connect",
-          Business: "Dedicated agent",
-        },
+        name: "Onboarding & training",
+        plans: { "Starter": "€99 eenmalig (optioneel)", "Team": "€99 eenmalig (optioneel)" },
       },
       {
-        name: "Email",
-        plans: { Starter: "2-4 days", Teams: "1-2 days", Business: "Priority" },
+        name: "Gebruikers",
+        plans: { "Gratis": "Onbeperkt", "Starter": "Onbeperkt", "Team": "Onbeperkt" },
+      },
+      {
+        name: "Profielconfiguratie",
+        plans: { "Starter": "Basis", "Team": "Geavanceerd" },
       },
     ],
   },
 ]
 
-const isVariablePrice = (
-  price: FixedPrice | VariablePrice,
-): price is VariablePrice => {
-  return (price as VariablePrice).monthly !== undefined
-}
-
 export default function Pricing() {
-  const [billingFrequency, setBillingFrequency] = React.useState<
-    "monthly" | "annually"
-  >("monthly")
   return (
     <div className="px-3">
       <section
@@ -224,14 +202,12 @@ export default function Pricing() {
           animationFillMode: "backwards",
         }}
       >
-        <Badge>Pricing</Badge>
-        <h1 className="mt-2 inline-block bg-linear-to-br from-gray-900 to-gray-800 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-gray-50 dark:to-gray-300">
-          Our plans scale with you
+        <Badge>Prijzen</Badge>
+        <h1 className="mt-2 inline-block bg-gradient-to-br from-indigo-700 to-indigo-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-indigo-400 dark:to-indigo-300">
+          Onze plannen groeien met u mee
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-gray-700 dark:text-gray-400">
-          Plans that empower you and your team to ship without friction. Our
-          flexible pricing models ensure that efficiency doesn&rsquo;t come at
-          the cost of your budget.
+          ProcLogic biedt verschillende abonnementen die uw team helpen aanbestedingen te winnen. Onze flexibele prijsmodellen zorgen ervoor dat u effectief kunt werken binnen uw budget.
         </p>
       </section>
       <section
@@ -244,29 +220,6 @@ export default function Pricing() {
           animationFillMode: "backwards",
         }}
       >
-        <div className="flex items-center justify-center gap-2">
-          <Label
-            htmlFor="switch"
-            className="text-base font-medium sm:text-sm dark:text-gray-400"
-          >
-            Monthly
-          </Label>
-          <Switch
-            id="switch"
-            checked={billingFrequency === "annually"}
-            onCheckedChange={() =>
-              setBillingFrequency(
-                billingFrequency === "monthly" ? "annually" : "monthly",
-              )
-            }
-          />
-          <Label
-            htmlFor="switch"
-            className="text-base font-medium sm:text-sm dark:text-gray-400"
-          >
-            Yearly (-20%)
-          </Label>
-        </div>
         <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-3">
           {plans.map((plan, planIdx) => (
             <div key={planIdx} className="mt-6">
@@ -281,7 +234,7 @@ export default function Pricing() {
                     </div>
                     <div className="relative flex justify-center">
                       <span className="bg-white px-3 text-xs font-medium text-indigo-600 dark:bg-gray-950 dark:text-indigo-400">
-                        Most popular
+                        Meest gekozen
                       </span>
                     </div>
                   </div>
@@ -297,22 +250,27 @@ export default function Pricing() {
                 </h2>
                 <div className="mt-3 flex items-center gap-x-3">
                   <span className="text-5xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">
-                    {isVariablePrice(plan.price)
-                      ? billingFrequency === "monthly"
-                        ? plan.price.monthly
-                        : plan.price.annually
-                      : plan.price}
+                    {plan.price}
                   </span>
-                  <div className="text-xs text-gray-600 dark:text-gray-400">
-                    per user <br /> per month
-                  </div>
+                  {plan.price !== "€0" && (
+                    <div className="text-xs text-gray-600 dark:text-gray-400">
+                      per maand <br /> excl. BTW
+                    </div>
+                  )}
                 </div>
                 <div className="mt-6 flex flex-col justify-between">
                   <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
                     {plan.description}
                   </p>
                   <div className="mt-6">
-                    {plan.isStarter ? (
+                    {plan.isComing ? (
+                      <Button variant="secondary" asChild className="group">
+                        <Link href={plan.buttonLink}>
+                          {plan.buttonText}
+                          <ArrowAnimated />
+                        </Link>
+                      </Button>
+                    ) : plan.isStarter ? (
                       <Button variant="secondary" asChild className="group">
                         <Link href={plan.buttonLink}>
                           {plan.buttonText}
@@ -339,13 +297,13 @@ export default function Pricing() {
                       className="flex items-center gap-x-3 py-1.5"
                     >
                       {index === 0 && (
-                        <RiUserLine
+                        <RiSearchLine
                           className="size-4 shrink-0 text-gray-500"
                           aria-hidden="true"
                         />
                       )}
                       {index === 1 && (
-                        <RiCloudLine
+                        <RiNotificationLine
                           className="size-4 shrink-0 text-gray-500"
                           aria-hidden="true"
                         />
@@ -377,14 +335,6 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section
-        id="testimonial"
-        className="mx-auto mt-20 max-w-xl sm:mt-32 lg:max-w-6xl"
-        aria-labelledby="testimonial"
-      >
-        <Testimonial />
-      </section>
-
       {/* plan details (xs-lg)*/}
       <section
         id="pricing-details"
@@ -402,14 +352,13 @@ export default function Pricing() {
                   {plan.name}
                 </h2>
                 <p className="text-sm font-normal text-gray-600 dark:text-gray-400">
-                  {isVariablePrice(plan.price)
-                    ? `${
-                        billingFrequency === "monthly"
-                          ? plan.price.monthly
-                          : plan.price.annually
-                      } / per user`
-                    : plan.price}
+                  {plan.price} {plan.price !== "€0" && " / per maand"}
                 </p>
+                {plan.isComing && (
+                  <span className="mt-2 inline-flex items-center rounded-full bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
+                    Binnenkort beschikbaar
+                  </span>
+                )}
               </div>
               <ul
                 role="list"
@@ -458,7 +407,7 @@ export default function Pricing() {
           <div className="relative">
             <div className="sticky top-0 z-20 h-28 w-full bg-white dark:bg-gray-950" />
             <table className="w-full table-fixed border-separate border-spacing-0 text-left">
-              <caption className="sr-only">Pricing plan comparison</caption>
+              <caption className="sr-only">Vergelijking van abonnementen</caption>
               <colgroup>
                 <col className="w-2/5" />
                 <col className="w-1/5" />
@@ -472,10 +421,10 @@ export default function Pricing() {
                     className="border-b border-gray-100 bg-white pb-8 dark:border-gray-800 dark:bg-gray-950"
                   >
                     <div className="font-semibold leading-7 text-gray-900 dark:text-gray-50">
-                      Compare prices
+                      Vergelijk abonnementen
                     </div>
                     <div className="text-sm font-normal text-gray-600 dark:text-gray-400">
-                      Price per month (billed yearly)
+                      Prijs per maand (excl. BTW)
                     </div>
                   </th>
                   {plans.map((plan) => (
@@ -495,14 +444,13 @@ export default function Pricing() {
                         {plan.name}
                       </div>
                       <div className="text-sm font-normal text-gray-600 dark:text-gray-400">
-                        {isVariablePrice(plan.price)
-                          ? `${
-                              billingFrequency === "monthly"
-                                ? plan.price.monthly
-                                : plan.price.annually
-                            } / per user`
-                          : plan.price}
+                        {plan.price} {plan.price !== "€0" && " / per maand"}
                       </div>
+                      {plan.isComing && (
+                        <span className="mt-2 inline-flex items-center rounded-full bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
+                          Binnenkort beschikbaar
+                        </span>
+                      )}
                     </th>
                   ))}
                 </tr>
@@ -566,8 +514,8 @@ export default function Pricing() {
 
                                 <span className="sr-only">
                                   {feature.plans[plan.name] === true
-                                    ? "Included"
-                                    : "Not included"}{" "}
+                                    ? "Inbegrepen"
+                                    : "Niet inbegrepen"}{" "}
                                   in {plan.name}
                                 </span>
                               </>
@@ -583,11 +531,22 @@ export default function Pricing() {
                     scope="row"
                     className="pt-6 text-sm font-normal leading-6 text-gray-900 dark:text-gray-50"
                   >
-                    <span className="sr-only">Link to activate plan</span>
+                    <span className="sr-only">Link om plan te activeren</span>
                   </th>
                   {plans.map((plan) => (
                     <td key={plan.name} className="px-6 pt-6 lg:px-8">
-                      {plan.isStarter ? (
+                      {plan.isComing ? (
+                        <Button
+                          variant="light"
+                          asChild
+                          className="group bg-transparent px-0 text-base text-indigo-600 hover:bg-transparent dark:bg-transparent dark:text-indigo-400 dark:hover:bg-transparent"
+                        >
+                          <Link href={plan.buttonLink}>
+                            {plan.buttonText}
+                            <ArrowAnimated />
+                          </Link>
+                        </Button>
+                      ) : plan.isStarter ? (
                         <Button
                           variant="light"
                           asChild
@@ -618,6 +577,72 @@ export default function Pricing() {
           </div>
         </div>
       </section>
+
+      {/* Voordelen sectie */}
+      <section className="mx-auto mt-24 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-gray-50">
+            Waarom kiezen voor ProcLogic?
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-xl text-gray-500 sm:mt-4 dark:text-gray-400">
+            Onze oplossing bespaart u tijd en verhoogt uw slagingskans bij overheidsopdrachten.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="pt-6">
+            <div className="flow-root rounded-lg bg-gray-50 px-6 pb-8 dark:bg-gray-900">
+              <div className="-mt-6">
+                <div>
+                  <span className="inline-flex items-center justify-center rounded-md bg-indigo-600 p-3 shadow-lg dark:bg-indigo-500">
+                    <RiSearchLine className="h-6 w-6 text-white" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-8 text-lg font-medium tracking-tight text-gray-900 dark:text-gray-50">
+                  Efficiënt zoeken
+                </h3>
+                <p className="mt-5 text-base text-gray-500 dark:text-gray-400">
+                  Vind snel de relevante aanbestedingen die aansluiten bij uw bedrijfsprofiel zonder uren te spenderen aan handmatig zoeken.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="pt-6">
+            <div className="flow-root rounded-lg bg-gray-50 px-6 pb-8 dark:bg-gray-900">
+              <div className="-mt-6">
+                <div>
+                  <span className="inline-flex items-center justify-center rounded-md bg-indigo-600 p-3 shadow-lg dark:bg-indigo-500">
+                    <RiNotificationLine className="h-6 w-6 text-white" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-8 text-lg font-medium tracking-tight text-gray-900 dark:text-gray-50">
+                  Blijf op de hoogte
+                </h3>
+                <p className="mt-5 text-base text-gray-500 dark:text-gray-400">
+                  Ontvang automatisch updates over relevante aanbestedingen en mis nooit meer een kans om in te schrijven.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="pt-6">
+            <div className="flow-root rounded-lg bg-gray-50 px-6 pb-8 dark:bg-gray-900">
+              <div className="-mt-6">
+                <div>
+                  <span className="inline-flex items-center justify-center rounded-md bg-indigo-600 p-3 shadow-lg dark:bg-indigo-500">
+                    <RiFileTextLine className="h-6 w-6 text-white" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-8 text-lg font-medium tracking-tight text-gray-900 dark:text-gray-50">
+                  AI-samenvattingen
+                </h3>
+                <p className="mt-5 text-base text-gray-500 dark:text-gray-400">
+                  Lees complexe aanbestedingsdocumenten in een fractie van de tijd dankzij onze AI-technologie die de essentie eruit haalt.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Faqs />
     </div>
   )
