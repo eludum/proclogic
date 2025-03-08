@@ -1,6 +1,6 @@
 "use client"
 
-import { Award, BarChart3, Sparkles, Target } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import HeroImage from "./HeroImage"
 import SearchDialog from "./SearchDialog"
@@ -38,19 +38,17 @@ export default function Hero() {
         className="inline-block animate-slide-up-fade bg-gradient-to-br from-indigo-700 via-indigo-600 to-indigo-700 bg-clip-text p-2 text-5xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-indigo-400 dark:via-indigo-300 dark:to-indigo-400"
         style={{ animationDuration: "700ms" }}
       >
-        Win publieke aanbestedingen
+        Win overheidsopdrachten
       </h1>
 
       <p
-        className="mt-6 max-w-2xl animate-slide-up-fade text-lg text-gray-700 dark:text-gray-300"
+        className="mt-6 max-w-3xl animate-slide-up-fade text-lg text-gray-700 dark:text-gray-300"
         style={{ animationDuration: "900ms" }}
       >
-        Vind, analyseer en win overheidsopdrachten met onze AI-oplossing.
-        <br className="hidden sm:block" />
-        <span className="font-semibold text-indigo-600 dark:text-indigo-400">3x hogere slagingskans</span> dan traditionele methoden.
+        Vind, analyseer en win sneller publieke aanbestedingen. Zoek naar opdrachten die passen bij uw bedrijfsprofiel en bespaar kostbare tijd, verhoog je slaagkansen.
       </p>
 
-      {/* Feature highlights */}
+      {/* Feature highlights
       <div className="mt-10 animate-slide-up-fade grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto" style={{ animationDuration: "1000ms" }}>
         <div className="flex flex-col items-center p-4 rounded-lg bg-white/80 shadow-sm border border-gray-100 dark:bg-gray-800/50 dark:border-gray-700">
           <Target className="text-indigo-500 mb-2" size={24} />
@@ -67,7 +65,7 @@ export default function Hero() {
           <h3 className="font-medium">Winnende offertes</h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">AI-gegenereerde voorstellen met hoge slagingskans</p>
         </div>
-      </div>
+      </div> */}
 
       {/* Search with animated counter */}
       <div className="mt-12 animate-slide-up-fade max-w-lg mx-auto w-full sm:py-1 text-center relative" style={{ animationDuration: "1100ms" }}>
@@ -76,7 +74,7 @@ export default function Hero() {
 
       {/* Hero image with better handling for dark mode */}
       <div
-        className="relative mx-auto mt-20 h-fit w-full max-w-6xl animate-slide-up-fade overflow-hidden rounded-xl shadow-xl"
+        className="relative mx-auto mt-30 h-fit w-full max-w-6xl animate-slide-up-fade overflow-hidden rounded-xl shadow-xl"
         style={{ animationDuration: "1400ms" }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-indigo-500/10 mix-blend-overlay pointer-events-none"></div>
@@ -88,7 +86,7 @@ export default function Hero() {
       </div>
 
       {/* CTA Section */}
-      <div className="mt-8 max-w-3xl mx-auto text-center animate-fade-in">
+      <div className="mt-20 max-w-3xl mx-auto text-center animate-fade-in">
         <p className="text-lg font-medium text-gray-900 dark:text-gray-100">Klaar om meer aanbestedingen te winnen?</p>
         <div className="mt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
           <button className="w-full sm:w-auto px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-sm hover:bg-indigo-700 transition-colors dark:bg-indigo-700 dark:hover:bg-indigo-600">

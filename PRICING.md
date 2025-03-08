@@ -24,12 +24,12 @@ klanten die al gecontacteerd zijn voor go live
 moment dat website live staat gaat de prijs omhoog
 
 
-starter
+basic
 
 
 >>>>> TRIAL version for 7 days >>>>>>> ??????
 
-89 euro per maand (EXCL BTW) (49 euro per maand ?????? eerste maand deal)
+72 euro per maand (EXCL BTW) (49 euro per maand ?????? eerste maand deal)
 met mogelijkheid tot  onboarding (training, toevoegen specifieke profillen op maat gemaakt in de achterkant, ondersteuning) (99 euro, 1 keer 1 uur)
 Geïncasseerd als €XXXX jaarlijks (auto-renewal), exclusief eenmalige mogelijke onboardingkosten
 
@@ -37,29 +37,30 @@ gratis +
 - geen gezever met gebruikers, elke tier krijg oneindig
 - aanbevolen of niet aanbevolen
 - volgen van publicaties (update proclogic databank = email)
-- dagelijkse mail met interessante publicaties (ai zegt welke het zijn) max 5 per week 1 x dag
-- AI samenvatting van publicatie (Description)
+- dagelijkse mail met interessante publicaties (ai zegt welke het zijn) 
+- AI samenvatting van publicatie (Description) + Files
+
+doelgroep
 - vooral voor bedrijven onder nationale publicatie grens 143.000 euro
 
 (HAAL FEATURES HIERUIT WEG EN VERDEEL OMLAAG)
 
 
-team
+advanced
 
-149 euro per maand (EXCL BTW)
+89 euro per maand (EXCL BTW)
 met mogelijkheid tot  onboarding (training, toevoegen specifieke profillen op maat gemaakt in de achterkant, ondersteuning) (99 euro, 1 keer 1 uur)
 wachtlijst COMING SOON wees als eerste op de hoogte
 Geïncasseerd als €XXXX jaarlijks (auto-renewal), exclusief eenmalige onboardingkosten
 
 starter +
-- X documenten verwerken en samenvatten met AI (Description + Files)
-- werken in workspaces, interne bestanden toevoegen aan geselecteerde publicaties (interne bestanden toevoegen zoals prijslijst etc.)
+- ai chat met aanbesteding (offertes maken, vragen stelen, xx, xxx, xxx, ) die heeft weet van de aanbesteding en uw bedrijf -> waardoor offertes laten schrijven
+- werken in workspaces, interne bestanden toevoegen aan geselecteerde publicaties (interne bestanden toevoegen zoals prijslijst etc.) (soon)
 - toegang tot rapport sectie -> wat de concurent heeft gewonnen, voor hoeveel, welke subsector,etc. -> jij moet zelf filteren in de dahboards (beperkt AI gedreven) (beperkte marktonderzoek)
 
 
-enterprise
+custom
 
-499 euro per maand (EXCL BTW)
 met mogelijkheid tot  onboarding (training, toevoegen specifieke profillen op maat gemaakt in de achterkant, ondersteuning) (99 euro, 1 keer 1 uur)
 wachtlijst COMING SOON wees als eerste op de hoogte
 Geïncasseerd als €XXXX jaarlijks (auto-renewal), exclusief eenmalige onboardingkosten
@@ -76,6 +77,8 @@ team +
 - AI-Powered Compliance Review
 - thought process indepth
 - on prem deployment
+- custom cms integration
+- custom api integration
 
 
 

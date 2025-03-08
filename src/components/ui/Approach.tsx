@@ -1,7 +1,9 @@
 "use client"
 
 import { RiAddLine, RiBuildingLine, RiChatSmile2Line, RiCheckLine, RiMapPinLine, RiStarFill, RiTimeLine } from '@remixicon/react';
+import { PieChart, Search } from 'lucide-react';
 import { Button } from '../Button';
+
 
 const opportunities = [
   {
@@ -146,36 +148,32 @@ const OpportunityCard = ({ opportunity }: { opportunity: Opportunity }) => {
 export default function OpportunitiesSection() {
   return (
     <section className="mx-auto w-full max-w-6xl px-3 mt-32 mb-20">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
-            Actuele Aanbestedingen
-          </h2>
-          <p className="mt-2 text-lg text-gray-600 dark:text-gray-400">
-            Recent gepubliceerde opdrachten die passen bij uw profiel
-          </p>
-        </div>
-      </div>
 
-      <div className="bg-indigo-50 p-6 rounded-xl mb-8 border border-indigo-100 dark:bg-indigo-950/30 dark:border-indigo-900">
-        <h3 className="font-semibold text-xl text-indigo-700 mb-2 dark:text-indigo-300">Zo werkt ProcLogic</h3>
-        <p className="text-indigo-700 dark:text-indigo-300">
+      <div className="mb-8">
+        <h2 className="font-semibold text-3xl font-bold tracking-tight mb-2">Zo werkt ProcLogic</h2>
+        <p className="">
           ProcLogic analyseert duizenden aanbestedingen en matcht deze met uw bedrijfsprofiel.
           Hieronder ziet u relevante aanbestedingen die onze AI voor u heeft geselecteerd. Klik op "ProcLogic AI Chat"
           om direct vragen te stellen over de aanbesteding of gebruik "Toevoegen aan Pipeline" om deze op te slaan en later te bewerken.
         </p>
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-          <div className="flex items-start gap-2">
-            <div className="bg-indigo-100 text-indigo-700 rounded-full size-6 flex items-center justify-center font-semibold shrink-0 dark:bg-indigo-900 dark:text-indigo-300">1</div>
-            <p className="text-indigo-600 dark:text-indigo-400">ProcLogic selecteert automatisch aanbestedingen die bij u passen</p>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+          <div className="flex items-start gap-3">
+            <div className="bg-indigo-100 text-indigo-700 rounded-full size-10 flex items-center justify-center font-semibold shrink-0 dark:bg-indigo-900 dark:text-indigo-300">
+              <Search size={20} />
+            </div>
+            <p className="pt-1">ProcLogic selecteert automatisch aanbestedingen die bij u passen</p>
           </div>
-          <div className="flex items-start gap-2">
-            <div className="bg-indigo-100 text-indigo-700 rounded-full size-6 flex items-center justify-center font-semibold shrink-0 dark:bg-indigo-900 dark:text-indigo-300">2</div>
-            <p className="text-indigo-600 dark:text-indigo-400">Gebruik AI Chat om direct inzicht te krijgen in de aanbesteding</p>
+          <div className="flex items-start gap-3">
+            <div className="bg-indigo-100 text-indigo-700 rounded-full size-10 flex items-center justify-center font-semibold shrink-0 dark:bg-indigo-900 dark:text-indigo-300">
+              <RiChatSmile2Line size={20} />
+            </div>
+            <p className="pt-1">Gebruik AI Chat om direct inzicht te krijgen in de aanbesteding</p>
           </div>
-          <div className="flex items-start gap-2">
-            <div className="bg-indigo-100 text-indigo-700 rounded-full size-6 flex items-center justify-center font-semibold shrink-0 dark:bg-indigo-900 dark:text-indigo-300">3</div>
-            <p className="text-indigo-600 dark:text-indigo-400">Voeg kansrijke aanbestedingen toe aan uw pipeline en win meer opdrachten</p>
+          <div className="flex items-start gap-3">
+            <div className="bg-indigo-100 text-indigo-700 rounded-full size-10 flex items-center justify-center font-semibold shrink-0 dark:bg-indigo-900 dark:text-indigo-300">
+              <PieChart size={20} />
+            </div>
+            <p className="pt-1">Voeg kansrijke aanbestedingen toe aan uw pipeline en win meer opdrachten</p>
           </div>
         </div>
       </div>
