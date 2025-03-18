@@ -22,11 +22,11 @@ const inputStyles = tv({
         "disabled:border-gray-300 disabled:bg-gray-100 disabled:text-gray-400",
         "disabled:dark:border-gray-700 disabled:dark:bg-gray-800 disabled:dark:text-gray-500",
         // hover
-        "hover:border-indigo-500/50",
+        "hover:border-astral-500/50",
         // focus
-        "focus:border-1 focus:border-indigo-500 focus:shadow-xs focus:shadow-indigo-500/50",
+        "focus:border-1 focus:border-astral-500 focus:shadow-xs focus:shadow-astral-500/50",
         //outline
-        "outline outline-0 outline-indigo-500",
+        "outline outline-0 outline-astral-500",
         // invalid (optional)
         // "aria-[invalid=true]:dark:ring-red-400/20 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 aria-[invalid=true]:border-red-500 invalid:ring-2 invalid:ring-red-200 invalid:border-red-500"
         // remove search cancel button (optional)

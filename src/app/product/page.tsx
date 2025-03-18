@@ -56,13 +56,13 @@ export default function About() {
           </p>
           <p
             className={cx(
-              "w-fit rotate-3 font-handwriting text-3xl text-indigo-600 dark:text-indigo-400",
+              "w-fit rotate-3 font-handwriting text-3xl text-astral-600 dark:text-astral-400",
             )}
           >
             – Alex and Robin
           </p>
         </div>
-        <Button className="mt-32 h-10 w-full shadow-xl shadow-indigo-500/20">
+        <Button className="mt-32 h-10 w-full shadow-xl shadow-astral-500/20">
           View Open Roles
         </Button>
       </section>

@@ -5,9 +5,8 @@ import useScroll from "@/lib/use-scroll"
 import { cx } from "@/lib/utils"
 import { RiCloseLine, RiMenuLine } from "@remixicon/react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import React, { useState } from "react"
-import { DatabaseLogo } from "../../../public/DatabaseLogo"
+import React from "react"
+import { Logo } from "../../../public/Logo"
 import { Button } from "../Button"
 import SearchDialog from "./SearchDialog"
 
@@ -29,34 +28,30 @@ export function Navigation() {
     }
   }, [])
 
-  const [searchTerm, setSearchTerm] = useState<string>("")
-  const router = useRouter()
-
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(event.target.value)
-  }
-
-  const handleSearchSubmit = () => {
-    if (searchTerm.trim()) {
-      router.push(`https://app.proclogic.be/free/search/${encodeURIComponent(searchTerm)}`)
-    }
-  }
-
   return (
     <header
       className={cx(
         "fixed inset-x-3 top-4 z-50 mx-auto flex max-w-6xl transform-gpu animate-slide-down-fade justify-center overflow-hidden rounded-xl border border-transparent px-3 py-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1.03)] will-change-transform",
         open === true ? "h-58" : "h-16",
         scrolled || open === true
-          ? "backdrop-blur-nav max-w-5xl border-gray-100 bg-white/80 shadow-xl shadow-black/5 dark:border-white/15 dark:bg-black/70"
+          ? "backdrop-blur-nav max-w-6xl border-gray-100 bg-white/80 shadow-xl shadow-black/5 dark:border-white/15 dark:bg-black/70"
           : "bg-white/0 dark:bg-gray-950/0",
       )}
     >
+
       <div className="w-full md:my-auto">
         <div className="relative flex items-center justify-between">
           <Link href={siteConfig.baseLinks.home} aria-label="Home">
-            <span className="sr-only">Company logo</span>
-            <DatabaseLogo className="w-28 md:w-32" />
+            <div className="flex items-center">
+              <span className="flex size-11 items-center justify-center">
+                <Logo className="w-10 h-10" />
+              </span>
+              <div>
+                <span className="hidden sm:block text-md font-semibold text-astral-700 dark:text-gray-50">
+                  ProcLogic
+                </span>
+              </div>
+            </div>
           </Link>
           <nav className="hidden md:absolute md:left-1/2 md:top-1/2 md:block md:-translate-x-1/2 md:-translate-y-1/2 md:transform">
             <div className="flex items-center gap-10 font-medium">
@@ -76,15 +71,19 @@ export function Navigation() {
             </div>
           </nav>
           <div className=" gap-2 md:flex-row hidden md:flex">
-            <Button className="h-10 font-semibold bg-transparent border border-indigo-500 text-indigo-700 hover:bg-transparent">
-              Aanmelden
-            </Button>
-            <Button className="h-10 font-semibold">
-              Registreer
-            </Button>
+            <Link href="https://app.proclogic.be/">
+              <Button className="h-10 font-semibold bg-transparent border border-astral-500 text-astral-700 hover:bg-transparent">
+                Aanmelden
+              </Button>
+            </Link>
+            <Link href="/pricing">
+              <Button className="h-10 font-semibold">
+                Registreer
+              </Button>
+            </Link>
           </div>
           <div className="flex gap-x-2 md:hidden">
-            <Button className="h-10 font-semibold bg-transparent border border-indigo-500 text-indigo-700 hover:bg-transparent text-xs">
+            <Button className="h-10 font-semibold bg-transparent border border-astral-500 text-astral-700 hover:bg-transparent text-xs">
               Aanmelden
             </Button>
             <Button className="text-xs">Registreer</Button>

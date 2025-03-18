@@ -81,7 +81,7 @@ export const Bold = (props: React.HTMLAttributes<HTMLSpanElement>) => (
 export function CustomLink(props: any) {
   let href = props.href
   const style =
-    "text-indigo-600 font-medium hover:text-indigo-500 dark:text-indigo-500 dark:hover:text-indigo-400"
+    "text-astral-600 font-medium hover:text-astral-500 dark:text-astral-500 dark:hover:text-astral-400"
   if (href.startsWith("/")) {
     return (
       <Link className={style} href={href} {...props}>
@@ -111,7 +111,7 @@ export const ChangelogEntry = ({
   <div className="relative my-20 flex flex-col justify-center gap-x-14 border-b border-gray-200 md:flex-row dark:border-gray-800">
     <div className="mb-4 md:mb-10 md:w-1/3">
       <div className="sticky top-24 flex items-center space-x-2 md:block md:space-x-0 md:space-y-1.5">
-        <span className="inline-flex items-center rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-700/10 dark:bg-indigo-500/20 dark:text-indigo-400 dark:ring-indigo-400/10">
+        <span className="inline-flex items-center rounded-lg bg-astral-50 px-2.5 py-1 text-xs font-medium text-astral-700 ring-1 ring-inset ring-astral-700/10 dark:bg-astral-500/20 dark:text-astral-400 dark:ring-astral-400/10">
           {version}
         </span>
         <span className="block whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">

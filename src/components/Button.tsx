@@ -24,12 +24,12 @@ const buttonVariants = tv({
         // text color
         "text-white dark:text-white",
         // background color
-        "bg-indigo-600 dark:bg-indigo-500",
+        "bg-astral-600 dark:bg-astral-500",
         // hover color
-        "hover:bg-indigo-700 dark:hover:bg-indigo-400",
+        "hover:bg-astral-700 dark:hover:bg-astral-400",
         // disabled
-        "disabled:bg-indigo-100 disabled:text-indigo-400",
-        "dark:disabled:bg-indigo-800 dark:disabled:text-indigo-600",
+        "disabled:bg-astral-100 disabled:text-astral-400",
+        "dark:disabled:bg-astral-800 dark:disabled:text-astral-600",
       ],
       secondary: [
         // border
@@ -94,7 +94,7 @@ const buttonVariants = tv({
 
 interface ButtonProps
   extends React.ComponentPropsWithoutRef<"button">,
-    VariantProps<typeof buttonVariants> {
+  VariantProps<typeof buttonVariants> {
   asChild?: boolean
   isLoading?: boolean
   loadingText?: string

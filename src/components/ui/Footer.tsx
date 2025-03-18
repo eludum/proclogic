@@ -1,32 +1,31 @@
 import { RiArrowRightUpLine } from "@remixicon/react"
 import Link from "next/link"
-import { DatabaseLogo } from "../../../public/DatabaseLogo"
-import ThemeSwitch from "../ThemeSwitch"
+import { Logo } from "../../../public/Logo"
 
 const navigation = {
   product: [
-    { name: "Enterprise", href: "#", external: false },
-    { name: "Pricing", href: "/pricing", external: false },
-    { name: "Docs", href: "#", external: false },
-    { name: "Changelog", href: "/changelog", external: false },
+    { name: "Aanbestedingen", href: "/publications", external: false },
+    { name: "ProcLogic AI", href: "/proclogic-ai", external: false },
+    { name: "Tarieven", href: "/pricing", external: false },
+    { name: "API Documentatie", href: "/docs", external: false },
   ],
   resources: [
-    { name: "FAQs", href: "/pricing#faq-title", external: false },
-    { name: "GitHub", href: "#", external: true },
-    { name: "Discord", href: "#", external: true },
-    { name: "YouTube", href: "#", external: true },
+    { name: "Veelgestelde vragen", href: "/pricing#faq-title", external: false },
+    { name: "Blog", href: "/blog", external: false },
+    { name: "Handleidingen", href: "/guides", external: false },
+    { name: "Webinars", href: "/webinars", external: true },
   ],
   company: [
-    { name: "About", href: "/about", external: false },
-    { name: "Careers", href: "#", external: true },
-    { name: "Contact", href: "#", external: false },
-    { name: "Status", href: "#", external: false },
+    { name: "Over Ons", href: "/about", external: false },
+    { name: "Team", href: "/team", external: false },
+    { name: "Contacteer Ons", href: "/contact", external: false },
+    { name: "Partner worden", href: "/partners", external: false },
   ],
   legal: [
-    { name: "Imprint", href: "#", external: false },
-    { name: "Privacy", href: "#", external: false },
-    { name: "Terms", href: "#", external: false },
-    { name: "DPA", href: "#", external: false },
+    { name: "Gebruiksvoorwaarden", href: "/terms", external: false },
+    { name: "Privacybeleid", href: "/privacy", external: false },
+    { name: "Cookiebeleid", href: "/cookies", external: false },
+    { name: "Verwerkersovereenkomst", href: "/dpa", external: false },
   ],
 }
 
@@ -36,15 +35,11 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-3 pb-8 pt-16 sm:pt-24 lg:pt-32">
         <div className="xl:grid xl:grid-cols-3 xl:gap-20">
           <div className="space-y-8">
-            <DatabaseLogo className="w-32 sm:w-40" />
+            <Logo className="w-18 h-18" />
             <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
-              Redefining the way databases are built and managed. Built in
-              Switzerland, made for the world.
+              Vind en analyseer publieke aanbestedingen eenvoudig met ProcLogic.
+              Ontwikkeld in België, gemaakt voor bedrijven die willen groeien.
             </p>
-            <div className="flex space-x-6">
-              <ThemeSwitch />
-            </div>
-            <div></div>
           </div>
           <div className="mt-16 grid grid-cols-1 gap-14 sm:gap-8 md:grid-cols-2 xl:col-span-2 xl:mt-0">
             <div className="grid grid-cols-2 gap-8">
@@ -114,7 +109,7 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-8">
               <div>
                 <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">
-                  Company
+                  Bedrijf
                 </h3>
                 <ul
                   role="list"
@@ -145,7 +140,7 @@ export default function Footer() {
               </div>
               <div>
                 <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">
-                  Legal
+                  Juridisch
                 </h3>
                 <ul
                   role="list"
@@ -179,8 +174,7 @@ export default function Footer() {
         </div>
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-8 sm:mt-20 sm:flex-row lg:mt-24 dark:border-gray-800">
           <p className="text-sm leading-5 text-gray-500 dark:text-gray-400">
-            &copy; {new Date().getFullYear()} Database, Inc. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} ProcLogic is een product van KoseLogic. Alle rechten voorbehouden.
           </p>
           <div className="rounded-full border border-gray-200 py-1 pl-1 pr-2 dark:border-gray-800">
             <div className="flex items-center gap-1.5">
@@ -189,7 +183,7 @@ export default function Footer() {
                 <div className="absolute inset-1 rounded-full bg-emerald-600 dark:bg-emerald-500" />
               </div>
               <span className="text-xs text-gray-700 dark:text-gray-50">
-                All systems operational
+                Alle systemen operationeel
               </span>
             </div>
           </div>

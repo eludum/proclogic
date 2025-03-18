@@ -1,42 +1,36 @@
-"use client"
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "../Accordion"
+} from "../Accordion";
 
 const faqs = [
   {
-    question:
-      "How secure is the database software in terms of protecting sensitive data?",
-    answer:
-      "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat",
+    question: "Wat is ProcLogic?",
+    answer: "ProcLogic is een intelligent platform voor het vinden en analyseren van publieke aanbestedingen. Het helpt bedrijven om relevante aanbestedingskansen te ontdekken op basis van hun profiel, biedt AI-analyses van aanbestedingsdocumenten, en stelt u in staat om efficiënt te communiceren over aanbestedingen."
   },
   {
-    question: "Can the database be self-hosted?",
-    answer:
-      "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat",
+    question: "Hoe vindt ProcLogic geschikte aanbestedingen voor mijn bedrijf?",
+    answer: "ProcLogic gebruikt AI-technologie om uw bedrijfsprofiel te vergelijken met beschikbare aanbestedingen. Het systeem analyseert factoren zoals uw sector, regio, activiteiten en accreditaties om een matchpercentage te berekenen. Aanbestedingen met een hoge match worden automatisch aanbevolen in uw dashboard."
   },
   {
-    question:
-      "Does the software support integration with other systems and applications?",
-    answer:
-      "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat",
+    question: "Kan ik met ProcLogic AI direct vragen stellen over aanbestedingen?",
+    answer: "Ja, ProcLogic beschikt over een ingebouwde AI-assistent waarmee u vragen kunt stellen over specifieke aanbestedingen. De AI heeft toegang tot alle documenten en kan snel antwoorden geven over vereisten, deadlines en andere belangrijke details. Dit helpt u om sneller te beslissen of een aanbesteding geschikt is voor uw bedrijf."
   },
   {
-    question:
-      "How easy is it to back up and restore data using the database software?",
-    answer:
-      "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat",
+    question: "Hoe werkt het opslaan en bijhouden van aanbestedingen?",
+    answer: "U kunt interessante aanbestedingen eenvoudig opslaan in uw persoonlijke lijst. ProcLogic houdt bij welke aanbestedingen u heeft bekeken en geeft notificaties over belangrijke updates, zoals naderende deadlines. Zo mist u nooit meer een kans of deadline."
   },
   {
-    question:
-      "What level of technical support and maintenance is provided for the software?",
-    answer:
-      "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat",
+    question: "Welke filters kan ik gebruiken om aanbestedingen te zoeken?",
+    answer: "ProcLogic biedt uitgebreide filtermogelijkheden, waaronder zoeken op sector, regio, CPV-codes, datumbereik en status. Premium gebruikers hebben toegang tot geavanceerde filters en kunnen zoeken in de volledige tekst van aanbestedingsdocumenten."
   },
-]
+  {
+    question: "Hoe beveiligd is mijn bedrijfsinformatie in ProcLogic?",
+    answer: "ProcLogic gebruikt geavanceerde beveiligingsmaatregelen om uw gegevens te beschermen. Alle communicatie verloopt via versleutelde verbindingen, en we gebruiken veilige authenticatie via Clerk. Uw bedrijfsgegevens worden alleen gebruikt om relevante aanbestedingen te vinden en worden nooit gedeeld met derden."
+  }
+];
 
 export function Faqs() {
   return (
@@ -47,18 +41,17 @@ export function Faqs() {
             id="faq-title"
             className="inline-block scroll-my-24 bg-linear-to-br from-gray-900 to-gray-800 bg-clip-text py-2 pr-2 text-2xl font-bold tracking-tighter text-transparent lg:text-3xl dark:from-gray-50 dark:to-gray-300"
           >
-            Frequently Asked Questions
+            Veelgestelde vragen
           </h2>
           <p className="mt-4 text-base leading-7 text-gray-600 dark:text-gray-400">
-            Can&rsquo;t find the answer you&rsquo;re looking for? Don&rsquo;t
-            hesitate to get in touch with our{" "}
+            Kunt u het antwoord niet vinden dat u zoekt? Neem dan gerust contact op met ons{" "}
             <a
-              href="#"
-              className="font-medium text-indigo-600 hover:text-indigo-300 dark:text-indigo-400"
+              href="/contact"
+              className="font-medium text-astral-600 hover:text-astral-300 dark:text-astral-400"
             >
-              customer support
+              supportteam
             </a>{" "}
-            team.
+            voor persoonlijke hulp.
           </p>
         </div>
         <div className="col-span-full mt-6 lg:col-span-7 lg:mt-0">

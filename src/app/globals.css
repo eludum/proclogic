@@ -5,21 +5,27 @@
 @theme {
   --font-handwriting: NanumPenScript;
 
+  --color-astral-50: #f1f9fa;
+  --color-astral-100: #daedf3;
+  --color-astral-200: #badbe7;
+  --color-astral-300: #8ac1d6;
+  --color-astral-400: #539ebd;
+  --color-astral-500: #3883a4;
+  --color-astral-600: #316a89;
+  --color-astral-700: #2d5771;
+  --color-astral-800: #2c4a5e;
+  --color-astral-900: #283f51;
+  --color-astral-950: #162836;
+
   --animate-hide: hide 150ms cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-slide-down-and-fade: slideDownAndFade 150ms
-    cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-slide-left-and-fade: slideLeftAndFade 150ms
-    cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-slide-up-and-fade: slideUpAndFade 150ms
-    cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-slide-right-and-fade: slideRightAndFade 150ms
-    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-down-and-fade: slideDownAndFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-left-and-fade: slideLeftAndFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up-and-fade: slideUpAndFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-right-and-fade: slideRightAndFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
   --animate-accordion-open: accordionOpen 150ms cubic-bezier(0.87, 0, 0.13, 1);
   --animate-accordion-close: accordionClose 150ms cubic-bezier(0.87, 0, 0.13, 1);
-  --animate-dialog-overlay-show: dialogOverlayShow 150ms
-    cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-dialog-content-show: dialogContentShow 150ms
-    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-dialog-overlay-show: dialogOverlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-dialog-content-show: dialogContentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
   --animate-slide-down-fade: slide-down-fade ease-in-out;
   --animate-slide-up-fade: slide-up-fade ease-in-out;
 
@@ -27,99 +33,120 @@
     from {
       opacity: 1;
     }
+
     to {
       opacity: 0;
     }
   }
+
   @keyframes slideDownAndFade {
     from {
       opacity: 0;
       transform: translateY(-6px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
+
   @keyframes slideLeftAndFade {
     from {
       opacity: 0;
       transform: translateX(6px);
     }
+
     to {
       opacity: 1;
       transform: translateX(0);
     }
   }
+
   @keyframes slideUpAndFade {
     from {
       opacity: 0;
       transform: translateY(6px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
+
   @keyframes slideRightAndFade {
     from {
       opacity: 0;
       transform: translateX(-6px);
     }
+
     to {
       opacity: 1;
       transform: translateX(0);
     }
   }
+
   @keyframes accordionOpen {
     from {
       height: 0px;
     }
+
     to {
       height: var(--radix-accordion-content-height);
     }
   }
+
   @keyframes accordionClose {
     from {
       height: var(--radix-accordion-content-height);
     }
+
     to {
       height: 0px;
     }
   }
+
   @keyframes dialogOverlayShow {
     from {
       opacity: 0;
     }
+
     to {
       opacity: 1;
     }
   }
+
   @keyframes dialogContentShow {
     from {
       opacity: 0;
       transform: translate(-50%, -45%) scale(0.95);
     }
+
     to {
       opacity: 1;
       transform: translate(-50%, -50%) scale(1);
     }
   }
+
   @keyframes slide-up-fade {
     from {
       opacity: 0;
       transform: translateY(12px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0px);
     }
   }
+
   @keyframes slide-down-fade {
     from {
       opacity: 0;
       transform: translateY(-26px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0px);
@@ -136,6 +163,7 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+
   *,
   ::after,
   ::before,
@@ -163,6 +191,7 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
+
 code {
   counter-reset: step;
   counter-increment: step 0;
@@ -173,6 +202,7 @@ code .line::before {
   counter-increment: step;
   @apply mr-8 inline-block w-4 text-right text-gray-600;
 }
+
 .mask {
   mask-image: radial-gradient(rgba(0, 0, 0, 1) 0%, transparent 80%);
 }
@@ -194,6 +224,6 @@ a {
   content: "#";
 }
 
-*:hover > .anchor-link {
+*:hover>.anchor-link {
   @apply visible;
 }

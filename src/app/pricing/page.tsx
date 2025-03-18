@@ -1,9 +1,10 @@
 "use client"
 import { Badge } from "@/components/Badge"
 import { Button } from "@/components/Button"
+import { Switch } from "@/components/Switch"
 import { Tooltip } from "@/components/Tooltip"
 import { ArrowAnimated } from "@/components/ui/ArrowAnimated"
-import { Faqs } from "@/components/ui/Faqs"
+
 import { cx } from "@/lib/utils"
 import {
   RiCheckLine,
@@ -14,74 +15,84 @@ import {
   RiSubtractLine,
 } from "@remixicon/react"
 import Link from "next/link"
-import { Fragment } from "react"
+import { Fragment, useState } from "react"
 
 interface Plan {
   name: string
   price: string
+  yearlyPrice: string
   description: string
   capacity: string[]
   features: string[]
-  isStarter: boolean
   isRecommended: boolean
+  isCustom: boolean
   buttonText: string
   buttonLink: string
-  isComing?: boolean
 }
 
 const plans: Plan[] = [
   {
-    name: "Gratis",
-    price: "€0",
+    name: "Starter",
+    price: "€89",
+    yearlyPrice: "€75",
     description:
-      "Direct toegang tot aanbestedingen zonder gedoe met proefversies.",
-    capacity: ["Onbeperkt aantal gebruikers"],
+      "Voor bedrijven die regelmatig inschrijven op aanbestedingen.",
+    capacity: ["Onbeperkt aantal gebruikers", "Direct starten"],
     features: [
       "Zoeken op titel en beschrijving",
       "Bekijk actieve aanbestedingen",
       "Zie deadlines en sectoren",
-      "1 document per aanbesteding",
-    ],
-    isStarter: true,
-    isRecommended: false,
-    buttonText: "Direct beginnen",
-    buttonLink: "#",
-  },
-  {
-    name: "Starter",
-    price: "€89",
-    description: "Voor bedrijven onder de nationale publicatiegrens van €143.000.",
-    capacity: ["Onbeperkt aantal gebruikers", "7 dagen gratis proberen"],
-    features: [
-      "Alles uit Gratis",
+      "AI-samenvatting van publicaties",
       "Aanbevelingen op maat",
       "Volgen van publicaties",
-      "Dagelijkse mails (max. 5 per week)",
-      "AI-samenvatting van publicaties",
+      "Dagelijkse mails (onbeperkt)",
     ],
-    isStarter: false,
     isRecommended: true,
-    buttonText: "Start 7-daagse proefperiode",
+    isCustom: false,
+    buttonText: "Begin direct",
     buttonLink: "#",
   },
   {
     name: "Team",
-    price: "€149",
+    price: "€189",
+    yearlyPrice: "€159",
     description:
       "Uitgebreide mogelijkheden voor teams die meerdere aanbestedingen volgen.",
-    capacity: ["Onbeperkt aantal gebruikers", "Prioriteit onboarding"],
+    capacity: ["Onbeperkt aantal gebruikers", "Premium ondersteuning"],
     features: [
       "Alles uit Starter",
       "Verwerking van alle documenten",
       "AI-samenvatting van alle bestanden",
       "Werkruimtes voor interne documenten",
       "Concurrentieanalyse en rapportages",
+      "Dagelijkse relevante publicaties (onbeperkt)",
+      "Geavanceerde profielconfiguratie",
     ],
-    isStarter: false,
     isRecommended: false,
-    buttonText: "Kom op de wachtlijst",
+    isCustom: false,
+    buttonText: "Begin nu",
     buttonLink: "#",
-    isComing: true,
+  },
+  {
+    name: "Custom",
+    price: "Op maat",
+    yearlyPrice: "Op maat",
+    description:
+      "Enterprise-oplossing voor grotere organisaties met specifieke wensen.",
+    capacity: ["Onbeperkt aantal gebruikers", "Persoonlijke accountmanager"],
+    features: [
+      "Alles uit Team",
+      "API-integratie",
+      "Op maat ontwikkelde AI-modellen",
+      "Single Sign-On (SSO)",
+      "SLA-garanties",
+      "Uitgebreide analysemogelijkheden",
+      "Aangepaste workflows",
+    ],
+    isRecommended: false,
+    isCustom: true,
+    buttonText: "Neem contact op",
+    buttonLink: "#",
   },
 ]
 
@@ -103,22 +114,22 @@ const sections: Section[] = [
       {
         name: "Zoeken op titel en beschrijving",
         tooltip: "Doorzoek aanbestedingen op relevante trefwoorden en beschrijvingen.",
-        plans: { "Gratis": true, "Starter": true, "Team": true },
+        plans: { "Starter": true, "Team": true, "Custom": true },
       },
       {
         name: "Bekijk actieve aanbestedingen",
         tooltip: "Zie alle aanbestedingen die momenteel actief zijn.",
-        plans: { "Gratis": true, "Starter": true, "Team": true },
+        plans: { "Starter": true, "Team": true, "Custom": true },
       },
       {
         name: "Documenten bekijken",
         tooltip: "Toegang tot de documenten die bij aanbestedingen worden geleverd.",
-        plans: { "Gratis": "1 document", "Starter": "1 document", "Team": "Alle documenten" },
+        plans: { "Starter": "Alle documenten", "Team": "Alle documenten", "Custom": "Alle documenten" },
       },
       {
         name: "Deadlines en sectoren",
         tooltip: "Bekijk belangrijke deadlines en sectorcategorieën.",
-        plans: { "Gratis": true, "Starter": true, "Team": true },
+        plans: { "Starter": true, "Team": true, "Custom": true },
       },
     ],
   },
@@ -128,22 +139,27 @@ const sections: Section[] = [
       {
         name: "AI-samenvatting beschrijving",
         tooltip: "Laat AI de belangrijkste punten uit de beschrijving halen.",
-        plans: { "Starter": true, "Team": true },
+        plans: { "Starter": true, "Team": true, "Custom": true },
       },
       {
         name: "AI-samenvatting alle documenten",
         tooltip: "AI verwerkt en vat alle documenten samen voor een compleet overzicht.",
-        plans: { "Team": true },
+        plans: { "Team": true, "Custom": true },
       },
       {
         name: "Aanbevelingen op maat",
         tooltip: "Krijg persoonlijke aanbevelingen die passen bij uw bedrijfsprofiel.",
-        plans: { "Starter": true, "Team": true },
+        plans: { "Starter": true, "Team": true, "Custom": true },
       },
       {
         name: "Concurrentieanalyse",
         tooltip: "Inzicht in wat concurrenten hebben gewonnen en voor welk bedrag.",
-        plans: { "Team": true },
+        plans: { "Team": true, "Custom": true },
+      },
+      {
+        name: "Op maat ontwikkelde AI-modellen",
+        tooltip: "Specifiek voor uw sector aangepaste AI-modellen.",
+        plans: { "Custom": true },
       },
     ],
   },
@@ -153,22 +169,27 @@ const sections: Section[] = [
       {
         name: "Updates via e-mail",
         tooltip: "Ontvang updates wanneer aanbestedingen worden aangepast.",
-        plans: { "Starter": true, "Team": true },
+        plans: { "Starter": true, "Team": true, "Custom": true },
       },
       {
         name: "Dagelijkse relevante publicaties",
         tooltip: "AI selecteert dagelijks de meest relevante aanbestedingen voor u.",
-        plans: { "Starter": "Max. 5 per week", "Team": "Onbeperkt" },
+        plans: { "Starter": "Onbeperkt", "Team": "Onbeperkt", "Custom": "Onbeperkt" },
       },
       {
         name: "Werkruimtes",
         tooltip: "Organiseer uw werk in aparte werkruimtes voor verschillende projecten.",
-        plans: { "Team": true },
+        plans: { "Team": true, "Custom": true },
       },
       {
         name: "Interne documenten koppelen",
         tooltip: "Voeg interne documenten zoals prijslijsten toe aan aanbestedingen.",
-        plans: { "Team": true },
+        plans: { "Team": true, "Custom": true },
+      },
+      {
+        name: "Aangepaste workflows",
+        tooltip: "Creëer workflows specifiek voor uw organisatie.",
+        plans: { "Custom": true },
       },
     ],
   },
@@ -177,21 +198,36 @@ const sections: Section[] = [
     features: [
       {
         name: "Onboarding & training",
-        plans: { "Starter": "€99 eenmalig (optioneel)", "Team": "€99 eenmalig (optioneel)" },
+        plans: { "Starter": "€99 eenmalig (optioneel)", "Team": "Inbegrepen", "Custom": "Inbegrepen + aangepast" },
       },
       {
         name: "Gebruikers",
-        plans: { "Gratis": "Onbeperkt", "Starter": "Onbeperkt", "Team": "Onbeperkt" },
+        plans: { "Starter": "Onbeperkt", "Team": "Onbeperkt", "Custom": "Onbeperkt" },
       },
       {
         name: "Profielconfiguratie",
-        plans: { "Starter": "Basis", "Team": "Geavanceerd" },
+        plans: { "Starter": "Basis", "Team": "Geavanceerd", "Custom": "Op maat" },
+      },
+      {
+        name: "SLA-garanties",
+        plans: { "Custom": true },
+      },
+      {
+        name: "Persoonlijke accountmanager",
+        plans: { "Custom": true },
       },
     ],
   },
 ]
 
 export default function Pricing() {
+  const [yearly, setYearly] = useState(false)
+
+  // Calculate prices based on billing period
+  const getPlanPrice = (plan) => {
+    return yearly ? plan.yearlyPrice : plan.price
+  }
+
   return (
     <div className="px-3">
       <section
@@ -203,16 +239,49 @@ export default function Pricing() {
         }}
       >
         <Badge>Prijzen</Badge>
-        <h1 className="mt-2 inline-block bg-gradient-to-br from-indigo-700 to-indigo-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-indigo-400 dark:to-indigo-300">
-          Onze plannen groeien met u mee
+        <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300">
+          Onze plannen groeien met je mee
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-gray-700 dark:text-gray-400">
-          ProcLogic biedt verschillende abonnementen die uw team helpen aanbestedingen te winnen. Onze flexibele prijsmodellen zorgen ervoor dat u effectief kunt werken binnen uw budget.
+          Wij bieden verschillende abonnementen aan die je helpen bij het winnen van overheidsopdrachten.
+          Kies het abonnement dat het beste bij je budget past en laat het met je bedrijf meegroeien.
         </p>
+
+        {/* Gratis zoekfunctie banner */}
+        <div className="mt-6 bg-astral-50 p-4 rounded-lg border border-astral-200 dark:bg-astral-900/20 dark:border-astral-800">
+          <p className="font-medium text-astral-800 dark:text-astral-200">
+            <span className="underline decoration-2 decoration-astral-400">Nieuw</span>: Begin direct met onze <Link href="/search" className="font-bold underline">gratis zoekfunctie</Link> zonder account!
+          </p>
+        </div>
       </section>
+
+      {/* Yearly/Monthly toggle */}
+      <div className="mt-12 flex justify-center items-center space-x-3">
+        <span className={cx(
+          "text-sm font-medium",
+          !yearly ? "text-gray-900 dark:text-white" : "text-gray-500 dark:text-gray-400"
+        )}>
+          Maandelijks
+        </span>
+        <Switch
+          checked={yearly}
+          onChange={() => setYearly(!yearly)}
+          className="relative inline-flex h-6 w-11 items-center rounded-full"
+        />
+        <span className={cx(
+          "text-sm font-medium flex items-center gap-2",
+          yearly ? "text-gray-900 dark:text-white" : "text-gray-500 dark:text-gray-400"
+        )}>
+          Jaarlijks
+          <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300">
+            15% korting
+          </span>
+        </span>
+      </div>
+
       <section
         id="pricing-overview"
-        className="mt-20 animate-slide-up-fade"
+        className="mt-12 animate-slide-up-fade"
         aria-labelledby="pricing-overview"
         style={{
           animationDuration: "600ms",
@@ -230,10 +299,10 @@ export default function Pricing() {
                       className="absolute inset-0 flex items-center"
                       aria-hidden="true"
                     >
-                      <div className="w-full border-t border-indigo-600 dark:border-indigo-400" />
+                      <div className="w-full border-t border-astral-600 dark:border-astral-400" />
                     </div>
                     <div className="relative flex justify-center">
-                      <span className="bg-white px-3 text-xs font-medium text-indigo-600 dark:bg-gray-950 dark:text-indigo-400">
+                      <span className="bg-white px-3 text-xs font-medium text-astral-600 dark:bg-gray-950 dark:text-astral-400">
                         Meest gekozen
                       </span>
                     </div>
@@ -250,11 +319,11 @@ export default function Pricing() {
                 </h2>
                 <div className="mt-3 flex items-center gap-x-3">
                   <span className="text-5xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">
-                    {plan.price}
+                    {getPlanPrice(plan)}
                   </span>
-                  {plan.price !== "€0" && (
+                  {!plan.isCustom && (
                     <div className="text-xs text-gray-600 dark:text-gray-400">
-                      per maand <br /> excl. BTW
+                      per {yearly ? "maand, jaarlijks betaald" : "maand"} <br /> excl. BTW
                     </div>
                   )}
                 </div>
@@ -263,22 +332,22 @@ export default function Pricing() {
                     {plan.description}
                   </p>
                   <div className="mt-6">
-                    {plan.isComing ? (
+                    {plan.isCustom ? (
                       <Button variant="secondary" asChild className="group">
                         <Link href={plan.buttonLink}>
                           {plan.buttonText}
                           <ArrowAnimated />
                         </Link>
                       </Button>
-                    ) : plan.isStarter ? (
-                      <Button variant="secondary" asChild className="group">
+                    ) : plan.isRecommended ? (
+                      <Button asChild className="group">
                         <Link href={plan.buttonLink}>
                           {plan.buttonText}
                           <ArrowAnimated />
                         </Link>
                       </Button>
                     ) : (
-                      <Button asChild className="group">
+                      <Button variant="secondary" asChild className="group">
                         <Link href={plan.buttonLink}>
                           {plan.buttonText}
                           <ArrowAnimated />
@@ -322,7 +391,7 @@ export default function Pricing() {
                       className="flex items-center gap-x-3 py-1.5"
                     >
                       <RiCheckLine
-                        className="size-4 shrink-0 text-indigo-600 dark:text-indigo-400"
+                        className="size-4 shrink-0 text-astral-600 dark:text-astral-400"
                         aria-hidden="true"
                       />
                       <span>{feature}</span>
@@ -352,13 +421,8 @@ export default function Pricing() {
                   {plan.name}
                 </h2>
                 <p className="text-sm font-normal text-gray-600 dark:text-gray-400">
-                  {plan.price} {plan.price !== "€0" && " / per maand"}
+                  {yearly ? plan.yearlyPrice : plan.price} {!plan.isCustom && (yearly ? " / maand (jaarlijks)" : " / per maand")}
                 </p>
-                {plan.isComing && (
-                  <span className="mt-2 inline-flex items-center rounded-full bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
-                    Binnenkort beschikbaar
-                  </span>
-                )}
               </div>
               <ul
                 role="list"
@@ -378,7 +442,7 @@ export default function Pricing() {
                             className="flex gap-x-3 py-2.5"
                           >
                             <RiCheckLine
-                              className="size-5 flex-none text-indigo-600 dark:text-indigo-400"
+                              className="size-5 flex-none text-astral-600 dark:text-astral-400"
                               aria-hidden="true"
                             />
                             <span>
@@ -424,7 +488,7 @@ export default function Pricing() {
                       Vergelijk abonnementen
                     </div>
                     <div className="text-sm font-normal text-gray-600 dark:text-gray-400">
-                      Prijs per maand (excl. BTW)
+                      Prijs per {yearly ? "maand (jaarlijks betaald)" : "maand"} (excl. BTW)
                     </div>
                   </th>
                   {plans.map((plan) => (
@@ -435,8 +499,8 @@ export default function Pricing() {
                     >
                       <div
                         className={cx(
-                          !plan.isStarter
-                            ? "text-indigo-600 dark:text-indigo-400"
+                          plan.isRecommended
+                            ? "text-astral-600 dark:text-astral-400"
                             : "text-gray-900 dark:text-gray-50",
                           "font-semibold leading-7",
                         )}
@@ -444,13 +508,8 @@ export default function Pricing() {
                         {plan.name}
                       </div>
                       <div className="text-sm font-normal text-gray-600 dark:text-gray-400">
-                        {plan.price} {plan.price !== "€0" && " / per maand"}
+                        {yearly ? plan.yearlyPrice : plan.price}
                       </div>
-                      {plan.isComing && (
-                        <span className="mt-2 inline-flex items-center rounded-full bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
-                          Binnenkort beschikbaar
-                        </span>
-                      )}
                     </th>
                   ))}
                 </tr>
@@ -473,7 +532,7 @@ export default function Pricing() {
                     {section.features.map((feature) => (
                       <tr
                         key={feature.name}
-                        className="transition hover:bg-indigo-50/30 dark:hover:bg-indigo-800/5"
+                        className="transition hover:bg-astral-50/30 dark:hover:bg-astral-800/5"
                       >
                         <th
                           scope="row"
@@ -502,7 +561,7 @@ export default function Pricing() {
                               <>
                                 {feature.plans[plan.name] === true ? (
                                   <RiCheckLine
-                                    className="h-5 w-5 text-indigo-600 dark:text-indigo-400"
+                                    className="h-5 w-5 text-astral-600 dark:text-astral-400"
                                     aria-hidden="true"
                                   />
                                 ) : (
@@ -535,22 +594,22 @@ export default function Pricing() {
                   </th>
                   {plans.map((plan) => (
                     <td key={plan.name} className="px-6 pt-6 lg:px-8">
-                      {plan.isComing ? (
+                      {plan.isCustom ? (
                         <Button
                           variant="light"
                           asChild
-                          className="group bg-transparent px-0 text-base text-indigo-600 hover:bg-transparent dark:bg-transparent dark:text-indigo-400 dark:hover:bg-transparent"
+                          className="group bg-transparent px-0 text-base text-astral-600 hover:bg-transparent dark:bg-transparent dark:text-astral-400 dark:hover:bg-transparent"
                         >
                           <Link href={plan.buttonLink}>
                             {plan.buttonText}
                             <ArrowAnimated />
                           </Link>
                         </Button>
-                      ) : plan.isStarter ? (
+                      ) : plan.isRecommended ? (
                         <Button
                           variant="light"
                           asChild
-                          className="group bg-transparent px-0 text-base hover:bg-transparent dark:bg-transparent dark:hover:bg-transparent"
+                          className="group bg-transparent px-0 text-base text-astral-600 hover:bg-transparent dark:bg-transparent dark:text-astral-400 dark:hover:bg-transparent"
                         >
                           <Link href={plan.buttonLink}>
                             {plan.buttonText}
@@ -561,7 +620,7 @@ export default function Pricing() {
                         <Button
                           variant="light"
                           asChild
-                          className="group bg-transparent px-0 text-base text-indigo-600 hover:bg-transparent dark:bg-transparent dark:text-indigo-400 dark:hover:bg-transparent"
+                          className="group bg-transparent px-0 text-base text-astral-600 hover:bg-transparent dark:bg-transparent dark:text-astral-400 dark:hover:bg-transparent"
                         >
                           <Link href={plan.buttonLink}>
                             {plan.buttonText}
@@ -578,6 +637,28 @@ export default function Pricing() {
         </div>
       </section>
 
+      {/* Gratis zoekfunctie sectie */}
+      <section className="mx-auto mt-24 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="bg-astral-50 dark:bg-astral-900/20 rounded-xl p-8 border border-astral-200 dark:border-astral-800">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-50">
+              Begin direct met zoeken – gratis en zonder account!
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-base text-gray-600 sm:mt-4 dark:text-gray-400">
+              Ontdek publieke aanbestedingen zonder account! Start direct met zoeken en ervaar de kracht van ProcLogic.
+            </p>
+            <div className="mt-6">
+              <Button asChild>
+                <Link href="/search">
+                  Probeer gratis zoeken
+                  <ArrowAnimated />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Voordelen sectie */}
       <section className="mx-auto mt-24 max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
@@ -585,7 +666,7 @@ export default function Pricing() {
             Waarom kiezen voor ProcLogic?
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-xl text-gray-500 sm:mt-4 dark:text-gray-400">
-            Onze oplossing bespaart u tijd en verhoogt uw slagingskans bij overheidsopdrachten.
+            Ons platform bespaart je kostbare tijd en vergroot je slaagkans bij overheidsopdrachten.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -593,7 +674,7 @@ export default function Pricing() {
             <div className="flow-root rounded-lg bg-gray-50 px-6 pb-8 dark:bg-gray-900">
               <div className="-mt-6">
                 <div>
-                  <span className="inline-flex items-center justify-center rounded-md bg-indigo-600 p-3 shadow-lg dark:bg-indigo-500">
+                  <span className="inline-flex items-center justify-center rounded-md bg-astral-600 p-3 shadow-lg dark:bg-astral-500">
                     <RiSearchLine className="h-6 w-6 text-white" aria-hidden="true" />
                   </span>
                 </div>
@@ -601,7 +682,7 @@ export default function Pricing() {
                   Efficiënt zoeken
                 </h3>
                 <p className="mt-5 text-base text-gray-500 dark:text-gray-400">
-                  Vind snel de relevante aanbestedingen die aansluiten bij uw bedrijfsprofiel zonder uren te spenderen aan handmatig zoeken.
+                  Zeg vaarwel tegen urenlang handmatig zoeken naar relevante publieke aanbestedingen. Met onze technologie vind je direct de overheidsopdrachten die het beste bij je bedrijfsprofiel passen.
                 </p>
               </div>
             </div>
@@ -610,7 +691,7 @@ export default function Pricing() {
             <div className="flow-root rounded-lg bg-gray-50 px-6 pb-8 dark:bg-gray-900">
               <div className="-mt-6">
                 <div>
-                  <span className="inline-flex items-center justify-center rounded-md bg-indigo-600 p-3 shadow-lg dark:bg-indigo-500">
+                  <span className="inline-flex items-center justify-center rounded-md bg-astral-600 p-3 shadow-lg dark:bg-astral-500">
                     <RiNotificationLine className="h-6 w-6 text-white" aria-hidden="true" />
                   </span>
                 </div>
@@ -627,23 +708,21 @@ export default function Pricing() {
             <div className="flow-root rounded-lg bg-gray-50 px-6 pb-8 dark:bg-gray-900">
               <div className="-mt-6">
                 <div>
-                  <span className="inline-flex items-center justify-center rounded-md bg-indigo-600 p-3 shadow-lg dark:bg-indigo-500">
+                  <span className="inline-flex items-center justify-center rounded-md bg-astral-600 p-3 shadow-lg dark:bg-astral-500">
                     <RiFileTextLine className="h-6 w-6 text-white" aria-hidden="true" />
                   </span>
                 </div>
                 <h3 className="mt-8 text-lg font-medium tracking-tight text-gray-900 dark:text-gray-50">
-                  AI-samenvattingen
+                  AI-gestuurd
                 </h3>
                 <p className="mt-5 text-base text-gray-500 dark:text-gray-400">
-                  Lees complexe aanbestedingsdocumenten in een fractie van de tijd dankzij onze AI-technologie die de essentie eruit haalt.
+                  Haal de essentie uit lange en complexe aanbestedingsdocumenten met de kracht van onze AI-technologie.
                 </p>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      <Faqs />
     </div>
   )
 }
