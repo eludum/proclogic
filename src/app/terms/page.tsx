@@ -140,7 +140,7 @@ export default function TermsAndConditionsPage() {
           <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 text-center">
             <p className="text-sm text-gray-500 dark:text-gray-400">
               Deze algemene voorwaarden zijn van toepassing op alle diensten van ProcLogic.
-              Door gebruik te maken van onze diensten,, accepteert u deze voorwaarden.
+              Door gebruik te maken van onze diensten, accepteert u deze voorwaarden.
             </p>
           </div>
         </div>
