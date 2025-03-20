@@ -22,7 +22,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="flex flex-col items-center justify-center text-center sm:mt-32 px-3 relative"
+      className="flex flex-col items-center justify-center text-center mt-20 sm:mt-32 px-3 relative"
     >
 
       {/* Main heading with animated gradient */}
