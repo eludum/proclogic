@@ -44,7 +44,7 @@ export default function Hero() {
 
       {/* Search with animated counter */}
       <div className="mt-12 animate-slide-up-fade max-w-lg mx-auto w-full sm:py-1 text-center relative" style={{ animationDuration: "1100ms" }}>
-        <SearchDialog searchTerm={`Doorzoek ${countNumber}+ actieve aanbestedingen`} />
+        <SearchDialog searchTerm={`Zoek uit ${countNumber}+ actieve aanbestedingen`} />
       </div>
 
       {/* Hero image with better handling for dark mode */}
