@@ -1,6 +1,5 @@
 "use client"
 
-import { Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import HeroImage from "./HeroImage"
 import SearchDialog from "./SearchDialog"
@@ -23,19 +22,13 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mt-24 flex flex-col items-center justify-center text-center sm:mt-32 px-3 relative"
+      className="flex flex-col items-center justify-center text-center sm:mt-32 px-3 relative"
     >
-
-      {/* Hero pill badge */}
-      <div className="mb-8 animate-fade-in flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 shadow-sm border border-gray-200 dark:bg-gray-800/70 dark:text-gray-300 dark:border-gray-700">
-        <Sparkles size={16} className="text-astral-500" />
-        <span>De slimste oplossing voor overheidsopdrachten</span>
-      </div>
 
       {/* Main heading with animated gradient */}
       <h1
         id="hero-title"
-        className="inline-block animate-slide-up-fade bg-gradient-to-br from-astral-700 via-astral-600 to-astral-700 bg-clip-text p-2 text-5xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-astral-400 dark:via-astral-300 dark:to-astral-400"
+        className="mt-15 inline-block animate-slide-up-fade bg-gradient-to-br from-astral-700 via-astral-600 to-astral-700 bg-clip-text p-2 text-5xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-astral-400 dark:via-astral-300 dark:to-astral-400"
         style={{ animationDuration: "700ms" }}
       >
         Win overheidsopdrachten

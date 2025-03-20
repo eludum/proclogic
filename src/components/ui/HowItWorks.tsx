@@ -1,9 +1,9 @@
 "use client"
 
-import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { RiArrowRightLine, RiBarChart2Line, RiChatSmile2Line, RiNotification4Line } from '@remixicon/react';
-import { CalendarClock, CheckCircle, Clock, FileText, Search, Star } from 'lucide-react';
+import { CalendarClock, CheckCircle, Clock, Search, Star } from 'lucide-react';
+import Link from 'next/link';
 
 export default function HowItWorksSection() {
   // Fake data to simulate the app's components with construction focus in Belgium
@@ -46,25 +46,71 @@ export default function HowItWorksSection() {
     { role: "assistant", content: "De belangrijkste vereisten voor deze aanbesteding zijn:\n\n1. Minimaal 5 jaar ervaring met openbare bouwprojecten\n2. VCA-certificering voor alle betrokken aannemers\n3. Ervaring met duurzame bouwmaterialen en BREEAM-standaarden\n4. Een team van tenminste 2 projectleiders en 10 vakbekwame arbeiders" }
   ];
 
+  // Overzichtsbord columns and items for the workflow visualization
+  const kanbanColumns = [
+    {
+      id: "new",
+      title: "Nieuw",
+      color: "#3883a4", // Astral color
+      items: [
+        {
+          id: "item-1",
+          title: "Renovatie van gemeentelijk administratief centrum",
+          organisation: "Stad Gent",
+          deadline: "2025-05-12",
+          notes: "Vereisten te analyseren."
+        }
+      ]
+    },
+    {
+      id: "analyzing",
+      title: "In analyse",
+      color: "#fbbf24", // Amber color
+      items: [
+        {
+          id: "item-2",
+          title: "Heraanleg van fietsinfrastructuur in stadscentrum",
+          organisation: "Stad Antwerpen",
+          deadline: "2025-04-28",
+          notes: "Kostprijsberekening nodig."
+        }
+      ]
+    },
+    {
+      id: "bidding",
+      title: "Inschrijving",
+      color: "#10b981", // Emerald color
+      items: [
+        {
+          id: "item-3",
+          title: "Bouw van nieuw schoolgebouw met sportfaciliteiten",
+          organisation: "Gemeente Leuven",
+          deadline: "2025-06-15",
+          notes: "Offerte in voorbereiding."
+        }
+      ]
+    }
+  ];
+
   // Function to format date
-  const formatDate = (dateString) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  const formatDate = (dateString: string | number | Date) => {
+    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
     return new Date(dateString).toLocaleDateString('nl-NL', options);
   };
 
   // Function to calculate days remaining
-  const getDaysRemaining = (dateString) => {
+  const getDaysRemaining = (dateString: string | number | Date) => {
     const deadline = new Date(dateString);
     const today = new Date();
-    const diffTime = deadline - today;
+    const diffTime = deadline.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     return diffDays;
   };
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-3 pt-20 pb-24">
+    <section className="mx-auto w-full max-w-6xl px-3 pt-25 pb-25">
       <div className="text-center mb-16">
-        <h2 className="font-bold text-3xl tracking-tight mb-4">Zo werkt ProcLogic</h2>
+        <h2 className="mb-4 bg-gradient-to-br from-astral-700 via-astral-600 to-astral-700 bg-clip-text p-2 text-3xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-astral-400 dark:via-astral-300 dark:to-astral-400">Zo werkt ProcLogic</h2>
         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
           Ontdek hoe ProcLogic je zoektocht naar relevante overheidsopdrachten transformeert met AI-technologie
         </p>
@@ -73,10 +119,10 @@ export default function HowItWorksSection() {
       {/* Step 1: AI-matching and discovery */}
       <div className="relative mb-20">
         <div className="absolute left-1/2 transform -translate-x-1/2 -top-8">
-          <div className="bg-astral-100 text-astral-700 dark:bg-astral-900 dark:text-astral-300 rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl shadow-md">1</div>
+          <div className="bg-astral-100 text-astral-700 dark:bg-astral-900 dark:text-astral-300 rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl ">1</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg p-6 border border-gray-100 dark:border-gray-800">
+        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-6 border border-gray-100 dark:border-gray-800">
           <div className="flex flex-col md:flex-row gap-8">
             <div className="flex-1">
               <h3 className="text-xl font-semibold mb-3 flex items-center">
@@ -112,7 +158,6 @@ export default function HowItWorksSection() {
             <div className="md:w-1/2 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-4 shrink-0">
               <div className="flex items-center justify-between mb-3">
                 <h4 className="font-medium">Aanbevolen aanbestedingen</h4>
-                <Badge>AI-Selectie</Badge>
               </div>
 
               <div className="space-y-3">
@@ -149,10 +194,10 @@ export default function HowItWorksSection() {
       {/* Step 2: AI Chat and Analysis */}
       <div className="relative mb-20">
         <div className="absolute left-1/2 transform -translate-x-1/2 -top-8">
-          <div className="bg-astral-100 text-astral-700 dark:bg-astral-900 dark:text-astral-300 rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl shadow-md">2</div>
+          <div className="bg-astral-100 text-astral-700 dark:bg-astral-900 dark:text-astral-300 rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl ">2</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg p-6 border border-gray-100 dark:border-gray-800">
+        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-6 border border-gray-100 dark:border-gray-800">
           <div className="flex flex-col md:flex-row gap-8">
             {/* Interactive component mockup (Chat) */}
             <div className="md:w-1/2 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0">
@@ -226,13 +271,13 @@ export default function HowItWorksSection() {
         </div>
       </div>
 
-      {/* Step 3: Tracking and Workflow */}
+      {/* Step 3: Kanban Board Workflow Management */}
       <div className="relative mb-12">
         <div className="absolute left-1/2 transform -translate-x-1/2 -top-8">
-          <div className="bg-astral-100 text-astral-700 dark:bg-astral-900 dark:text-astral-300 rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl shadow-md">3</div>
+          <div className="bg-astral-100 text-astral-700 dark:bg-astral-900 dark:text-astral-300 rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl ">3</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg p-6 border border-gray-100 dark:border-gray-800">
+        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-6 border border-gray-100 dark:border-gray-800">
           <div className="flex flex-col md:flex-row gap-8">
             <div className="flex-1">
               <h3 className="text-xl font-semibold mb-3 flex items-center">
@@ -240,22 +285,21 @@ export default function HowItWorksSection() {
                 Beheer je inschrijvingsproces
               </h3>
               <p className="mb-5 text-gray-600 dark:text-gray-400">
-                Houd alles bij in één overzichtelijke werkruimte: deadlines, documenten, notities en statusupdates. Ontvang proactieve herinneringen zodat je geen deadline meer mist.
-              </p>
+                Houd alles bij in één overzichtelijke werkruimte: deadlines, notities en statusupdates. Ontvang proactieve herinneringen zodat je geen deadline meer mist.              </p>
 
               {/* Key Features for Step 3 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                <div className="flex items-start gap-2">
-                  <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
-                  <span className="text-sm">Notificaties voor deadlines en updates</span>
-                </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
                   <span className="text-sm">Visueel overzichtsbord om je projectfasen te beheren</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
-                  <span className="text-sm">Overzichtelijke bewaring van aanbestedingsdocumenten</span>
+                  <span className="text-sm">Alle aanbestedingsdocumenten en vragen op één plek</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
+                  <span className="text-sm">Notificaties voor deadlines en updates</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
@@ -264,41 +308,61 @@ export default function HowItWorksSection() {
               </div>
             </div>
 
-            {/* Interactive component mockup */}
+            {/* Kanban Board mockup */}
             <div className="md:w-1/2 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-4 shrink-0">
               <div className="flex items-center justify-between mb-4">
-                <h4 className="font-medium">Aanbestedingen tijdlijn</h4>
+                <h4 className="font-medium">Aanbestedingen Overzichtsbord</h4>
                 <div className="flex items-center gap-2">
                   <RiNotification4Line className="text-astral-600 dark:text-astral-400" />
-                  <Badge variant="subtle">Aankomend</Badge>
                 </div>
               </div>
 
-              <div className="space-y-6 relative">
-                {/* Timeline line */}
-                <div className="absolute left-1.5 top-1 h-full w-0.5 bg-gray-200 dark:bg-gray-700"></div>
-
-                {/* Timeline items */}
-                {fakePublications.map((pub, index) => (
-                  <div key={index} className="flex gap-4 relative">
-                    <div className={`h-4 w-4 rounded-full mt-1.5 shrink-0 z-10 ${index === 0
-                      ? 'bg-astral-500 ring-4 ring-astral-100 dark:ring-astral-900/30'
-                      : 'bg-gray-300 dark:bg-gray-600'
-                      }`}></div>
-                    <div className="flex-1 bg-white dark:bg-slate-900 rounded-md p-3 border border-gray-200 dark:border-gray-700">
-                      <div className="flex justify-between items-start mb-1">
-                        <h5 className="text-sm font-medium mb-1">{pub.title}</h5>
+              <div className="flex gap-3 overflow-x-auto pb-2">
+                {kanbanColumns.map((column) => (
+                  <div
+                    key={column.id}
+                    className="w-[220px] flex-shrink-0 rounded-md bg-white dark:bg-slate-900 border border-gray-200 dark:border-gray-700 overflow-hidden"
+                  >
+                    {/* Column header */}
+                    <div
+                      className="px-3 py-2 border-b border-gray-200 dark:border-gray-700 flex items-center"
+                      style={{ backgroundColor: `${column.color}20` }} // Using color with transparency
+                    >
+                      <div
+                        className="w-3 h-3 rounded-full mr-2"
+                        style={{ backgroundColor: column.color }}
+                      ></div>
+                      <h5 className="font-medium text-sm">{column.title}</h5>
+                      <div className="ml-1 flex items-center justify-center w-5 h-5 rounded-full bg-gray-100 dark:bg-gray-800 text-xs">
+                        {column.items.length}
                       </div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400 mb-2">{pub.organisation}</div>
-                      <div className="flex justify-between items-center text-xs">
-                        <div className="flex items-center">
-                          <CalendarClock size={14} className="mr-1 text-gray-400" />
-                          <span>Deadline: {formatDate(pub.deadline)}</span>
+                    </div>
+
+                    {/* Column items */}
+                    <div className="p-2 space-y-2">
+                      {column.items.map((item) => (
+                        <div
+                          key={item.id}
+                          className="bg-white dark:bg-slate-800 p-2 rounded shadow-sm border border-gray-100 dark:border-gray-700 cursor-grab"
+                        >
+                          <h6 className="text-xs font-medium mb-1 line-clamp-2">{item.title}</h6>
+                          <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+                            <span className="truncate">{item.organisation}</span>
+                          </div>
+                          <div className="flex items-center justify-between mt-2 text-xs">
+                            <div className="flex items-center">
+                              <CalendarClock size={12} className="mr-1 text-gray-400" />
+                              <span>{formatDate(item.deadline).split(' ').slice(0, 2).join(' ')}</span>
+                            </div>
+                          </div>
+                          <div className="mt-1 text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 p-1 rounded line-clamp-2 border-l-2 border-gray-300 dark:border-gray-600 pl-1">
+                            {item.notes}
+                          </div>
                         </div>
-                        <div className="flex items-center">
-                          <FileText size={14} className="mr-1 text-gray-400" />
-                          <span>Documenten: {3 + index}</span>
-                        </div>
+                      ))}
+                      {/* Empty state card */}
+                      <div className="border border-dashed border-gray-200 dark:border-gray-700 rounded p-2 text-center text-xs text-gray-500 dark:text-gray-400">
+                        Sleep kaarten hierheen...
                       </div>
                     </div>
                   </div>
@@ -317,8 +381,10 @@ export default function HowItWorksSection() {
           Begin vandaag nog met het ontdekken van nieuwe kansen!
         </p>
         <div className="flex justify-center gap-4">
-          <Button variant="secondary" size="lg">Meer informatie</Button>
-          <Button size="lg">Start gratis</Button>
+          <Link href="/pricing">          <Button variant="secondary" >Meer informatie</Button>
+          </Link>
+          <Link href="https://app.proclogic.com/search" target="_blank">          <Button >Start nu met zoeken</Button>
+          </Link>
         </div>
       </div>
     </section>

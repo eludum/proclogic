@@ -8,33 +8,37 @@ import {
 const faqs = [
   {
     question: "Wat is ProcLogic?",
-    answer: "ProcLogic is een intelligent platform voor het vinden en analyseren van publieke aanbestedingen. Het helpt bedrijven om relevante aanbestedingskansen te ontdekken op basis van hun profiel, biedt AI-analyses van aanbestedingsdocumenten, en stelt u in staat om efficiënt te communiceren over aanbestedingen."
+    answer: "ProcLogic is een intelligent platform voor het vinden en analyseren van publieke aanbestedingen. Het helpt bedrijven om relevante aanbestedingskansen te ontdekken op basis van hun profiel, biedt AI-analyses van aanbestedingsdocumenten, en stelt je in staat om efficiënt te communiceren over aanbestedingen."
   },
   {
     question: "Hoe vindt ProcLogic geschikte aanbestedingen voor mijn bedrijf?",
-    answer: "ProcLogic gebruikt AI-technologie om uw bedrijfsprofiel te vergelijken met beschikbare aanbestedingen. Het systeem analyseert factoren zoals uw sector, regio, activiteiten en accreditaties om een matchpercentage te berekenen. Aanbestedingen met een hoge match worden automatisch aanbevolen in uw dashboard."
+    answer: "ProcLogic gebruikt AI-technologie om je bedrijfsprofiel te vergelijken met beschikbare aanbestedingen. Het systeem analyseert factoren zoals je sector, regio, activiteiten en accreditaties om een matchpercentage te berekenen. Aanbestedingen met een hoge match worden automatisch aanbevolen in je dashboard."
   },
   {
-    question: "Kan ik met ProcLogic AI direct vragen stellen over aanbestedingen?",
-    answer: "Ja, ProcLogic beschikt over een ingebouwde AI-assistent waarmee u vragen kunt stellen over specifieke aanbestedingen. De AI heeft toegang tot alle documenten en kan snel antwoorden geven over vereisten, deadlines en andere belangrijke details. Dit helpt u om sneller te beslissen of een aanbesteding geschikt is voor uw bedrijf."
+    question: "Wat is het verschil tussen 'starter' en 'team' abonnement?",
+    answer: "Het 'starter' abonnement geeft je toegang tot de kernfunctionaliteiten, waaronder het vinden van aanbestedingen via standaardfilters en het opslaan van interessante kansen. Met het 'team' abonnement krijg je extra functies zoals diepgaande AI-analyses van documenten en prioritaire ondersteuning."
   },
   {
-    question: "Hoe werkt het opslaan en bijhouden van aanbestedingen?",
-    answer: "U kunt interessante aanbestedingen eenvoudig opslaan in uw persoonlijke lijst. ProcLogic houdt bij welke aanbestedingen u heeft bekeken en geeft notificaties over belangrijke updates, zoals naderende deadlines. Zo mist u nooit meer een kans of deadline."
+    question: "Wat kan ik verwachten tijdens een onboarding?",
+    answer: "Tijdens de onboarding helpt een ProcLogic-specialist je bij het instellen van je bedrijfsprofiel voor optimale matchresultaten. Je krijgt een persoonlijke rondleiding door het platform, praktische tips voor het gebruik van de AI-functies, en hulp bij het instellen van je eerste zoekopdrachten. We zorgen ervoor dat je precies weet hoe je het maximale uit ProcLogic kunt halen. De onboarding duurt ongeveer 30-45 minuten en wordt online uitgevoerd."
   },
   {
-    question: "Welke filters kan ik gebruiken om aanbestedingen te zoeken?",
-    answer: "ProcLogic biedt uitgebreide filtermogelijkheden, waaronder zoeken op sector, regio, CPV-codes, datumbereik en status. Premium gebruikers hebben toegang tot geavanceerde filters en kunnen zoeken in de volledige tekst van aanbestedingsdocumenten."
+    question: "Kan ik met Procy direct vragen stellen over aanbestedingen?",
+    answer: "Ja, ProcLogic beschikt over een ingebouwde AI-assistent genaamd Procy waarmee je vragen kunt stellen over specifieke aanbestedingen. Procy heeft toegang tot alle documenten en kan snel antwoorden geven over vereisten, deadlines en andere belangrijke details. Dit helpt je om sneller te beslissen of een aanbesteding geschikt is voor je bedrijf."
   },
   {
     question: "Hoe beveiligd is mijn bedrijfsinformatie in ProcLogic?",
-    answer: "ProcLogic gebruikt geavanceerde beveiligingsmaatregelen om uw gegevens te beschermen. Alle communicatie verloopt via versleutelde verbindingen, en we gebruiken veilige authenticatie via Clerk. Uw bedrijfsgegevens worden alleen gebruikt om relevante aanbestedingen te vinden en worden nooit gedeeld met derden."
+    answer: "ProcLogic gebruikt team beveiligingsmaatregelen om je gegevens te beschermen. Alle communicatie verloopt via versleutelde verbindingen, en we gebruiken veilige authenticatie via Clerk. Je bedrijfsgegevens worden alleen gebruikt om relevante aanbestedingen te vinden en worden nooit gedeeld met derden. We voldoen volledig aan de AVG/GDPR-regelgeving en hebben duidelijke procedures voor gegevensbescherming en -beheer."
+  },
+  {
+    question: "Wat als ik niet tevreden ben met ProcLogic?",
+    answer: "Je tevredenheid staat voorop. Als je niet tevreden bent met onze dienstverlening kun je je abonnement maandelijks opzeggen zonder langetermijnverplichtingen. Ons supportteam staat altijd klaar om problemen op te lossen of aanvullende training te bieden als je uitdagingen ervaart met het platform."
   }
 ];
 
 export function Faqs() {
   return (
-    <section className="mt-20 sm:mt-36" aria-labelledby="faq-title">
+    <section className="mt-20 sm:mt-20" aria-labelledby="faq-title">
       <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-14">
         <div className="col-span-full sm:col-span-5">
           <h2
@@ -44,7 +48,7 @@ export function Faqs() {
             Veelgestelde vragen
           </h2>
           <p className="mt-4 text-base leading-7 text-gray-600 dark:text-gray-400">
-            Kunt u het antwoord niet vinden dat u zoekt? Neem dan gerust contact op met ons{" "}
+            Kun je het antwoord niet vinden dat je zoekt? Neem dan gerust contact op met ons{" "}
             <a
               href="/contact"
               className="font-medium text-astral-600 hover:text-astral-300 dark:text-astral-400"

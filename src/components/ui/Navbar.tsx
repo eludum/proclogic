@@ -57,15 +57,15 @@ export function Navigation() {
             <div className="flex items-center gap-10 font-medium">
               <Link
                 className="px-2 py-1 text-gray-900 dark:text-gray-50"
-                href={siteConfig.baseLinks.about}
+                href={siteConfig.baseLinks.product}
               >
-                About
+                Product
               </Link>
               <Link
                 className="px-2 py-1 text-gray-900 dark:text-gray-50"
                 href={siteConfig.baseLinks.pricing}
               >
-                Pricing
+                Tarieven
               </Link>
               <SearchDialog />
             </div>
@@ -76,17 +76,22 @@ export function Navigation() {
                 Aanmelden
               </Button>
             </Link>
-            <Link href="/pricing">
+            <Link href="/contact">
               <Button className="h-10 font-semibold">
                 Registreer
               </Button>
             </Link>
           </div>
           <div className="flex gap-x-2 md:hidden">
-            <Button className="h-10 font-semibold bg-transparent border border-astral-500 text-astral-700 hover:bg-transparent text-xs">
-              Aanmelden
-            </Button>
-            <Button className="text-xs">Registreer</Button>
+            <Link href="https://app.proclogic.be/">
+
+              <Button className="h-10 font-semibold bg-transparent border border-astral-500 text-astral-700 hover:bg-transparent text-xs">
+                Aanmelden
+              </Button>
+            </Link>
+            <Link href="/contact">
+              <Button className="text-xs">Registreer</Button>
+            </Link>
             <Button
               onClick={() => setOpen(!open)}
               variant="light"
@@ -108,10 +113,10 @@ export function Navigation() {
         >
           <ul className="space-y-4 font-medium">
             <li onClick={() => setOpen(false)}>
-              <Link href={siteConfig.baseLinks.about}>About</Link>
+              <Link href={siteConfig.baseLinks.product}>Product</Link>
             </li>
             <li onClick={() => setOpen(false)}>
-              <Link href={siteConfig.baseLinks.pricing}>Pricing</Link>
+              <Link href={siteConfig.baseLinks.pricing}>Tarieven</Link>
             </li>
             <li>
               <SearchDialog />

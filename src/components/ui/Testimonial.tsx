@@ -61,7 +61,7 @@ export default function Testimonial() {
             <blockquote className="relative pl-6 pt-4">
               <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed">
                 <Balancer>
-                  "Dankzij ProcLogic hebben we het afgelopen jaar een grote publieke aanbesteding binnengehaald die we anders waarschijnlijk over het hoofd hadden gezien. De AI-analyses besparen ons niet alleen enorm veel tijd bij het doorlichten van complexe aanbestedingsdocumenten, maar bieden ook waardevolle inzichten om onze offertes beter af te stemmen op verschillende soorten opdrachten."
+                  &quot;Dankzij ProcLogic hebben we het afgelopen jaar een grote publieke aanbesteding binnengehaald die we anders waarschijnlijk over het hoofd hadden gezien. De AI-analyses besparen ons niet alleen enorm veel tijd bij het doorlichten van complexe aanbestedingsdocumenten, maar bieden ook waardevolle inzichten om onze offertes beter af te stemmen op verschillende soorten opdrachten.&quot;
                 </Balancer>
               </p>
             </blockquote>
