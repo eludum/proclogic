@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
                         </p>
                         <p>
                             <strong>Verantwoordelijke voor uw gegevens</strong><br />
-                            KoseLogic is de verantwoordelijke voor de verwerking van uw persoonsgegevens (aangeduid als "KoseLogic", "wij", "ons" of "onze" in dit privacybeleid).
+                            KoseLogic is de verantwoordelijke voor de verwerking van uw persoonsgegevens (aangeduid als &quot;KoseLogic&quot;, &quot;wij&quot;, &quot;ons&quot; of &quot;onze&quot; in dit privacybeleid).
                             Wij hebben een gegevensbeschermingsfunctionaris aangesteld die verantwoordelijk is voor het toezicht op vragen met betrekking tot dit privacybeleid.
                             Als u vragen heeft over dit privacybeleid, inclusief verzoeken om uw wettelijke rechten uit te oefenen, neem dan contact op
                             met de gegevensbeschermingsfunctionaris via onderstaande gegevens.
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
                         <ul className="list-disc pl-5 my-3 space-y-2">
                             <li><strong>Identiteitsgegevens</strong> zoals voor- en achternaam, gebruikersnaam of vergelijkbare identificaties.</li>
                             <li><strong>Contactgegevens</strong> zoals factuuradres, leveringsadres, e-mailadres en telefoonnummers.</li>
-                            <li><strong>Zakelijke gegevens</strong> zoals bedrijfsnaam, BTW-nummer, sectoren en regio's van activiteit.</li>
+                            <li><strong>Zakelijke gegevens</strong> zoals bedrijfsnaam, BTW-nummer, sectoren en regio&apos;s van activiteit.</li>
                             <li><strong>Financiële gegevens</strong> zoals betaalgegevens en factureringsinformatie.</li>
                             <li><strong>Transactiegegevens</strong> zoals details over betalingen aan en van u en andere details van producten en diensten die u bij ons heeft gekocht.</li>
                             <li><strong>Technische gegevens</strong> zoals IP-adres, inloggegevens, browsertype en -versie, tijdzone-instelling en locatie, browser plug-intypes en -versies, besturingssysteem en platform, en andere technologie op de apparaten die u gebruikt om toegang te krijgen tot deze website.</li>

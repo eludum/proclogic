@@ -72,7 +72,7 @@ export default function TermsAndConditionsPage() {
             <p>5.2 Indien de opdrachtgever het abonnement activeert via de website, wordt de opdrachtgever geacht het abonnement conform de beschrijving te hebben aanvaard.</p>
 
             <h3 className="text-lg font-medium mt-6 mb-3">Artikel 6: Verstrekken van gegevens</h3>
-            <p>6.1 ProcLogic is op geen enkele manier aansprakelijk voor de inhoud van de door de opdrachtgever ingevoerde gegevens (inclusief bedrijfsgegevens, voorkeuren, sectoren en regio's), evenals voor de inhoud die de opdrachtgever zelf op het platform plaatst.</p>
+            <p>6.1 ProcLogic is op geen enkele manier aansprakelijk voor de inhoud van de door de opdrachtgever ingevoerde gegevens (inclusief bedrijfsgegevens, voorkeuren, sectoren en regio&apos;s), evenals voor de inhoud die de opdrachtgever zelf op het platform plaatst.</p>
             <p>6.2 De opdrachtgever dient zich ervan te vergewissen dat de ingevoerde gegevens correct zijn en geen inbreuk vormen op enige intellectuele eigendomsrechten of wettelijke bepalingen.</p>
             <p>6.3 De opdrachtgever is gehouden al datgene te doen, wat redelijkerwijs nodig of wenselijk is om een tijdige en juiste dienstverlening door ProcLogic mogelijk te maken, dit in het bijzonder door het tijdig aanleveren van volledige, deugdelijke en duidelijke gegevens.</p>
 
