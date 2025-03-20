@@ -12,7 +12,7 @@ const navigation = {
     { name: "Changelog", href: "/changelog", external: false },
   ],
   company: [
-    { name: "Contacteer Ons", href: "/contact", external: false },
+    { name: "Contacteer ons", href: "/contact", external: false },
   ],
   legal: [
     { name: "Gebruiksvoorwaarden", href: "/terms", external: false },

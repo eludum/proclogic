@@ -28,7 +28,7 @@ export default function Hero() {
       {/* Main heading with animated gradient */}
       <h1
         id="hero-title"
-        className="mt-15 inline-block animate-slide-up-fade bg-gradient-to-br from-astral-700 via-astral-600 to-astral-700 bg-clip-text p-2 text-5xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-astral-400 dark:via-astral-300 dark:to-astral-400"
+        className="mt-15 inline-block animate-slide-up-fade bg-gradient-to-br from-astral-700 via-astral-600 to-astral-700 bg-clip-text p-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-astral-400 dark:via-astral-300 dark:to-astral-400"
         style={{ animationDuration: "700ms" }}
       >
         Win overheidsopdrachten

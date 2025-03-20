@@ -110,7 +110,7 @@ export default function HowItWorksSection() {
   return (
     <section className="mx-auto w-full max-w-6xl px-3 pt-25 pb-25">
       <div className="text-center mb-16">
-        <h2 className="mb-4 bg-gradient-to-br from-astral-700 via-astral-600 to-astral-700 bg-clip-text p-2 text-3xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-astral-400 dark:via-astral-300 dark:to-astral-400">Zo werkt ProcLogic</h2>
+        <h2 className="mb-4 bg-gradient-to-br from-astral-700 via-astral-600 to-astral-700 bg-clip-text p-2 text-3xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-5xl dark:from-astral-400 dark:via-astral-300 dark:to-astral-400">Zo werkt ProcLogic</h2>
         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
           Ontdek hoe ProcLogic je zoektocht naar relevante overheidsopdrachten transformeert met AI-technologie
         </p>
@@ -141,7 +141,7 @@ export default function HowItWorksSection() {
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
-                  <span className="text-sm">Mogelijkheid om het zoekgebied uit te breiden of te vernauwen</span>
+                  <span className="text-sm">Sla interessante aanbestedingen op</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
@@ -241,10 +241,10 @@ export default function HowItWorksSection() {
             <div className="flex-1">
               <h3 className="text-xl font-semibold mb-3 flex items-center">
                 <RiChatSmile2Line size={22} className="mr-2 text-astral-600 dark:text-astral-400" />
-                Procy - Je intelligente assistent
+                Procy - je intelligente assistent
               </h3>
               <p className="mb-5 text-gray-600 dark:text-gray-400">
-                De geïntegreerde AI-assistent beantwoordt al je vragen over aanbestedingen, analyseert documenten en vat complexe informatie samen zodat je snel inzicht krijgt en betere beslissingen kunt nemen.
+                De geïntegreerde AI-assistent beantwoordt al je vragen over aanbestedingen, analyseert documenten en vat complexe informatie samen zodat je snel inzicht krijgt en betere beslissingen kan nemen.
               </p>
 
               {/* Key Features for Step 2 */}
@@ -255,15 +255,15 @@ export default function HowItWorksSection() {
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
-                  <span className="text-sm">Geen limiet aan vragen of gesprekken</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
                   <span className="text-sm">Inzicht in beoordelingscriteria en succesfactoren</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
-                  <span className="text-sm">Antwoorden gebaseerd op de officiële documenten</span>
+                  <span className="text-sm">Maak direct al een offerte samen met Procy</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
+                  <span className="text-sm">Antwoorden gebaseerd op alle beschikbare informatie</span>
                 </div>
               </div>
             </div>
@@ -282,7 +282,7 @@ export default function HowItWorksSection() {
             <div className="flex-1">
               <h3 className="text-xl font-semibold mb-3 flex items-center">
                 <RiBarChart2Line size={22} className="mr-2 text-astral-600 dark:text-astral-400" />
-                Beheer je inschrijvingsproces
+                Volg je inschrijvingen
               </h3>
               <p className="mb-5 text-gray-600 dark:text-gray-400">
                 Houd alles bij in één overzichtelijke werkruimte: deadlines, notities en statusupdates. Ontvang proactieve herinneringen zodat je geen deadline meer mist.              </p>
@@ -311,7 +311,7 @@ export default function HowItWorksSection() {
             {/* Kanban Board mockup */}
             <div className="md:w-1/2 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-4 shrink-0">
               <div className="flex items-center justify-between mb-4">
-                <h4 className="font-medium">Aanbestedingen Overzichtsbord</h4>
+                <h4 className="font-medium">Overzichtsbord</h4>
                 <div className="flex items-center gap-2">
                   <RiNotification4Line className="text-astral-600 dark:text-astral-400" />
                 </div>
@@ -374,12 +374,8 @@ export default function HowItWorksSection() {
       </div>
 
       {/* CTA */}
-      <div className="text-center mt-16">
+      <div className="text-center mt-15">
         <h3 className="text-2xl font-semibold mb-4">Klaar om publieke aanbestedingen efficiënter aan te pakken?</h3>
-        <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-6">
-          ProcLogic biedt een gratis versie en betaalde opties die zijn afgestemd op jouw behoeften.
-          Begin vandaag nog met het ontdekken van nieuwe kansen!
-        </p>
         <div className="flex justify-center gap-4">
           <Link href="/pricing">          <Button variant="secondary" >Meer informatie</Button>
           </Link>

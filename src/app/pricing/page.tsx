@@ -37,30 +37,29 @@ const plans: Plan[] = [
     name: "Starter",
     price: "€89",
     regularPrice: "€178",
-    yearlyPrice: "€75",
-    yearlyRegularPrice: "€150",
+    yearlyPrice: "€81",
+    yearlyRegularPrice: "€162",
     description:
       "Voor bedrijven die regelmatig inschrijven op aanbestedingen.",
     capacity: ["Onbeperkt aantal gebruikers", "Direct starten"],
     features: [
-      "Geavanceerde zoekmachine",
+      "Chat met Procy",
       "Aanbevelingen op maat",
       "AI-samenvatting van publicaties",
-      "Opslaan van publicaties",
-      "Zie verlopende aanbestedingen",
-      "Overzichtsbord met opgeslagen publicaties",
+      "Geavanceerde zoekmachine",
+      "Verlopende aanbestedingen bekijken",
     ],
     isRecommended: true,
     isCustom: false,
-    ctaText: "Direct starten",
-    ctaLink: "/signup",
+    ctaText: "Contacteer ons",
+    ctaLink: "/contact",
   },
   {
     name: "Team",
     price: "€189",
     regularPrice: "€378",
-    yearlyPrice: "€159",
-    yearlyRegularPrice: "€318",
+    yearlyPrice: "€170",
+    yearlyRegularPrice: "€340",
     description:
       "Uitgebreide mogelijkheden voor teams die meerdere aanbestedingen volgen.",
     capacity: ["Onbeperkt aantal gebruikers", "Premium ondersteuning"],
@@ -68,11 +67,13 @@ const plans: Plan[] = [
       "Alles uit Starter",
       "AI-samenvatting van alle bestanden",
       "Concurrentieanalyse",
+      "Overzichtsbord",
+      "Werkruimtes (binnenkort)",
     ],
     isRecommended: false,
     isCustom: false,
-    ctaText: "Demo aanvragen",
-    ctaLink: "/contact?reason=demo",
+    ctaText: "Contacteer ons",
+    ctaLink: "/contact",
   },
   {
     name: "Custom",
@@ -87,15 +88,14 @@ const plans: Plan[] = [
       "Alles uit Team",
       "API-integratie",
       "Op maat ontwikkelde AI-modellen",
-      "Single Sign-On (SSO)",
       "SLA-garanties",
       "Uitgebreide analysemogelijkheden",
-      "Aangepaste workflows",
+      "Onprem installatie",
     ],
     isRecommended: false,
     isCustom: true,
-    ctaText: "Contact sales",
-    ctaLink: "/contact?reason=sales",
+    ctaText: "Demo aanvragen",
+    ctaLink: "/contact",
   },
 ]
 
@@ -112,7 +112,7 @@ interface Section {
 
 const sections: Section[] = [
   {
-    name: "Zoeken & Weergave",
+    name: "Zoeken & weergave",
     features: [
       {
         name: "Zoeken op titel en beschrijving",
@@ -137,7 +137,7 @@ const sections: Section[] = [
     ],
   },
   {
-    name: "AI & Intelligentie",
+    name: "AI & intelligentie",
     features: [
       {
         name: "AI-samenvatting beschrijving",
@@ -170,8 +170,8 @@ const sections: Section[] = [
     name: "Werkproces",
     features: [
       {
-        name: "Updates via e-mail",
-        tooltip: "Ontvang updates wanneer aanbestedingen worden aangepast.",
+        name: "Updates via dashboard",
+        tooltip: "Updates ontvangen over aangepaste aanbestedingen, nieuwe aanbevelingen en naderende deadlines.",
         plans: { "Starter": true, "Team": true, "Custom": true },
       },
       {
@@ -201,7 +201,7 @@ const sections: Section[] = [
     features: [
       {
         name: "Onboarding & training",
-        plans: { "Starter": "€99 eenmalig (optioneel)", "Team": "Inbegrepen", "Custom": "Inbegrepen + aangepast" },
+        plans: { "Starter": "€99 (optioneel)", "Team": "€99 (optioneel)", "Custom": "Aangepast" },
       },
       {
         name: "Gebruikers",
@@ -256,18 +256,20 @@ export default function Pricing() {
           </p>
         </div>
 
-        {/* Early Bird Banner */}
-        <div className="mt-6 bg-yellow-50 p-4 rounded-lg border border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800">
-          <p className="font-medium text-yellow-800 dark:text-yellow-200 flex items-center">
-            <RiTimeLine className="w-5 h-5 mr-2" />
-            <span><span className="font-bold">Early Bird Deal:</span> Profiteer nu van 50% korting op alle abonnementen. Beperkte tijd beschikbaar!</span>
-          </p>
-        </div>
 
         {/* Gratis zoekfunctie banner */}
         <div className="mt-3 bg-astral-50 p-4 rounded-lg border border-astral-200 dark:bg-astral-900/20 dark:border-astral-800">
           <p className="font-medium text-astral-800 dark:text-astral-200">
             <span className="underline decoration-2 decoration-astral-400">Nieuw</span>: Begin direct met onze <Link href="/search" className="font-bold underline">gratis zoekfunctie</Link> zonder account!
+          </p>
+        </div>
+
+
+        {/* Early Bird Banner */}
+        <div className="mt-6 bg-yellow-50 p-4 rounded-lg border border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800">
+          <p className="font-medium text-yellow-800 dark:text-yellow-200 flex items-center">
+            <RiTimeLine className="w-5 h-5 mr-2" />
+            <span><span className="font-bold">Early Bird Deal:</span> Profiteer nu van 50% korting op alle abonnementen. Beperkte tijd beschikbaar!</span>
           </p>
         </div>
       </section>
@@ -309,132 +311,135 @@ export default function Pricing() {
           >
             Jaarlijks
             <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300">
-              15% korting
+              10% korting
             </span>
           </button>
         </div>
       </section>
 
       <section
-        id="pricing-overview"
-        className="mt-12 animate-slide-up-fade"
-        aria-labelledby="pricing-overview"
-        style={{
-          animationDuration: "600ms",
-          animationDelay: "200ms",
-          animationFillMode: "backwards",
-        }}
-      >
-        <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-3">
-          {plans.map((plan, planIdx) => (
-            <div key={planIdx} className="mt-6">
-              {plan.isRecommended ? (
-                <div className="flex h-4 items-center">
-                  <div className="relative w-full">
-                    <div
-                      className="absolute inset-0 flex items-center"
-                      aria-hidden="true"
-                    >
-                      <div className="w-full border-t border-astral-600 dark:border-astral-400" />
-                    </div>
-                    <div className="relative flex justify-center">
-                      <span className="bg-white px-3 text-xs font-medium text-astral-600 dark:bg-gray-950 dark:text-astral-400">
-                        Meest gekozen
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex h-4 items-center">
-                  <div className="h-px w-full bg-gray-200 dark:bg-gray-800" />
-                </div>
-              )}
-              <div className="mx-auto max-w-md">
-                <h2 className="mt-6 text-sm font-semibold text-gray-900 dark:text-gray-50">
-                  {plan.name}
-                </h2>
-
-                {/* Price display with early bird discount */}
-                <div className="mt-3 flex flex-col">
-                  {!plan.isCustom && (
-                    <div className="flex items-center gap-x-2 mb-1">
-                      <span className="text-sm font-medium text-gray-500 dark:text-gray-400 line-through">
-                        {getRegularPrice(plan)}
-                      </span>
-                      <span className="text-xs px-2 py-0.5 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 rounded-full">
-                        50% korting
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="flex items-center gap-x-3">
-                    <span className="text-5xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">
-                      {getPlanPrice(plan)}
-                    </span>
-                    {!plan.isCustom && (
-                      <div className="text-xs text-gray-600 dark:text-gray-400">
-                        per {yearly ? "maand, jaarlijks betaald" : "maand"} <br /> excl. BTW
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <ul
-                  role="list"
-                  className="mt-8 text-sm text-gray-700 dark:text-gray-400"
-                >
-                  {plan.capacity.map((feature, index) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-x-3 py-1.5"
-                    >
-                      {index === 0 && (
-                        <RiSearchLine
-                          className="size-4 shrink-0 text-gray-500"
-                          aria-hidden="true"
-                        />
-                      )}
-                      {index === 1 && (
-                        <RiNotificationLine
-                          className="size-4 shrink-0 text-gray-500"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ul
-                  role="list"
-                  className="mt-4 text-sm text-gray-700 dark:text-gray-400"
-                >
-                  {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-x-3 py-1.5"
-                    >
-                      <RiCheckLine
-                        className="size-4 shrink-0 text-astral-600 dark:text-astral-400"
-                        aria-hidden="true"
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* CTA Button */}
-                <div className="mt-8">
-                  <Button asChild className="w-full justify-center">
-                    <Link href={plan.ctaLink}>
-                      {plan.ctaText}
-                    </Link>
-                  </Button>
-                </div>
+  id="pricing-overview"
+  className="mt-12 animate-slide-up-fade"
+  aria-labelledby="pricing-overview"
+  style={{
+    animationDuration: "600ms",
+    animationDelay: "200ms",
+    animationFillMode: "backwards",
+  }}
+>
+  <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-3">
+    {plans.map((plan, planIdx) => (
+      <div key={planIdx} className="mt-6 flex flex-col h-full">
+        {plan.isRecommended ? (
+          <div className="flex h-4 items-center">
+            <div className="relative w-full">
+              <div
+                className="absolute inset-0 flex items-center"
+                aria-hidden="true"
+              >
+                <div className="w-full border-t border-astral-600 dark:border-astral-400" />
+              </div>
+              <div className="relative flex justify-center">
+                <span className="bg-white px-3 text-xs font-medium text-astral-600 dark:bg-gray-950 dark:text-astral-400">
+                  Meest gekozen
+                </span>
               </div>
             </div>
-          ))}
+          </div>
+        ) : (
+          <div className="flex h-4 items-center">
+            <div className="h-px w-full bg-gray-200 dark:bg-gray-800" />
+          </div>
+        )}
+        <div className="mx-auto max-w-md flex flex-col h-full">
+          <div className="flex-grow">
+            <h2 className="mt-6 text-sm font-semibold text-gray-900 dark:text-gray-50">
+              {plan.name}
+            </h2>
+
+            {/* Price display with early bird discount */}
+            <div className="mt-3 flex flex-col">
+              {!plan.isCustom && (
+                <div className="flex items-center gap-x-2 mb-1">
+                  <span className="text-sm font-medium text-gray-500 dark:text-gray-400 line-through">
+                    {getRegularPrice(plan)}
+                  </span>
+                  <span className="text-xs px-2 py-0.5 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 rounded-full">
+                    50% korting
+                  </span>
+                </div>
+              )}
+
+              <div className="flex items-center gap-x-3">
+                <span className="text-5xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">
+                  {getPlanPrice(plan)}
+                </span>
+                {!plan.isCustom && (
+                  <div className="text-xs text-gray-600 dark:text-gray-400">
+                    per {yearly ? "maand, jaarlijks betaald" : "maand"} <br /> excl. BTW
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <ul
+              role="list"
+              className="mt-8 text-sm text-gray-700 dark:text-gray-400"
+            >
+              {plan.capacity.map((feature, index) => (
+                <li
+                  key={feature}
+                  className="flex items-center gap-x-3 py-1.5"
+                >
+                  {index === 0 && (
+                    <RiSearchLine
+                      className="size-4 shrink-0 text-gray-500"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {index === 1 && (
+                    <RiNotificationLine
+                      className="size-4 shrink-0 text-gray-500"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+            <ul
+              role="list"
+              className="mt-4 text-sm text-gray-700 dark:text-gray-400"
+            >
+              {plan.features.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex items-center gap-x-3 py-1.5"
+                >
+                  <RiCheckLine
+                    className="size-4 shrink-0 text-astral-600 dark:text-astral-400"
+                    aria-hidden="true"
+                  />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* CTA Button - Now positioned at the bottom with mt-auto */}
+          <div className="mt-8">
+            <Button asChild className="w-full justify-center">
+              <Link href={plan.ctaLink}>
+                {plan.ctaText}
+              </Link>
+            </Button>
+          </div>
         </div>
-      </section>
+      </div>
+    ))}
+  </div>
+</section>
+
 
       {/* plan details (xs-lg)*/}
       <section
@@ -655,8 +660,8 @@ export default function Pricing() {
                 Wil je een persoonlijke demo?
               </h2>
               <p className="mt-3 text-base text-gray-600 sm:mt-4 dark:text-gray-400">
-                Onze productexperts laten je graag zien hoe ProcLogic jouw werk eenvoudiger kan maken.
-                Plan een 30-minuten durende demo in, afgestemd op jouw behoeften.
+                Onze productexperts laten je graag zien hoe ProcLogic je werk eenvoudiger kan maken.
+                Plan een 30-minuten durende demo in, afgestemd op je behoeften.
               </p>
               <div className="mt-8 flex justify-center">
                 <Button asChild variant="primary" className="flex gap-2 items-center justify-center">

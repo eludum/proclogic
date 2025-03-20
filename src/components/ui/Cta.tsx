@@ -32,7 +32,7 @@ export default function Cta() {
             <div>
               <h3
                 id="cta-title"
-                className="inline-block bg-gradient-to-t from-astral-700 to-astral-500 bg-clip-text p-2 text-4xl font-bold tracking-tighter text-transparent md:text-6xl dark:from-astral-400 dark:to-astral-300"
+                className="inline-block bg-gradient-to-t from-astral-700 to-astral-500 bg-clip-text p-2 text-4xl font-bold tracking-tighter text-transparent md:text-5xl dark:from-astral-400 dark:to-astral-300"
               >
                 Laat ons je helpen meer aanbestedingen te winnen
               </h3>
@@ -84,16 +84,6 @@ export default function Cta() {
               </div>
             </div>
 
-            <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">
-              Geen tijd voor een demo?{" "}
-              <a
-                href="/pricing"
-                className="font-semibold text-astral-600 hover:text-astral-500 dark:text-astral-500 dark:hover:text-astral-400"
-              >
-                Bekijk onze prijsplannen
-              </a>{" "}
-              en start direct.
-            </p>
           </div>
         </div>
       </div>

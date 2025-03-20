@@ -20,19 +20,19 @@ const faqs = [
   },
   {
     question: "Wat kan ik verwachten tijdens een onboarding?",
-    answer: "Tijdens de onboarding helpt een ProcLogic-specialist je bij het instellen van je bedrijfsprofiel voor optimale matchresultaten. Je krijgt een persoonlijke rondleiding door het platform, praktische tips voor het gebruik van de AI-functies, en hulp bij het instellen van je eerste zoekopdrachten. We zorgen ervoor dat je precies weet hoe je het maximale uit ProcLogic kunt halen. De onboarding duurt ongeveer 30-45 minuten en wordt online uitgevoerd."
+    answer: "Tijdens de onboarding helpt een ProcLogic-specialist je bij het instellen van je bedrijfsprofiel voor optimale matchresultaten. Je krijgt een persoonlijke rondleiding door het platform, praktische tips voor het gebruik van de AI-functies, en hulp bij het instellen van je eerste zoekopdrachten. We zorgen ervoor dat je precies weet hoe je het maximale uit ProcLogic kan halen. De onboarding duurt ongeveer 30-45 minuten en wordt online uitgevoerd."
   },
   {
     question: "Kan ik met Procy direct vragen stellen over aanbestedingen?",
-    answer: "Ja, ProcLogic beschikt over een ingebouwde AI-assistent genaamd Procy waarmee je vragen kunt stellen over specifieke aanbestedingen. Procy heeft toegang tot alle documenten en kan snel antwoorden geven over vereisten, deadlines en andere belangrijke details. Dit helpt je om sneller te beslissen of een aanbesteding geschikt is voor je bedrijf."
+    answer: "Ja, ProcLogic beschikt over een ingebouwde AI-assistent genaamd Procy waarmee je vragen kan stellen over specifieke aanbestedingen. Procy heeft toegang tot alle documenten en kan snel antwoorden geven over vereisten, deadlines en andere belangrijke details. Dit helpt je om sneller te beslissen of een aanbesteding geschikt is voor je bedrijf."
   },
   {
     question: "Hoe beveiligd is mijn bedrijfsinformatie in ProcLogic?",
-    answer: "ProcLogic gebruikt team beveiligingsmaatregelen om je gegevens te beschermen. Alle communicatie verloopt via versleutelde verbindingen, en we gebruiken veilige authenticatie via Clerk. Je bedrijfsgegevens worden alleen gebruikt om relevante aanbestedingen te vinden en worden nooit gedeeld met derden. We voldoen volledig aan de AVG/GDPR-regelgeving en hebben duidelijke procedures voor gegevensbescherming en -beheer."
+    answer: "ProcLogic gebruikt beveiligingsmaatregelen om je gegevens te beschermen. Alle communicatie verloopt via versleutelde verbindingen, en we gebruiken veilige authenticatie via Clerk. Je bedrijfsgegevens worden alleen gebruikt om relevante aanbestedingen te vinden en worden nooit gedeeld met derden. We voldoen volledig aan de AVG/GDPR-regelgeving en hebben duidelijke procedures voor gegevensbescherming en -beheer."
   },
   {
     question: "Wat als ik niet tevreden ben met ProcLogic?",
-    answer: "Je tevredenheid staat voorop. Als je niet tevreden bent met onze dienstverlening kun je je abonnement maandelijks opzeggen zonder langetermijnverplichtingen. Ons supportteam staat altijd klaar om problemen op te lossen of aanvullende training te bieden als je uitdagingen ervaart met het platform."
+    answer: "Je tevredenheid staat voorop. Als je niet tevreden bent met onze dienstverlening kan je je abonnement maandelijks opzeggen zonder langetermijnverplichtingen. Ons supportteam staat altijd klaar om problemen op te lossen of aanvullende training te bieden als je uitdagingen ervaart met het platform."
   }
 ];
 
@@ -48,7 +48,7 @@ export function Faqs() {
             Veelgestelde vragen
           </h2>
           <p className="mt-4 text-base leading-7 text-gray-600 dark:text-gray-400">
-            Kun je het antwoord niet vinden dat je zoekt? Neem dan gerust contact op met ons{" "}
+            Kan je het antwoord niet vinden dat je zoekt? Neem dan gerust contact op met ons{" "}
             <a
               href="/contact"
               className="font-medium text-astral-600 hover:text-astral-300 dark:text-astral-400"

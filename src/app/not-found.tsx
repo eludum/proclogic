@@ -13,11 +13,16 @@ export default function NotFound() {
       <p className="mt-6 text-4xl font-semibold text-astral-600 sm:text-5xl dark:text-astral-500">
         404
       </p>
-      <h1 className="mt-4 text-2xl font-semibold text-gray-900 dark:text-gray-50">
+      <h1 className="mt-4 text-2xl font-semibold text-astral-600 dark:text-gray-50">
         Pagina niet gevonden
       </h1>
-      <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-        Sorry, de pagina die u zoekt bestaat niet.
+      <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
+      Oeps! Het lijkt erop dat deze pagina met vakantie is… of misschien verstopt hij zich expres. 🤨🔍 <br></br><br></br>
+
+In de tussentijd kan je: <br></br>
+👉 Terug naar de homepage gaan<br></br>
+👉 Je scherm streng aankijken en hopen dat de pagina spontaan verschijnt<br></br>
+👉 Een koffiepauze nemen ☕ (altijd een goed idee!)
       </p>
       <Button asChild className="group mt-8" variant="light">
         <Link href={siteConfig.baseLinks.home}>

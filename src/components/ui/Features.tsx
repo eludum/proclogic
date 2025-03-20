@@ -9,27 +9,27 @@ const features = [
   {
     icon: Bot,
     title: "Procy AI-assistent",
-    description: "Onze intelligente assistent analyseert complexe aanbestedingsdocumenten en biedt beknopte samenvattingen, zodat je direct kunt bepalen welke kansen bij je aansluiten.",
+    description: "Onze AI-tool analyseert lange en complexe aanbestedingsdocumenten en biedt beknopte samenvattingen, zodat je snel kunt bepalen welke kansen je wilt benutten..",
   },
   {
     icon: Building2,
     title: "Complete dekking",
-    description: "Toegang tot alle publieke aanbestedingen in België, van gemeentelijke projecten tot federale opdrachten in diverse sectoren zoals bouw, IT en dienstverlening.",
+    description: "Ontdek alle langlopende contractmogelijkheden en terugkerende opdrachten in diverse sectoren, van A tot Z.",
   },
   {
     icon: FileCheck,
     title: "Inzichtelijke analyses",
-    description: "Krijg waardevolle inzichten over beoordelingscriteria en succesfactoren die je helpen sterke offertes te maken met een hogere slaagkans.",
+    description: "Krijg waardevolle inzichten over je concurrenten: ontdek wie ze zijn en welke opdrachten ze hebben gewonnen voor welke prijs.",
   },
   {
     icon: CalendarClock,
     title: "Automatische notificaties",
-    description: "Ontvang direct updates over nieuwe relevante aanbestedingen die passen bij je bedrijfsprofiel, zodat je nooit een goede kans of deadline mist.",
+    description: "Ontvang dagelijks relevante overheidsopdrachten die perfect aansluiten bij je bedrijfsprofiel, zodat je nooit een deadline mist.",
   },
   {
     icon: TrendingUp,
     title: "Efficiënter proces",
-    description: "Beheer je inschrijvingsproces met ons overzichtelijke systeem dat deadlines bijhoudt, documenten bewaart en projectfases visualiseert.",
+    description: "Stel gerichtere offertes op met een hogere slaagkans dan traditionele methoden, dankzij de krachtige inzichten van ons platform.",
   },
 ]
 
@@ -43,7 +43,7 @@ export default function Features() {
       <div className="text-center mb-16">
         <h2
           id="features-title"
-          className="inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-5xl md:text-6xl dark:from-astral-400 dark:to-astral-300"
+          className="inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-5xl md:text-5xl dark:from-astral-400 dark:to-astral-300"
         >
           Maximaliseer je kansen bij overheidsopdrachten
         </h2>

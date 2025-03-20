@@ -90,7 +90,7 @@ export function Navigation() {
               </Button>
             </Link>
             <Link href="/contact">
-              <Button className="text-xs">Registreer</Button>
+              <Button className="h-10 font-semibold">Registreer</Button>
             </Link>
             <Button
               onClick={() => setOpen(!open)}

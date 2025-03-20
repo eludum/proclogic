@@ -31,10 +31,6 @@ export default function ContactPage() {
                         Plan een demo gesprek
                     </Button>
 
-                    {/* Hint text below */}
-                    <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
-                        Ontvang een persoonlijke demonstratie van onze software
-                    </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
@@ -46,7 +42,7 @@ export default function ContactPage() {
                             </div>
 
                             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                                Aankoop &amp; Offertes
+                                Aankoop &amp; offertes
                             </h2>
 
                             <p className="text-gray-600 dark:text-gray-300 mb-6">
@@ -67,7 +63,7 @@ export default function ContactPage() {
                                     className="flex items-center justify-center space-x-2 text-astral-600 dark:text-astral-400 hover:text-astral-700 dark:hover:text-astral-300 font-medium"
                                 >
                                     <Phone className="h-5 w-5" />
-                                    <span>+32 489 89 58 36</span>
+                                    <span>Bel ons</span>
                                 </a>
                             </div>
                         </div>
@@ -81,7 +77,7 @@ export default function ContactPage() {
                             </div>
 
                             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                                Algemene Informatie
+                                Algemene informatie
                             </h2>
 
                             <p className="text-gray-600 dark:text-gray-300 mb-6">
@@ -102,7 +98,7 @@ export default function ContactPage() {
                                     className="flex items-center justify-center space-x-2 text-astral-600 dark:text-astral-400 hover:text-astral-700 dark:hover:text-astral-300 font-medium"
                                 >
                                     <Phone className="h-5 w-5" />
-                                    <span>+32 489 89 58 36</span>
+                                    <span>Bel ons</span>
                                 </a>
                             </div>
                         </div>
