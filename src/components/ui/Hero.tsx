@@ -49,7 +49,7 @@ export default function Hero() {
 
       {/* Hero image with better handling for dark mode */}
       <div
-        className="relative mx-auto mt-30 h-fit w-full max-w-6xl animate-slide-up-fade overflow-hidden rounded-xl shadow-xl"
+        className="relative mx-auto mt-15 h-fit w-full max-w-6xl animate-slide-up-fade overflow-hidden rounded-xl shadow-xl"
         style={{ animationDuration: "1400ms" }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-astral-500/10 to-astral-500/10 mix-blend-overlay pointer-events-none"></div>
