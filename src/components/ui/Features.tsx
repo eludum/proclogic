@@ -9,7 +9,7 @@ const features = [
   {
     icon: Bot,
     title: "Procy AI-assistent",
-    description: "Onze AI-tool analyseert lange en complexe aanbestedingsdocumenten en biedt beknopte samenvattingen, zodat je snel kunt bepalen welke kansen je wilt benutten..",
+    description: "Onze AI-tool analyseert lange en complexe aanbestedingsdocumenten en biedt beknopte samenvattingen, zodat je snel kunt bepalen welke kansen je wilt benutten.",
   },
   {
     icon: Building2,

@@ -36,7 +36,7 @@ export default function Cta() {
               >
                 Laat ons je helpen meer aanbestedingen te winnen
               </h3>
-              <p className="mx-auto mt-4 max-w-2xl text-gray-600 sm:text-lg dark:text-gray-400">
+              <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 sm:text-lg dark:text-gray-400">
                 <Balancer>
                   Ontdek hoe ProcLogic je succespercentage bij aanbestedingen kan verhogen met een persoonlijke demonstratie.
                 </Balancer>
