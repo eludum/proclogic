@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "ProcLogic",
   url: "https://www.proclogic.be",
-  description: "Vind en analyseer publieke aanbestedingen eenvoudig met ProcLogic.",
+  description: "Vind, analyseer en win publieke aanbestedingen eenvoudig met ProcLogic.",
   baseLinks: {
     home: "/",
     product: "/",

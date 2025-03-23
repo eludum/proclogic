@@ -13,30 +13,24 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yoururl.com"),
+  metadataBase: new URL("https://proclogic.be"),
   title: siteConfig.name,
   description: siteConfig.description,
-  keywords: ["Marketing", "Database", "Software"],
+  keywords: ["overheidsopdrachten", "publieke sector", "publieke aanbestedingen", "aanbesteding"],
   authors: [
     {
-      name: "yourname",
-      url: "",
+      name: "Mehmet Köse",
+      url: "https://koselogic.be",
     },
   ],
-  creator: "yourname",
+  creator: "Mehmet Köse",
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "nl_BE",
     url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,
     siteName: siteConfig.name,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    creator: "@yourname",
   },
   icons: {
     icon: "/favicon.ico",
