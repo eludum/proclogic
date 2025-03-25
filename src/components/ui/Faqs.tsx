@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     question: "Hoe beveiligd is mijn bedrijfsinformatie in ProcLogic?",
-    answer: "ProcLogic gebruikt beveiligingsmaatregelen om je gegevens te beschermen. Alle communicatie verloopt via versleutelde verbindingen, en we gebruiken veilige authenticatie via Clerk. Je bedrijfsgegevens worden alleen gebruikt om relevante aanbestedingen te vinden en worden nooit gedeeld met derden. We voldoen volledig aan de AVG/GDPR-regelgeving en hebben duidelijke procedures voor gegevensbescherming en -beheer."
+    answer: "ProcLogic gebruikt beveiligingsmaatregelen om je gegevens te beschermen. Alle communicatie verloopt via versleutelde verbindingen, en we gebruiken veilige authenticatie via Clerk. Je bedrijfsgegevens worden alleen gebruikt om relevante aanbestedingen te vinden en worden nooit gedeeld met derden. We voldoen volledig aan de relevant Europese regelgevingen (zoals GDPR)."
   },
   {
     question: "Wat als ik niet tevreden ben met ProcLogic?",
