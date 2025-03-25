@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="space-y-8">
             <Logo className="w-12 h-12" />
             <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
-              Vind en analyseer publieke aanbestedingen eenvoudig met ProcLogic.
+              Vind, analyseer en win publieke aanbestedingen eenvoudig met ProcLogic.
               Ontwikkeld in België, gemaakt voor bedrijven die willen groeien.
             </p>
           </div>
