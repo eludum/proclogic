@@ -17,12 +17,12 @@ export default function NotFound() {
         Pagina niet gevonden
       </h1>
       <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
-      Oeps! Het lijkt erop dat deze pagina met vakantie is… of misschien verstopt hij zich expres. 🤨🔍 <br></br><br></br>
+        Oeps! Het lijkt erop dat deze pagina met vakantie is… of misschien verstopt hij zich expres.<br></br><br></br>
 
-In de tussentijd kan je: <br></br>
-👉 Terug naar de homepage gaan<br></br>
-👉 Je scherm streng aankijken en hopen dat de pagina spontaan verschijnt<br></br>
-👉 Een koffiepauze nemen ☕ (altijd een goed idee!)
+        In de tussentijd kan je: <br></br>
+        - Terug naar de homepage gaan<br></br>
+        - Je scherm streng aankijken en hopen dat de pagina spontaan verschijnt<br></br>
+        -  Een koffiepauze nemen
       </p>
       <Button asChild className="group mt-8" variant="light">
         <Link href={siteConfig.baseLinks.home}>
