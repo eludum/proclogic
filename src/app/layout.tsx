@@ -3,6 +3,7 @@ import { Navigation } from "@/components/ui/Navbar"
 import type { Metadata } from "next"
 import { ThemeProvider } from "next-themes"
 import { Inter } from "next/font/google"
+import { GoogleAnalytics } from '@next/third-parties/google'
 import "./globals.css"
 import { siteConfig } from "./siteConfig"
 
@@ -47,6 +48,7 @@ export default function RootLayout({
       <body
         className={`${inter.className} min-h-screen scroll-auto antialiased selection:bg-astral-100 selection:text-astral-700 dark:bg-gray-950`}
       >
+        <GoogleAnalytics gaId="G-Q5W7EZEWHD" />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
