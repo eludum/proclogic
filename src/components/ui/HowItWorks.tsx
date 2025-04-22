@@ -379,7 +379,7 @@ export default function HowItWorksSection() {
         <div className="flex justify-center gap-4">
           <Link href="/pricing">          <Button variant="secondary" >Meer informatie</Button>
           </Link>
-          <Link href="https://app.proclogic.com/search" target="_blank">          <Button >Start nu met zoeken</Button>
+          <Link href="https://app.proclogic.be/search" target="_blank">          <Button >Start nu met zoeken</Button>
           </Link>
         </div>
       </div>
