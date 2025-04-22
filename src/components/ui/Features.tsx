@@ -48,7 +48,7 @@ export default function Features() {
           Maximaliseer je kansen bij overheidsopdrachten
         </h2>
         <p className="mt-6 max-w-3xl mx-auto text-lg leading-7 text-gray-600 dark:text-gray-400">
-          Het vinden en winnen van overheidsopdrachten is vaak een uitdaging, maar met ProcLogic ben je verzekerd van het maximale resultaat. Onze geavanceerde AI-technologie elimineert traditionele obstakels zoals lage slaagkansen en tijdsverlies.
+          Het vinden en winnen van overheidsopdrachten is vaak een uitdaging, maar met ProcLogic ben je verzekerd van het maximale resultaat. Onze geavanceerde AI-technologie elimineert traditionele obstakels zoals lage slaagkansen en tijdverlies.
         </p>
       </div>
 
