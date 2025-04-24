@@ -430,10 +430,8 @@ export default function Pricing() {
                 <div className="mt-8">
                   <form action="/api/checkout_sessions" method="POST">
                     <section>
-                      <Button asChild className="w-full justify-center">
-                        <Link href={plan.ctaLink}>
+                      <Button type="submit" role="link" className="w-full justify-center">
                           {plan.ctaText}
-                        </Link>
                       </Button>
                     </section>
                   </form>
