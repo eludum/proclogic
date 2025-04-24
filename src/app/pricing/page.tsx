@@ -428,11 +428,15 @@ export default function Pricing() {
 
                 {/* CTA Button - Now positioned at the bottom with mt-auto */}
                 <div className="mt-8">
-                  <Button asChild className="w-full justify-center">
-                    <Link href={plan.ctaLink}>
-                      {plan.ctaText}
-                    </Link>
-                  </Button>
+                  <form action="/api/checkout_sessions" method="POST">
+                    <section>
+                      <Button asChild className="w-full justify-center">
+                        <Link href={plan.ctaLink}>
+                          {plan.ctaText}
+                        </Link>
+                      </Button>
+                    </section>
+                  </form>
                 </div>
               </div>
             </div>
