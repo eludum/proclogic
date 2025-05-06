@@ -1,14 +1,14 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 
 interface SuccessProps {
-  searchParams: {
-    session_id?: string;
-  };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default function Success({ searchParams }: SuccessProps) {
-  const { session_id } = searchParams;
+export default async function Success({ searchParams }: SuccessProps) {
+  const params = await searchParams;
+  const session_id = params.session_id as string | undefined;
 
   if (!session_id) {
     return redirect('/');
@@ -64,12 +64,12 @@ export default function Success({ searchParams }: SuccessProps) {
             </div>
             
             <div className="text-center pt-2">
-              <a href="/" className="inline-flex items-center text-astral-600 dark:text-astral-400 font-medium hover:underline">
+              <Link href="/" className="inline-flex items-center text-astral-600 dark:text-astral-400 font-medium hover:underline">
                 <svg className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
                 Terug naar de homepage
-              </a>
+              </Link>
             </div>
           </div>
         </div>

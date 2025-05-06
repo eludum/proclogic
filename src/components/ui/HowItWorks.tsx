@@ -46,58 +46,6 @@ export default function HowItWorksSection() {
     { role: "assistant", content: "De belangrijkste vereisten voor deze aanbesteding zijn:\n\n1. Minimaal 5 jaar ervaring met openbare bouwprojecten\n2. VCA-certificering voor alle betrokken aannemers\n3. Ervaring met duurzame bouwmaterialen en BREEAM-standaarden\n4. Een team van tenminste 2 projectleiders en 10 vakbekwame arbeiders" }
   ];
 
-  // Overzichtsbord columns and items for the workflow visualization
-  const kanbanColumns = [
-    {
-      id: "new",
-      title: "Nieuw",
-      color: "#3883a4", // Astral color
-      items: [
-        {
-          id: "item-1",
-          title: "Renovatie van gemeentelijk administratief centrum",
-          organisation: "Stad Gent",
-          deadline: "2025-05-12",
-          notes: "Vereisten te analyseren."
-        }
-      ]
-    },
-    {
-      id: "analyzing",
-      title: "In analyse",
-      color: "#fbbf24", // Amber color
-      items: [
-        {
-          id: "item-2",
-          title: "Heraanleg van fietsinfrastructuur in stadscentrum",
-          organisation: "Stad Antwerpen",
-          deadline: "2025-04-28",
-          notes: "Kostprijsberekening nodig."
-        }
-      ]
-    },
-    {
-      id: "bidding",
-      title: "Inschrijving",
-      color: "#10b981", // Emerald color
-      items: [
-        {
-          id: "item-3",
-          title: "Bouw van nieuw schoolgebouw met sportfaciliteiten",
-          organisation: "Gemeente Leuven",
-          deadline: "2025-06-15",
-          notes: "Offerte in voorbereiding."
-        }
-      ]
-    }
-  ];
-
-  // Function to format date
-  const formatDate = (dateString: string | number | Date) => {
-    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString('nl-NL', options);
-  };
-
   // Function to calculate days remaining
   const getDaysRemaining = (dateString: string | number | Date) => {
     const deadline = new Date(dateString);
