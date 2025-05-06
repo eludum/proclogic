@@ -1,10 +1,11 @@
-"use client"
-import { Button } from "@/components/Button"
-import { Switch } from "@/components/Switch"
-import { Tooltip } from "@/components/Tooltip"
-import { Faqs } from "@/components/ui/Faqs"
+"use client";
+import { useState } from "react";
+import { Button } from "@/components/Button";
+import { Switch } from "@/components/Switch";
+import { Tooltip } from "@/components/Tooltip";
+import { Faqs } from "@/components/ui/Faqs";
 
-import { cx } from "@/lib/utils"
+import { cx } from "@/lib/utils";
 import {
   RiCalendarLine,
   RiCheckLine,
@@ -13,23 +14,25 @@ import {
   RiSearchLine,
   RiSubtractLine,
   RiTimeLine
-} from "@remixicon/react"
-import Link from "next/link"
-import { Fragment, useState } from "react"
+} from "@remixicon/react";
+import Link from "next/link";
+import { Fragment } from "react";
 
 interface Plan {
-  name: string
-  price: string
-  regularPrice: string
-  yearlyPrice: string
-  yearlyRegularPrice: string
-  description: string
-  capacity: string[]
-  features: string[]
-  isRecommended: boolean
-  isCustom: boolean
-  ctaText: string
-  ctaLink: string
+  name: string;
+  price: string;
+  regularPrice: string;
+  yearlyPrice: string;
+  yearlyRegularPrice: string;
+  description: string;
+  capacity: string[];
+  features: string[];
+  isRecommended: boolean;
+  isCustom: boolean;
+  ctaText: string;
+  ctaLink: string;
+  priceid_monthly?: string;
+  priceid_yearly?: string;
 }
 
 const plans: Plan[] = [
@@ -51,8 +54,10 @@ const plans: Plan[] = [
     ],
     isRecommended: true,
     isCustom: false,
-    ctaText: "Contacteer ons",
     ctaLink: "/contact",
+    ctaText: "Ga door met Starter",
+    priceid_monthly: "price_1RBOldABaZbvY9eV10z06R9u",
+    priceid_yearly: "price_1RBOldABaZbvY9eV50sLUqke",
   },
   {
     name: "Team",
@@ -72,8 +77,10 @@ const plans: Plan[] = [
     ],
     isRecommended: false,
     isCustom: false,
-    ctaText: "Contacteer ons",
     ctaLink: "/contact",
+    ctaText: "Ga door met Team",
+    priceid_monthly: "price_1RBOldABaZbvY9eV3bL67Ilo",
+    priceid_yearly: "price_1RBOldABaZbvY9eVKg26Nqmm",
   },
   {
     name: "Custom",
@@ -90,14 +97,13 @@ const plans: Plan[] = [
       "Op maat ontwikkelde AI-modellen",
       "SLA-garanties",
       "Uitgebreide analysemogelijkheden",
-      "Onprem installatie",
     ],
     isRecommended: false,
     isCustom: true,
-    ctaText: "Demo aanvragen",
     ctaLink: "/contact",
+    ctaText: "Contacteer sales",
   },
-]
+];
 
 interface Feature {
   name: string
@@ -224,17 +230,58 @@ const sections: Section[] = [
 ]
 
 export default function Pricing() {
-  const [yearly, setYearly] = useState(false)
+  const [yearly, setYearly] = useState(true);
 
   // Calculate prices based on billing period
   const getPlanPrice = (plan: Plan) => {
-    return yearly ? plan.yearlyPrice : plan.price
-  }
+    return yearly ? plan.yearlyPrice : plan.price;
+  };
 
   // Get regular price (for strike-through)
   const getRegularPrice = (plan: Plan) => {
-    return yearly ? plan.yearlyRegularPrice : plan.regularPrice
-  }
+    return yearly ? plan.yearlyRegularPrice : plan.regularPrice;
+  };
+
+  // Get the correct price ID based on the billing period
+  const getPriceId = (plan: Plan) => {
+    if (plan.isCustom) return null;
+    return yearly ? plan.priceid_yearly : plan.priceid_monthly;
+  };
+
+  // Function to handle form submission - redirects to checkout with correct price ID
+  const handleCheckout = async (plan: Plan) => {
+    if (plan.isCustom) {
+      // For custom plans, just navigate to contact page
+      window.location.href = plan.ctaLink;
+      return;
+    }
+
+    const priceId = getPriceId(plan);
+    if (!priceId) return;
+
+    try {
+      const response = await fetch(`/api/checkout_sessions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          priceId: priceId,
+        }),
+      });
+
+      if (response.redirected) {
+        window.location.href = response.url;
+      } else {
+        const data = await response.json();
+        console.error('Checkout error:', data.error);
+        // Handle error - you might want to show a notification here
+      }
+    } catch (error) {
+      console.error('Checkout error:', error);
+      // Handle error
+    }
+  };
 
   return (
     <div className="px-3">
@@ -330,6 +377,7 @@ export default function Pricing() {
         <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-3">
           {plans.map((plan, planIdx) => (
             <div key={planIdx} className="mt-6 flex flex-col h-full">
+              {/* Plan header with recommended banner */}
               {plan.isRecommended ? (
                 <div className="flex h-4 items-center">
                   <div className="relative w-full">
@@ -351,8 +399,10 @@ export default function Pricing() {
                   <div className="h-px w-full bg-gray-200 dark:bg-gray-800" />
                 </div>
               )}
+
               <div className="mx-auto max-w-md flex flex-col h-full">
                 <div className="flex-grow">
+                  {/* Plan name */}
                   <h2 className="mt-6 text-sm font-semibold text-gray-900 dark:text-gray-50">
                     {plan.name}
                   </h2>
@@ -370,18 +420,27 @@ export default function Pricing() {
                       </div>
                     )}
 
+                    {plan.isCustom && (
+                      <div className="flex items-center gap-x-2 mb-1">
+                        <span className="text-xs px-2 py-0.5 dark:bg-yellow-900/30 dark:text-yellow-300 rounded-full">
+                          <br />
+                        </span>
+                      </div>
+                    )}
+
                     <div className="flex items-center gap-x-3">
                       <span className="text-5xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">
                         {getPlanPrice(plan)}
                       </span>
                       {!plan.isCustom && (
                         <div className="text-xs text-gray-600 dark:text-gray-400">
-                          per {yearly ? "maand, jaarlijks betaald" : "maand"} <br /> excl. BTW
+                          per {yearly ? "maand, jaarlijks betaald" : "maand, maandelijks betaald"} <br /> excl. BTW
                         </div>
                       )}
                     </div>
                   </div>
 
+                  {/* Plan features */}
                   <ul
                     role="list"
                     className="mt-8 text-sm text-gray-700 dark:text-gray-400"
@@ -426,15 +485,23 @@ export default function Pricing() {
                   </ul>
                 </div>
 
-                {/* CTA Button - Now positioned at the bottom with mt-auto */}
+                {/* CTA Button - Updated for dynamic checkout */}
                 <div className="mt-8">
-                  <form action="/api/checkout_sessions" method="POST">
-                    <section>
-                      <Button type="submit" role="link" className="w-full justify-center">
-                          {plan.ctaText}
+                  {plan.isCustom ? (
+                    <Button 
+                      onClick={() => window.location.href = plan.ctaLink} 
+                      className="w-full justify-center"
+                    >
+                      {plan.ctaText}
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={() => handleCheckout(plan)}
+                      className="w-full justify-center"
+                    >
+                      {plan.ctaText}
                       </Button>
-                    </section>
-                  </form>
+                  )}
                 </div>
               </div>
             </div>
@@ -666,11 +733,9 @@ export default function Pricing() {
                 Plan een 30-minuten durende demo in, afgestemd op je behoeften.
               </p>
               <div className="mt-8 flex justify-center">
-                <Button asChild variant="primary" className="flex gap-2 items-center justify-center">
-                  <Link href="/contact?reason=demo">
+                <Button variant="primary" className="flex gap-2 items-center justify-center" onClick={() => window.open("https://calendly.com/koselogic-info/30min", "_blank")}>
                     <RiCalendarLine className="h-5 w-5" />
                     <span>Demo inplannen</span>
-                  </Link>
                 </Button>
               </div>
             </div>

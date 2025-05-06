@@ -15,8 +15,8 @@ export default async function Success({ searchParams }: SuccessProps) {
   }
 
   return (
-    <div className="pt-20 dark:from-gray-900 dark:to-gray-950 flex items-center justify-center p-4">
-      <div className="max-w-4xl w-full mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+    <div className="dark:from-gray-900 dark:to-gray-950 flex items-center justify-center p-2">
+      <div className="max-w-4xl w-full mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
         <div className="bg-astral-600 dark:bg-astral-700 p-6">
           <div className="flex justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -57,9 +57,9 @@ export default async function Success({ searchParams }: SuccessProps) {
               </ul>
             </div>
 
-            <div className="bg-astral-50 dark:bg-astral-900/30 rounded-lg p-4 border border-astral-100 dark:border-astral-800">
+            <div className="bg-astral-50 dark:bg-astral-900/30 rounded-lg p-4 border border-astral-100 dark:border-astral-800 text-center">
               <p className="text-gray-700 dark:text-gray-300">
-                Geen uitnodiging ontvangen? Neem contact op via <a href="mailto:sales@proclogic.be" className="text-astral-600 dark:text-astral-400 font-medium hover:underline">sales@proclogic.be</a>
+                Geen uitnodiging ontvangen? Check zeker je spamfolder! <br /> Nog altijd niet aangekomen?  <br /> Neem contact op via <a href="mailto:sales@proclogic.be" className="text-astral-600 dark:text-astral-400 font-medium hover:underline">sales@proclogic.be</a>
               </p>
             </div>
             
