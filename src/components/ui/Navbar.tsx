@@ -76,7 +76,7 @@ export function Navigation() {
                 Aanmelden
               </Button>
             </Link>
-            <Link href="/contact">
+            <Link href="/pricing">
               <Button className="h-10 font-semibold">
                 Registreer
               </Button>
@@ -89,7 +89,7 @@ export function Navigation() {
                 Aanmelden
               </Button>
             </Link>
-            <Link href="/contact">
+            <Link href="/pricing">
               <Button className="h-10 font-semibold">Registreer</Button>
             </Link>
             <Button
