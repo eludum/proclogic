@@ -1,4 +1,3 @@
-// app/api/checkout_sessions/route.js
 import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 import { stripe } from '../../../lib/stripe';
@@ -8,16 +7,8 @@ export async function POST(request: Request) {
     const headersList = await headers();
     const origin = headersList.get('origin');
     
-    // Get data from request body
-    const body = await request.json();
-    const { priceId } = body;
-    
-    if (!priceId) {
-      return NextResponse.json(
-        { error: 'Price ID is required' },
-        { status: 400 }
-      );
-    }
+    const formData = await request.formData();
+    const priceId = formData.get('priceId') as string;
 
     // Create Checkout Sessions from body params
     const session = await stripe.checkout.sessions.create({

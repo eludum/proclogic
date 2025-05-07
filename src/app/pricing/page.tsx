@@ -248,41 +248,6 @@ export default function Pricing() {
     return yearly ? plan.priceid_yearly : plan.priceid_monthly;
   };
 
-  // Function to handle form submission - redirects to checkout with correct price ID
-  const handleCheckout = async (plan: Plan) => {
-    if (plan.isCustom) {
-      // For custom plans, just navigate to contact page
-      window.location.href = plan.ctaLink;
-      return;
-    }
-
-    const priceId = getPriceId(plan);
-    if (!priceId) return;
-
-    try {
-      const response = await fetch(`/api/checkout_sessions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          priceId: priceId,
-        }),
-      });
-
-      if (response.redirected) {
-        window.location.href = response.url;
-      } else {
-        const data = await response.json();
-        console.error('Checkout error:', data.error);
-        // Handle error - you might want to show a notification here
-      }
-    } catch (error) {
-      console.error('Checkout error:', error);
-      // Handle error
-    }
-  };
-
   return (
     <div className="px-3">
       <section
@@ -484,8 +449,7 @@ export default function Pricing() {
                     ))}
                   </ul>
                 </div>
-
-                {/* CTA Button - Updated for dynamic checkout */}
+                {/* CTA Button - Using form submission */}
                 <div className="mt-8">
                   {plan.isCustom ? (
                     <Button 
@@ -495,12 +459,17 @@ export default function Pricing() {
                       {plan.ctaText}
                     </Button>
                   ) : (
-                    <Button
-                      onClick={() => handleCheckout(plan)}
-                      className="w-full justify-center"
-                    >
-                      {plan.ctaText}
+                    <form action="/api/checkout_sessions" method="POST">
+                      {/* Hidden input to pass the price ID */}
+                      <input type="hidden" name="priceId" value={getPriceId(plan) || ''} />
+                      <Button
+                        type="submit"
+                        role="link"
+                        className="w-full justify-center"
+                      >
+                        {plan.ctaText}
                       </Button>
+                    </form>
                   )}
                 </div>
               </div>
