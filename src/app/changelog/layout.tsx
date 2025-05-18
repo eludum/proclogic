@@ -19,7 +19,7 @@ export default function Layout({
         </h1>
         <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
           <Balancer>
-            Hier kunt u de meest recente updates en nieuwe functionaliteiten van ProcLogic bekijken.          </Balancer>
+            Ontdek de meest recente updates en nieuwe functionaliteiten van ProcLogic.          </Balancer>
         </p>
       </div>
       <div className="mt-28">{children}</div>
