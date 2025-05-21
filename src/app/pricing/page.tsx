@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Switch } from "@/components/Switch";
 import { Tooltip } from "@/components/Tooltip";
 import { Faqs } from "@/components/ui/Faqs";
+import { useState } from "react";
 
 import { cx } from "@/lib/utils";
 import {
@@ -52,7 +52,7 @@ const plans: Plan[] = [
       "Geavanceerde zoekmachine",
       "Verlopende aanbestedingen bekijken",
     ],
-    isRecommended: true,
+    isRecommended: false,
     isCustom: false,
     ctaLink: "/contact",
     ctaText: "Ga door met Starter",
@@ -75,7 +75,7 @@ const plans: Plan[] = [
       "Overzichtsbord",
       "Werkruimtes (binnenkort)",
     ],
-    isRecommended: false,
+    isRecommended: true,
     isCustom: false,
     ctaLink: "/contact",
     ctaText: "Ga door met Team",
@@ -452,8 +452,8 @@ export default function Pricing() {
                 {/* CTA Button - Using form submission */}
                 <div className="mt-8">
                   {plan.isCustom ? (
-                    <Button 
-                      onClick={() => window.location.href = plan.ctaLink} 
+                    <Button
+                      onClick={() => window.location.href = plan.ctaLink}
                       className="w-full justify-center"
                     >
                       {plan.ctaText}
@@ -703,8 +703,8 @@ export default function Pricing() {
               </p>
               <div className="mt-8 flex justify-center">
                 <Button variant="primary" className="flex gap-2 items-center justify-center" onClick={() => window.open("https://calendly.com/koselogic-info/30min", "_blank")}>
-                    <RiCalendarLine className="h-5 w-5" />
-                    <span>Demo inplannen</span>
+                  <RiCalendarLine className="h-5 w-5" />
+                  <span>Demo inplannen</span>
                 </Button>
               </div>
             </div>
