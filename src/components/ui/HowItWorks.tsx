@@ -12,7 +12,7 @@ export default function HowItWorksSection() {
       id: "pub-001",
       title: "Renovatie van gemeentelijk administratief centrum",
       organisation: "Stad Gent",
-      deadline: "2025-05-12",
+      deadline: 5,
       match: 92,
       sector: "Bouwwerkzaamheden",
       isRecommended: true,
@@ -22,7 +22,7 @@ export default function HowItWorksSection() {
       id: "pub-002",
       title: "Heraanleg van fietsinfrastructuur in stadscentrum",
       organisation: "Stad Antwerpen",
-      deadline: "2025-04-28",
+      deadline: 12,
       match: 87,
       sector: "Bouwwerkzaamheden",
       isRecommended: true,
@@ -32,7 +32,7 @@ export default function HowItWorksSection() {
       id: "pub-003",
       title: "Bouw van nieuw schoolgebouw met sportfaciliteiten",
       organisation: "Gemeente Leuven",
-      deadline: "2025-06-15",
+      deadline: 27,
       match: 42,
       sector: "Bouwwerkzaamheden",
       isRecommended: false,
@@ -45,15 +45,6 @@ export default function HowItWorksSection() {
     { role: "user", content: "Wat zijn de belangrijkste vereisten van deze aanbesteding?" },
     { role: "assistant", content: "De belangrijkste vereisten voor deze aanbesteding zijn:\n\n1. Minimaal 5 jaar ervaring met openbare bouwprojecten\n2. VCA-certificering voor alle betrokken aannemers\n3. Ervaring met duurzame bouwmaterialen en BREEAM-standaarden\n4. Een team van tenminste 2 projectleiders en 10 vakbekwame arbeiders" }
   ];
-
-  // Function to calculate days remaining
-  const getDaysRemaining = (dateString: string | number | Date) => {
-    const deadline = new Date(dateString);
-    const today = new Date();
-    const diffTime = deadline.getTime() - today.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return diffDays;
-  };
 
   return (
     <section className="mx-auto w-full max-w-6xl px-3 pt-25 pb-25">
@@ -125,7 +116,7 @@ export default function HowItWorksSection() {
                     <div className="flex justify-between items-center">
                       <div className="flex items-center text-xs">
                         <Clock size={14} className="mr-1 text-gray-400" />
-                        <span>{getDaysRemaining(pub.deadline)} dagen resterend</span>
+                        <span>{pub.deadline} dagen resterend</span>
                       </div>
                       <div className={`text-xs font-medium rounded-full px-2 py-0.5 ${pub.match > 90 ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'}`}>
                         {pub.match}% match
