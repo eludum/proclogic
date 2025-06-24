@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/Button';
 import { RiArrowRightLine, RiBarChart2Line, RiChatSmile2Line, RiFilterLine, RiSearchLine } from '@remixicon/react';
-import { CheckCircle, Clock, Search, Star } from 'lucide-react';
+import { CheckCircle, Search, Star } from 'lucide-react';
 import Link from 'next/link';
 
 export default function HowItWorksSection() {
@@ -73,7 +73,7 @@ export default function HowItWorksSection() {
               </p>
 
               {/* Key Features for Step 1 */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
                   <span className="text-sm">Match-percentage op basis van je bedrijfsprofiel</span>
@@ -91,6 +91,16 @@ export default function HowItWorksSection() {
                   <span className="text-sm">Slimme filters voor nauwkeurige resultaten</span>
                 </div>
               </div>
+
+              {/* Button to dedicated page */}
+              <div className="mt-6">
+                <Link href="/recommendations">
+                  <Button variant="secondary" size="sm">
+                    Meer over aanbevelingen
+                    <RiArrowRightLine className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+              </div>
             </div>
 
             {/* Interactive component mockup */}
@@ -101,26 +111,27 @@ export default function HowItWorksSection() {
 
               <div className="space-y-3">
                 {fakePublications.map((pub, index) => (
-                  <div key={index} className={`bg-white dark:bg-slate-900 rounded-md p-3 border ${pub.isRecommended ? 'border-astral-200 dark:border-astral-800' : 'border-gray-200 dark:border-gray-700'}`}>
-                    <div className="flex justify-between items-start mb-1">
-                      <h5 className="text-sm font-medium line-clamp-1">{pub.title}</h5>
+                  <div key={index} className={`bg-white dark:bg-slate-900 rounded-md p-3 border ${pub.isRecommended
+                    ? 'border-astral-200 dark:border-astral-800'
+                    : 'border-gray-200 dark:border-gray-700'
+                    }`}>
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex-1">
+                        <h5 className="text-sm font-medium line-clamp-1">{pub.title}</h5>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">{pub.organisation}</p>
+                      </div>
                       {pub.isRecommended && (
-                        <Star size={16} className="text-amber-500 shrink-0" />
+                        <div className="flex items-center space-x-1 ml-2">
+                          <Star size={14} className="text-astral-500" />
+                          <span className="text-xs font-medium text-astral-600 dark:text-astral-400">{pub.match}%</span>
+                        </div>
                       )}
                     </div>
-                    <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-2">
-                      <span>{pub.organisation}</span>
-                      <span className="mx-1">•</span>
-                      <span>{pub.sector}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center text-xs">
-                        <Clock size={14} className="mr-1 text-gray-400" />
-                        <span>{pub.deadline} dagen resterend</span>
-                      </div>
-                      <div className={`text-xs font-medium rounded-full px-2 py-0.5 ${pub.match > 90 ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'}`}>
-                        {pub.match}% match
-                      </div>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-gray-500 dark:text-gray-400">{pub.sector}</span>
+                      <span className={`${pub.deadline <= 7 ? 'text-red-500' : 'text-gray-500 dark:text-gray-400'}`}>
+                        {pub.deadline}d
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -130,7 +141,7 @@ export default function HowItWorksSection() {
         </div>
       </div>
 
-      {/* Step 2: AI Chat and Analysis */}
+      {/* Step 2: AI assistant and conversation */}
       <div className="relative mb-20">
         <div className="absolute left-1/2 transform -translate-x-1/2 -top-8">
           <div className="bg-astral-100 text-astral-700 dark:bg-astral-900 dark:text-astral-300 rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl ">2</div>
@@ -138,18 +149,16 @@ export default function HowItWorksSection() {
 
         <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-6 border border-gray-100 dark:border-gray-800">
           <div className="flex flex-col md:flex-row gap-8">
-            {/* Interactive component mockup (Chat) */}
+            {/* Interactive AI Chat Interface */}
             <div className="md:w-1/2 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0">
-              <div className="bg-astral-100 dark:bg-astral-900/40 px-4 py-3 border-b border-slate-200 dark:border-slate-700">
-                <div className="flex items-center gap-2">
-                  <RiChatSmile2Line className="text-astral-600 dark:text-astral-400 size-5" />
-                  <h4 className="font-medium relative">
-                    Procy
-                  </h4>
-                </div>
+              <div className="p-3 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <h4 className="font-medium flex items-center">
+                  <RiChatSmile2Line size={18} className="mr-2 text-astral-600 dark:text-astral-400" />
+                  Chat met Procy
+                </h4>
               </div>
 
-              <div className="p-4 space-y-4 h-64 overflow-y-auto">
+              <div className="p-3 max-h-48 overflow-y-auto space-y-3">
                 {fakeChat.map((message, index) => (
                   <div key={index} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                     <div className={`max-w-[80%] p-3 rounded-lg ${message.role === 'user'
@@ -187,7 +196,7 @@ export default function HowItWorksSection() {
               </p>
 
               {/* Key Features for Step 2 */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
                   <span className="text-sm">Direct AI-samenvattingen van alle documenten</span>
@@ -205,12 +214,22 @@ export default function HowItWorksSection() {
                   <span className="text-sm">Antwoorden gebaseerd op alle beschikbare informatie</span>
                 </div>
               </div>
+
+              {/* Button to dedicated page */}
+              <div className="mt-6">
+                <Link href="/procy">
+                  <Button variant="secondary" size="sm">
+                    Meer over Procy
+                    <RiArrowRightLine className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Step 3: Kanban Board Workflow Management */}
+      {/* Step 3: Analytics and Insights */}
       <div className="relative mb-12">
         <div className="absolute left-1/2 transform -translate-x-1/2 -top-8">
           <div className="bg-astral-100 text-astral-700 dark:bg-astral-900 dark:text-astral-300 rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl ">3</div>
@@ -227,7 +246,7 @@ export default function HowItWorksSection() {
               </p>
 
               {/* Key Features for Step 3 */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
                   <span className="text-sm">Zoek en filter op winnaar, organisatie of sector</span>
@@ -245,6 +264,16 @@ export default function HowItWorksSection() {
                   <span className="text-sm">Klik voor gedetailleerde informatie per contract</span>
                 </div>
               </div>
+
+              {/* Button to dedicated page */}
+              <div className="mt-6">
+                <Link href="/analytics">
+                  <Button variant="secondary" size="sm">
+                    Meer over analyse
+                    <RiArrowRightLine className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+              </div>
             </div>
 
             {/* Analytics Dashboard mockup */}
@@ -255,31 +284,13 @@ export default function HowItWorksSection() {
                   <div className="flex-1 relative">
                     <RiSearchLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
                     <input
-                      disabled
                       type="text"
-                      placeholder="Zoek op winnaar, organisatie of project..."
-                      className="w-full pl-10 pr-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 text-sm"
+                      placeholder="Zoek gunningen..."
+                      className="w-full pl-8 pr-3 py-2 text-sm bg-white dark:bg-slate-900 border border-gray-200 dark:border-gray-700 rounded-md"
+                      disabled
                     />
                   </div>
-                  <button className="px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 text-sm">
-                    <RiFilterLine size={16} />
-                  </button>
-                </div>
-
-                {/* Stats Cards */}
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                  <div className="bg-white dark:bg-slate-900 rounded-md p-3 border border-gray-200 dark:border-gray-700">
-                    <div className="text-xs text-gray-500 dark:text-gray-400">Totale waarde</div>
-                    <div className="text-lg font-semibold">€5.2M</div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-900 rounded-md p-3 border border-gray-200 dark:border-gray-700">
-                    <div className="text-xs text-gray-500 dark:text-gray-400">Contracten</div>
-                    <div className="text-lg font-semibold">324</div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-900 rounded-md p-3 border border-gray-200 dark:border-gray-700">
-                    <div className="text-xs text-gray-500 dark:text-gray-400">Gemiddeld</div>
-                    <div className="text-lg font-semibold">€16K</div>
-                  </div>
+                  <RiFilterLine className="text-gray-400" size={20} />
                 </div>
 
                 {/* Table */}
@@ -332,9 +343,11 @@ export default function HowItWorksSection() {
       <div className="text-center mt-15">
         <h3 className="text-2xl font-semibold mb-4">Klaar om publieke aanbestedingen efficiënter aan te pakken?</h3>
         <div className="flex justify-center gap-4">
-          <Link href="/pricing">          <Button variant="secondary" >Meer informatie</Button>
+          <Link href="/pricing">
+            <Button variant="secondary">Meer informatie</Button>
           </Link>
-          <Link href="https://app.proclogic.be/search" target="_blank">          <Button >Start nu met zoeken</Button>
+          <Link href="https://app.proclogic.be/search" target="_blank">
+            <Button>Start nu met zoeken</Button>
           </Link>
         </div>
       </div>
