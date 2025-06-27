@@ -1,4 +1,6 @@
+import { RiChatSmile2Line } from '@remixicon/react'
 import { Bot, Building2, CalendarClock, FileCheck, Search, TrendingUp } from 'lucide-react'
+
 
 const features = [
   {
@@ -7,8 +9,8 @@ const features = [
     description: "Vind de publieke aanbestedingen die het beste bij je bedrijf passen uit duizenden opties met onze geavanceerde zoekfunctie. Filter op regio, sector, deadline en meer.",
   },
   {
-    icon: Bot,
-    title: "Procy AI-assistent",
+    icon: RiChatSmile2Line,
+    title: "Procy AI assistent",
     description: "Onze AI-tool analyseert lange en complexe aanbestedingsdocumenten en biedt beknopte samenvattingen, zodat je snel kunt bepalen welke kansen je wilt benutten.",
   },
   {

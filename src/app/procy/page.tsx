@@ -23,7 +23,7 @@ export default function ProcyPage() {
     const mockChatMessages = [
         {
             role: "assistant",
-            content: "👋 Hallo! Ik ben Procy, je AI-assistent voor Belgische aanbestedingen. Hoe kan ik je helpen?",
+            content: "👋 Hallo! Ik ben Procy, je AI assistent voor Belgische aanbestedingen. Hoe kan ik je helpen?",
             timestamp: "14:23"
         },
         {
@@ -152,7 +152,7 @@ export default function ProcyPage() {
             Ontmoet Procy
           </h1>
                         <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
-                            Je persoonlijke AI-assistent voor Belgische aanbestedingen. 
+                            Je persoonlijke AI assistent voor Belgische aanbestedingen. 
                             Krijg onmiddellijk toegang tot betrouwbare bedrijfsinformatie en analyseer documenten, schrijf offertes en win meer contracten met intelligente ondersteuning.
                         </p>
                         
@@ -621,7 +621,7 @@ export default function ProcyPage() {
                             Veelgestelde vragen over Procy
                         </h2>
                         <p className="text-lg text-gray-600 dark:text-gray-400">
-                            Alles wat je wilt weten over jouw nieuwe AI-assistent.
+                            Alles wat je wilt weten over jouw nieuwe AI assistent.
                         </p>
                     </div>
 
@@ -641,7 +641,7 @@ export default function ProcyPage() {
                             },
                             {
                                 question: "Werkt Procy ook voor kleinere bedrijven?",
-                                answer: "Absoluut! Procy is juist waardevol voor kleinere bedrijven omdat het hen toegang geeft tot expertise die normaal alleen grote bedrijven hebben. De AI-assistent compenseert het gebrek aan gespecialiseerde medewerkers en maakt kleine teams veel efficiënter."
+                                answer: "Absoluut! Procy is juist waardevol voor kleinere bedrijven omdat het hen toegang geeft tot expertise die normaal alleen grote bedrijven hebben. De AI assistent compenseert het gebrek aan gespecialiseerde medewerkers en maakt kleine teams veel efficiënter."
                             },
                             {
                                 question: "Kan Procy integreren met onze bestaande tools?",

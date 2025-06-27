@@ -92,12 +92,15 @@ export default function HowItWorksSection() {
                 </div>
               </div>
 
-              {/* Button to dedicated page */}
+              {/* Enhanced Button */}
               <div className="mt-6">
                 <Link href="/recommendations">
-                  <Button variant="secondary" size="sm">
+                  <Button 
+                    variant="primary" 
+                    className="px-6 py-3 text-base font-semibold bg-gradient-to-r from-astral-600 to-astral-700 hover:from-astral-700 hover:to-astral-800 text-white border-none shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
+                  >
                     Meer over aanbevelingen
-                    <RiArrowRightLine className="w-4 h-4 ml-2" />
+                    <RiArrowRightLine className="w-5 h-5 ml-2" />
                   </Button>
                 </Link>
               </div>
@@ -192,7 +195,7 @@ export default function HowItWorksSection() {
                 Procy - je intelligente assistent
               </h3>
               <p className="mb-5 text-gray-600 dark:text-gray-400">
-                De geïntegreerde AI-assistent beantwoordt al je vragen over aanbestedingen, analyseert documenten en vat complexe informatie samen zodat je snel inzicht krijgt en betere beslissingen kan nemen.
+                De geïntegreerde AI assistent beantwoordt al je vragen over aanbestedingen, analyseert documenten en vat complexe informatie samen zodat je snel inzicht krijgt en betere beslissingen kan nemen.
               </p>
 
               {/* Key Features for Step 2 */}
@@ -215,12 +218,15 @@ export default function HowItWorksSection() {
                 </div>
               </div>
 
-              {/* Button to dedicated page */}
+              {/* Enhanced Button */}
               <div className="mt-6">
                 <Link href="/procy">
-                  <Button variant="secondary" size="sm">
+                  <Button 
+                    variant="primary" 
+                    className="px-6 py-3 text-base font-semibold bg-gradient-to-r from-astral-600 to-astral-700 hover:from-astral-700 hover:to-astral-800 text-white border-none shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
+                  >
                     Meer over Procy
-                    <RiArrowRightLine className="w-4 h-4 ml-2" />
+                    <RiArrowRightLine className="w-5 h-5 ml-2" />
                   </Button>
                 </Link>
               </div>
@@ -265,12 +271,15 @@ export default function HowItWorksSection() {
                 </div>
               </div>
 
-              {/* Button to dedicated page */}
+              {/* Enhanced Button */}
               <div className="mt-6">
                 <Link href="/analytics">
-                  <Button variant="secondary" size="sm">
+                  <Button 
+                    variant="primary" 
+                    className="px-6 py-3 text-base font-semibold bg-gradient-to-r from-astral-600 to-astral-700 hover:from-astral-700 hover:to-astral-800 text-white border-none shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
+                  >
                     Meer over analyse
-                    <RiArrowRightLine className="w-4 h-4 ml-2" />
+                    <RiArrowRightLine className="w-5 h-5 ml-2" />
                   </Button>
                 </Link>
               </div>
