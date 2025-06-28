@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from '@/components/Button';
-import { RiChatSmile2Line, RiSendPlaneLine } from '@remixicon/react';
+import { RiSendPlaneLine } from '@remixicon/react';
 import {
     ArrowRight,
     CheckCircle, Clock,
@@ -376,15 +376,6 @@ export default function ProcyPage() {
                                     </div>
                                 </div>
                             )}
-                        </div>
-
-                        {/* Demo Footer */}
-                        <div className="p-4 bg-gray-50 dark:bg-slate-800 border-t border-gray-200 dark:border-gray-700 text-center">
-                            <Button variant="primary" className="group">
-                                <MessageSquare className="w-4 h-4 mr-2" />
-                                Start chatten met Procy
-                                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                            </Button>
                         </div>
                     </div>
                 </div>
