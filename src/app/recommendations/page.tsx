@@ -23,7 +23,7 @@ export default function RecommendationsPage() {
     // const [activeFilter, setActiveFilter] = useState('all');
     const [selectedMatch, setSelectedMatch] = useState('80');
     // const [isAutoRefresh, setIsAutoRefresh] = useState(true);
-    const [expandedCard, setExpandedCard] = useState<string | null>(null);
+    // const [expandedCard, setExpandedCard] = useState<string | null>(null);
     // const [profileCompletion, setProfileCompletion] = useState(75);
     const [showFilters, setShowFilters] = useState(false);
 
@@ -389,7 +389,7 @@ export default function RecommendationsPage() {
                                         </div>
 
                                         {/* Expandable details */}
-                                        <div className={`overflow-hidden transition-all duration-300 ${
+                                        {/* <div className={`overflow-hidden transition-all duration-300 ${
                                             expandedCard === rec.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                                         }`}>
                                             <div className="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
@@ -404,8 +404,8 @@ export default function RecommendationsPage() {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-
+                                        </div> */}
+{/* 
                                         <button
                                             onClick={() => setExpandedCard(expandedCard === rec.id ? null : rec.id)}
                                             className="flex items-center text-astral-600 dark:text-astral-400 hover:text-astral-700 dark:hover:text-astral-300 text-sm font-medium mt-4 group-hover:translate-x-1 transition-all"
@@ -415,7 +415,7 @@ export default function RecommendationsPage() {
                                                 <ChevronUp className="w-4 h-4 ml-1" /> : 
                                                 <ChevronDown className="w-4 h-4 ml-1" />
                                             }
-                                        </button>
+                                        </button> */}
                                     </div>
                                 ))}
                             </div>
