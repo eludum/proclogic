@@ -147,11 +147,6 @@ export default function ProcyPage() {
             <section className="pt-12 pb-8 px-4">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
-                        <div className="flex items-center justify-center mb-6">
-                            <div className="p-4 bg-astral-100 dark:bg-astral-900/30 rounded-2xl mr-4">
-                                <RiChatSmile2Line className="w-12 h-12 text-astral-600 dark:text-astral-400" />
-                            </div>
-                        </div>
                         <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300 mb-8">
             Ontmoet Procy
           </h1>

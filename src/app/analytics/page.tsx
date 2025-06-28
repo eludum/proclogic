@@ -75,13 +75,13 @@ export default function AnalysePage() {
         <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 pt-25">
 
             {/* Hero Section with Interactive Elements */}
-            <section className="pt-12 px-4">
+            <section className="pt-12 pb-8 px-4">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300 mb-8">
             Gunning analyse
           </h1>
-                        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
+                        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                             Krijg diepgaand inzicht in toegekende aanbestedingen. <br></br> Ontdek trends, analyseer concurrenten
                             en verbeter je strategie met data-gedreven inzichten.
                         </p>
