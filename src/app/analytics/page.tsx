@@ -178,7 +178,7 @@ export default function AnalysePage() {
                                     <div>
                                         <label className="block text-sm font-medium mb-2">Regio</label>
                                         <select className="w-full text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-slate-700">
-                                            <option>Alle regio`&apos;s</option>
+                                            <option>Alle regio&apos;s</option>
                                             <option>Vlaanderen</option>
                                             <option>Wallonië</option>
                                             <option>Brussel</option>

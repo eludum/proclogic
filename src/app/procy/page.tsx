@@ -37,7 +37,7 @@ export default function ProcyPage() {
         },
         {
             role: "assistant",
-            content: "📋 **Analyse voltooid!**\n\n💰 Budget: €2.850.000\n📅 Deadline: 15 maart 2025\n🎯 Match: 94% (Perfect voor jullie profiel)\n\n**Hoofdvereisten:**\n• 5+ jaar ervaring openbare renovatie\n• VCA-certificering vereist\n\nZal ik een offerte-template maken?",
+            content: "💰 Budget: €2.850.000\n📅 Deadline: 15 maart 2025\n🎯 Match: 94% (Perfect voor jullie profiel)\n\nHoofdvereisten:\n• 5+ jaar ervaring openbare renovatie\n• VCA-certificering vereist\n\nZal ik een offerte-template maken?",
             timestamp: "14:24",
             hasAttachments: true
         }
@@ -50,7 +50,7 @@ export default function ProcyPage() {
     //     },
     //     {
     //         role: "assistant",
-    //         content: "Op basis van de documenten zie ik de volgende hoofdvereisten voor deze aanbesteding:\n\n• **Ervaring**: Minimaal 5 jaar ervaring met openbare bouwprojecten\n• **Certificering**: VCA-certificering voor alle betrokken aannemers\n• **Duurzaamheid**: Ervaring met duurzame bouwmaterialen en BREEAM-standaarden\n• **Team**: Een team van tenminste 2 projectleiders en 10 vakbekwame arbeiders\n• **Financiën**: Bewijs van financiële stabiliteit (jaarrekeningen laatste 3 jaar)\n\nWil je dat ik dieper inga op een van deze punten?"
+    //         content: "Op basis van de documenten zie ik de volgende hoofdvereisten voor deze aanbesteding:\n\n• Ervaring: Minimaal 5 jaar ervaring met openbare bouwprojecten\n• Certificering: VCA-certificering voor alle betrokken aannemers\n• Duurzaamheid: Ervaring met duurzame bouwmaterialen en BREEAM-standaarden\n• Team: Een team van tenminste 2 projectleiders en 10 vakbekwame arbeiders\n• Financiën: Bewijs van financiële stabiliteit (jaarrekeningen laatste 3 jaar)\n\nWil je dat ik dieper inga op een van deze punten?"
     //     },
     //     {
     //         role: "user",
@@ -58,7 +58,7 @@ export default function ProcyPage() {
     //     },
     //     {
     //         role: "assistant",
-    //         content: "Natuurlijk! Ik help je graag met het opstellen van een sterke offerte. Laten we beginnen met de structuur:\n\n**1. Executive Summary**\n- Korte samenvatting van je aanpak\n- Waarom jouw bedrijf de beste keuze is\n\n**2. Technische aanpak**\n- Bouwmethoden en materialen\n- Tijdsplanning en faseringsplan\n- Kwaliteitscontrole\n\n**3. Team en ervaring**\n- Projectteam samenstelling\n- Relevante referentieprojecten\n- Certificeringen\n\nZal ik beginnen met het uitwerken van de executive summary op basis van je bedrijfsprofiel?"
+    //         content: "Natuurlijk! Ik help je graag met het opstellen van een sterke offerte. Laten we beginnen met de structuur:\n\n1. Executive Summary\n- Korte samenvatting van je aanpak\n- Waarom jouw bedrijf de beste keuze is\n\n2. Technische aanpak\n- Bouwmethoden en materialen\n- Tijdsplanning en faseringsplan\n- Kwaliteitscontrole\n\n3. Team en ervaring\n- Projectteam samenstelling\n- Relevante referentieprojecten\n- Certificeringen\n\nZal ik beginnen met het uitwerken van de executive summary op basis van je bedrijfsprofiel?"
     //     }
     // ];
 
@@ -207,7 +207,7 @@ export default function ProcyPage() {
                         <div className="p-6">
                             {activeDemo === 'chat' && (
                                 <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">AI Chat Interface</h4>
+                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Chat</h4>
                                     <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4 max-h-96 overflow-y-auto space-y-4">
                                         {mockChatMessages.map((message, index) => (
                                             <div key={index} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
@@ -217,16 +217,6 @@ export default function ProcyPage() {
                                                         : 'bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600'
                                                 }`}>
                                                     <p className="whitespace-pre-line text-sm">{message.content}</p>
-                                                    {message.hasAttachments && (
-                                                        <div className="flex gap-2 mt-3">
-                                                            <span className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs rounded-full">
-                                                                📄 Technische specs
-                                                            </span>
-                                                            <span className="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs rounded-full">
-                                                                📊 Budget analyse
-                                                            </span>
-                                                        </div>
-                                                    )}
                                                     <div className="text-xs text-gray-500 mt-2">{message.timestamp}</div>
                                                 </div>
                                             </div>
@@ -244,19 +234,16 @@ export default function ProcyPage() {
                                                 <RiSendPlaneLine className="w-5 h-5" />
                                             </button>
                                         </div>
-                                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
-                                            Demo interface 
-                                        </p>
                                     </div>
                                 </div>
                             )}
 
                             {activeDemo === 'analysis' && (
                                 <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Document Analyse Dashboard</h4>
+                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Document analyse</h4>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4">
-                                            <h5 className="font-medium text-gray-900 dark:text-white mb-3">Geüploade Documenten</h5>
+                                            <h5 className="font-medium text-gray-900 dark:text-white mb-3">Geüploade documenten</h5>
                                             <div className="space-y-3">
                                                 {[
                                                     { name: 'Technische_specificaties.pdf', size: '2.4 MB', status: 'Geanalyseerd', confidence: '98%' },
@@ -271,33 +258,25 @@ export default function ProcyPage() {
                                                                 <div className="text-xs text-gray-500">{doc.size}</div>
                                                             </div>
                                                         </div>
-                                                        <div className="text-right">
-                                                            <div className={`text-xs font-medium ${
-                                                                doc.status === 'Geanalyseerd' ? 'text-green-600' : 'text-yellow-600'
-                                                            }`}>
-                                                                {doc.status}
-                                                            </div>
-                                                            <div className="text-xs text-gray-500">{doc.confidence}</div>
-                                                        </div>
                                                     </div>
                                                 ))}
                                             </div>
                                         </div>
                                         <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4">
-                                            <h5 className="font-medium text-gray-900 dark:text-white mb-3">Analyse Resultaten</h5>
+                                            <h5 className="font-medium text-gray-900 dark:text-white mb-3">Analyse</h5>
                                             <div className="space-y-4">
                                                 <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
-                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Budget Extractie</div>
+                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Budget extractie</div>
                                                     <div className="text-lg font-bold text-green-600">€2.850.000</div>
                                                     <div className="text-xs text-gray-500">Excl. BTW, 18 maanden looptijd</div>
                                                 </div>
                                                 <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
-                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Compliance Score</div>
+                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Compliance score</div>
                                                     <div className="text-lg font-bold text-blue-600">94%</div>
                                                     <div className="text-xs text-gray-500">Voldoet aan alle hoofdvereisten</div>
                                                 </div>
                                                 <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
-                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Match Score</div>
+                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Match score</div>
                                                     <div className="text-lg font-bold text-astral-600">87%</div>
                                                     <div className="text-xs text-gray-500">Sterke match met bedrijfsprofiel</div>
                                                 </div>
@@ -309,7 +288,7 @@ export default function ProcyPage() {
 
                             {activeDemo === 'offerte' && (
                                 <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Offerte Assistent</h4>
+                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Offerte assistent</h4>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                                         {useCases.map(useCase => (
                                             <button
@@ -332,11 +311,11 @@ export default function ProcyPage() {
                                         </h5>
                                         <div className="bg-white dark:bg-slate-700 rounded-lg p-4 border-l-4 border-astral-500">
                                             <p className="text-sm text-gray-700 dark:text-gray-300 italic">
-                                                `&quot;`{useCases.find(uc => uc.id === selectedUseCase)?.example}`&quot;`
+                                                &quot;{useCases.find(uc => uc.id === selectedUseCase)?.example}&quot;
                                             </p>
                                         </div>
                                         <div className="mt-4 space-y-2">
-                                            <div className="text-sm font-medium text-gray-900 dark:text-white">Procy`&apos;`s respons bevat:</div>
+                                            <div className="text-sm font-medium text-gray-900 dark:text-white">Procy&apos;s respons bevat:</div>
                                             <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
                                                 <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Gestructureerde offerte-opzet</li>
                                                 <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Relevante technische specificaties</li>
@@ -344,35 +323,6 @@ export default function ProcyPage() {
                                                 <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Compliance checklist</li>
                                             </ul>
                                         </div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {activeDemo === 'integration' && (
-                                <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Integreer je tools</h4>
-                                    <p className="text-gray-600 dark:text-gray-400">
-                                        Hou je data automatisch up-to-date en ontvang alerts rechtstreeks in de tools die je vandaag reeds gebruikt.
-                                    </p>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                        {integrations.map((integration, index) => (
-                                            <div key={index} className="bg-gray-50 dark:bg-slate-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
-                                                <div className="flex items-center justify-between mb-3">
-                                                    <div className="flex items-center">
-                                                        <span className="text-2xl mr-3">{integration.logo}</span>
-                                                        <h5 className="font-medium text-gray-900 dark:text-white">{integration.name}</h5>
-                                                    </div>
-                                                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                                                        integration.status === 'Actief' 
-                                                            ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' 
-                                                            : 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400'
-                                                    }`}>
-                                                        {integration.status}
-                                                    </span>
-                                                </div>
-                                                <p className="text-sm text-gray-600 dark:text-gray-400">{integration.description}</p>
-                                            </div>
-                                        ))}
                                     </div>
                                 </div>
                             )}
