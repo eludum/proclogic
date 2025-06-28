@@ -1,24 +1,30 @@
 "use client";
 
 import { Button } from '@/components/Button';
-import { RiArrowRightLine, RiSearchLine, RiUserLine, RiBankLine, RiMapPinLine, RiDownloadLine, RiRefreshLine, RiFilterLine } from '@remixicon/react';
-import { 
-    Target, CheckCircle, Zap, TrendingUp, Users, Brain, Clock, Award, 
-    FileText, MapPin, Building, Briefcase, Calendar, Bell, Eye, 
-    ChevronDown, ChevronUp, Play, Pause, Settings, Star, Heart,
-    Filter, Download, RefreshCw, Search, ArrowRight, Globe,
-    Lightbulb, Shield, Database, Cpu, BarChart3, Activity
+import { RiUserLine } from '@remixicon/react';
+import {
+    ArrowRight,
+    Brain,
+    Building,
+    Calendar,
+    CheckCircle,
+    ChevronDown, ChevronUp,
+    Eye,
+    Filter,
+    Heart,
+    Lightbulb,
+    Play,
+    Target
 } from 'lucide-react';
 import Link from 'next/link';
-import { Logo } from '../../../public/Logo';
 import { useState } from 'react';
 
 export default function RecommendationsPage() {
-    const [activeFilter, setActiveFilter] = useState('all');
+    // const [activeFilter, setActiveFilter] = useState('all');
     const [selectedMatch, setSelectedMatch] = useState('80');
-    const [isAutoRefresh, setIsAutoRefresh] = useState(true);
+    // const [isAutoRefresh, setIsAutoRefresh] = useState(true);
     const [expandedCard, setExpandedCard] = useState<string | null>(null);
-    const [profileCompletion, setProfileCompletion] = useState(75);
+    // const [profileCompletion, setProfileCompletion] = useState(75);
     const [showFilters, setShowFilters] = useState(false);
 
     // Mock recommendations data with Belgian context
@@ -81,60 +87,60 @@ export default function RecommendationsPage() {
         }
     ];
 
-    const profileCriteria = [
-        { label: 'Sector expertise', completed: true, description: 'Bouw, IT, Energie' },
-        { label: 'Geografische voorkeur', completed: true, description: 'Vlaanderen, Brussel' },
-        { label: 'Bedrijfsgrootte', completed: true, description: '50-200 werknemers' },
-        { label: 'Financiële capaciteit', completed: false, description: 'Nog in te stellen' },
-        { label: 'Certificeringen', completed: false, description: 'ISO certficaten toevoegen' },
-        { label: 'Referentieprojecten', completed: true, description: '12 projecten toegevoegd' }
-    ];
+    // const profileCriteria = [
+    //     { label: 'Sector expertise', completed: true, description: 'Bouw, IT, Energie' },
+    //     { label: 'Geografische voorkeur', completed: true, description: 'Vlaanderen, Brussel' },
+    //     { label: 'Bedrijfsgrootte', completed: true, description: '50-200 werknemers' },
+    //     { label: 'Financiële capaciteit', completed: false, description: 'Nog in te stellen' },
+    //     { label: 'Certificeringen', completed: false, description: 'ISO certficaten toevoegen' },
+    //     { label: 'Referentieprojecten', completed: true, description: '12 projecten toegevoegd' }
+    // ];
 
-    const quickStats = [
-        { label: 'Nieuwe deze week', value: '23', change: '+8', trend: 'up', icon: <Zap className="w-5 h-5" /> },
-        { label: 'Gemiddelde match', value: '87%', change: '+3%', trend: 'up', icon: <Target className="w-5 h-5" /> },
-        { label: 'Gevolgde projecten', value: '14', change: '+2', trend: 'up', icon: <Heart className="w-5 h-5" /> },
-        { label: 'Deadline deze maand', value: '7', change: '0', trend: 'stable', icon: <Calendar className="w-5 h-5" /> }
-    ];
+    // const quickStats = [
+    //     { label: 'Nieuwe deze week', value: '23', change: '+8', trend: 'up', icon: <Zap className="w-5 h-5" /> },
+    //     { label: 'Gemiddelde match', value: '87%', change: '+3%', trend: 'up', icon: <Target className="w-5 h-5" /> },
+    //     { label: 'Gevolgde projecten', value: '14', change: '+2', trend: 'up', icon: <Heart className="w-5 h-5" /> },
+    //     { label: 'Deadline deze maand', value: '7', change: '0', trend: 'stable', icon: <Calendar className="w-5 h-5" /> }
+    // ];
 
-    const benefits = [
-        {
-            icon: <Brain className="w-6 h-6" />,
-            title: "AI-Matching Algoritme",
-            description: "95% nauwkeurigheid in het vinden van relevante aanbestedingen",
-            details: "Onze geavanceerde AI analyseert niet alleen je bedrijfsprofiel, maar leert ook van je gedrag en voorkeuren. Hierdoor worden de aanbevelingen steeds beter.",
-            features: ["Machine learning", "Gedragsanalyse", "Continue verbetering", "Sectorsspecialisatie"]
-        },
-        {
-            icon: <Clock className="w-6 h-6" />,
-            title: "Real-time Updates", 
-            description: "Onmiddellijke notificaties bij nieuwe geschikte projecten",
-            details: "Mis nooit meer een kans. Onze systemen scannen 24/7 alle Belgische aanbestedingsplatformen en sturen je direct een melding wanneer er iets interessants verschijnt.",
-            features: ["24/7 monitoring", "Instant notificaties", "Email & SMS alerts", "Dashboard updates"]
-        },
-        {
-            icon: <Target className="w-6 h-6" />,
-            title: "Gepersonaliseerde Profielen",
-            description: "Aanbevelingen die perfect aansluiten bij je expertise",
-            details: "Creëer gedetailleerde bedrijfsprofielen met je specialisaties, geografische voorkeur, team grootte en financiële capaciteit voor ultra-gerichte aanbevelingen.",
-            features: ["Sector filters", "Geo-targeting", "Capaciteitsmatching", "Ervaring analyse"]
-        },
-        {
-            icon: <TrendingUp className="w-6 h-6" />,
-            title: "Slimme Prioritering",
-            description: "Automatische ranking op kans van succes",
-            details: "Onze AI berekent niet alleen of een project bij je past, maar ook je kansen om te winnen gebaseerd op historische data en concurrentieanalyse.",
-            features: ["Success probability", "Concurrentie-analyse", "Historische trends", "Win-rate voorspelling"]
-        }
-    ];
+    // const benefits = [
+    //     {
+    //         icon: <Brain className="w-6 h-6" />,
+    //         title: "AI-Matching Algoritme",
+    //         description: "95% nauwkeurigheid in het vinden van relevante aanbestedingen",
+    //         details: "Onze geavanceerde AI analyseert niet alleen je bedrijfsprofiel, maar leert ook van je gedrag en voorkeuren. Hierdoor worden de aanbevelingen steeds beter.",
+    //         features: ["Machine learning", "Gedragsanalyse", "Continue verbetering", "Sectorsspecialisatie"]
+    //     },
+    //     {
+    //         icon: <Clock className="w-6 h-6" />,
+    //         title: "Real-time Updates", 
+    //         description: "Onmiddellijke notificaties bij nieuwe geschikte projecten",
+    //         details: "Mis nooit meer een kans. Onze systemen scannen 24/7 alle Belgische aanbestedingsplatformen en sturen je direct een melding wanneer er iets interessants verschijnt.",
+    //         features: ["24/7 monitoring", "Instant notificaties", "Email & SMS alerts", "Dashboard updates"]
+    //     },
+    //     {
+    //         icon: <Target className="w-6 h-6" />,
+    //         title: "Gepersonaliseerde Profielen",
+    //         description: "Aanbevelingen die perfect aansluiten bij je expertise",
+    //         details: "Creëer gedetailleerde bedrijfsprofielen met je specialisaties, geografische voorkeur, team grootte en financiële capaciteit voor ultra-gerichte aanbevelingen.",
+    //         features: ["Sector filters", "Geo-targeting", "Capaciteitsmatching", "Ervaring analyse"]
+    //     },
+    //     {
+    //         icon: <TrendingUp className="w-6 h-6" />,
+    //         title: "Slimme Prioritering",
+    //         description: "Automatische ranking op kans van succes",
+    //         details: "Onze AI berekent niet alleen of een project bij je past, maar ook je kansen om te winnen gebaseerd op historische data en concurrentieanalyse.",
+    //         features: ["Success probability", "Concurrentie-analyse", "Historische trends", "Win-rate voorspelling"]
+    //     }
+    // ];
 
-    const filterOptions = [
-        { value: 'all', label: 'Alle aanbevelingen', count: 47 },
-        { value: 'new', label: 'Nieuw deze week', count: 12 },
-        { value: 'high', label: 'Hoge match (>90%)', count: 8 },
-        { value: 'urgent', label: 'Deadline < 30 dagen', count: 15 },
-        { value: 'followed', label: 'Gevolgd', count: 14 }
-    ];
+    // const filterOptions = [
+    //     { value: 'all', label: 'Alle aanbevelingen', count: 47 },
+    //     { value: 'new', label: 'Nieuw deze week', count: 12 },
+    //     { value: 'high', label: 'Hoge match (>90%)', count: 8 },
+    //     { value: 'urgent', label: 'Deadline < 30 dagen', count: 15 },
+    //     { value: 'followed', label: 'Gevolgd', count: 14 }
+    // ];
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 pt-25">
@@ -147,12 +153,12 @@ export default function RecommendationsPage() {
             Gepersonaliseerde aanbevelingen
           </h1>
                         <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
-                            Laat AI de perfect passende overheidsopdrachten voor jou vinden. 
+                            Laat AI de perfect passende overheidsopdrachten voor jou vinden. <br></br>
                             Vergroot je klantenbestand met gekwalificeerde leads en mis nooit meer een kans die bij je bedrijf past.
                         </p>
                         
                         {/* Quick Action Buttons */}
-                        <div className="flex flex-wrap justify-center gap-4 mb-8">
+                        {/* <div className="flex flex-wrap justify-center gap-4 mb-8">
                             <Button variant="primary" className="group">
                                 <Play className="w-4 h-4 mr-2" />
                                 Bekijk live demo
@@ -162,34 +168,14 @@ export default function RecommendationsPage() {
                                 <Download className="w-4 h-4 mr-2" />
                                 Download voorbeeldrapport
                             </Button>
-                        </div>
+                        </div> */}
                     </div>
 
-                    {/* Quick Stats Dashboard */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-                        {quickStats.map((stat, index) => (
-                            <div key={index} className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm rounded-xl p-4 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
-                                <div className="flex items-center justify-between mb-2">
-                                    <div className="p-2 bg-astral-100 dark:bg-astral-900/30 rounded-lg text-astral-600 dark:text-astral-400">
-                                        {stat.icon}
-                                    </div>
-                                    <div className={`text-sm font-medium ${
-                                        stat.trend === 'up' ? 'text-green-600' : 
-                                        stat.trend === 'down' ? 'text-red-600' : 'text-gray-600'
-                                    }`}>
-                                        {stat.change}
-                                    </div>
-                                </div>
-                                <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{stat.value}</div>
-                                <div className="text-sm text-gray-600 dark:text-gray-400">{stat.label}</div>
-                            </div>
-                        ))}
-                    </div>
                 </div>
             </section>
 
             {/* Profile Completion Section */}
-            <section className="py-8 px-4 bg-gradient-to-r from-astral-50 to-blue-50 dark:from-astral-950/50 dark:to-blue-950/50">
+            {/* <section className="py-8 px-4 bg-gradient-to-r from-astral-50 to-blue-50 dark:from-astral-950/50 dark:to-blue-950/50">
                 <div className="max-w-6xl mx-auto">
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-gray-200 dark:border-gray-800 shadow-sm">
                         <div className="flex items-center justify-between mb-6">
@@ -236,7 +222,7 @@ export default function RecommendationsPage() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* Interactive Recommendations Dashboard */}
             <section className="py-12 px-4">
@@ -244,22 +230,11 @@ export default function RecommendationsPage() {
                     <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
                         {/* Dashboard Header */}
                         <div className="p-6 border-b border-gray-200 dark:border-gray-800 bg-gradient-to-r from-astral-50 to-blue-50 dark:from-astral-900/20 dark:to-blue-900/20">
-                            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Live Aanbevelingen Dashboard</h3>
+                            <div className="flex flex-wrap items-center justify-between gap-4">
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Aanbevolen aanbestedingen</h3>
                                 <div className="flex items-center space-x-3">
-                                    <div className="flex items-center text-sm">
-                                        <div className={`w-3 h-3 rounded-full mr-2 ${isAutoRefresh ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`}></div>
-                                        <span className="text-gray-600 dark:text-gray-400">
-                                            {isAutoRefresh ? 'Live updates aan' : 'Updates gepauzeerd'}
-                                        </span>
-                                    </div>
-                                    <button 
-                                        onClick={() => setIsAutoRefresh(!isAutoRefresh)}
-                                        className="flex items-center text-sm px-3 py-2 bg-astral-100 dark:bg-astral-900/30 text-astral-700 dark:text-astral-300 rounded-lg hover:bg-astral-200 dark:hover:bg-astral-800 transition-colors"
-                                    >
-                                        {isAutoRefresh ? <Pause className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
-                                        {isAutoRefresh ? 'Pauzeer' : 'Start'}
-                                    </button>
+
+
                                     <button 
                                         onClick={() => setShowFilters(!showFilters)}
                                         className="flex items-center text-sm px-3 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors"
@@ -272,7 +247,7 @@ export default function RecommendationsPage() {
                             </div>
 
                             {/* Filter Tabs */}
-                            <div className="flex flex-wrap gap-2 mb-4">
+                            {/* <div className="flex flex-wrap gap-2 mb-4">
                                 {filterOptions.map(filter => (
                                     <button
                                         key={filter.value}
@@ -289,7 +264,7 @@ export default function RecommendationsPage() {
                                         </span>
                                     </button>
                                 ))}
-                            </div>
+                            </div> */}
 
                             {/* Expandable Advanced Filters */}
                             {showFilters && (
@@ -427,19 +402,6 @@ export default function RecommendationsPage() {
                                                             <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Vergelijkbare projecten</li>
                                                         </ul>
                                                     </div>
-                                                    <div>
-                                                        <h5 className="font-medium text-gray-900 dark:text-white mb-2">Volgende stappen:</h5>
-                                                        <div className="space-y-2">
-                                                            <Button variant="primary" size="sm" className="w-full">
-                                                                <FileText className="w-4 h-4 mr-2" />
-                                                                Bekijk volledige aanbesteding
-                                                            </Button>
-                                                            <Button variant="secondary" size="sm" className="w-full">
-                                                                <Users className="w-4 h-4 mr-2" />
-                                                                Vergelijkbare projecten
-                                                            </Button>
-                                                        </div>
-                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -459,28 +421,28 @@ export default function RecommendationsPage() {
                             </div>
 
                             {/* Load More */}
-                            <div className="text-center mt-8">
+                            {/* <div className="text-center mt-8">
                                 <Button variant="secondary">
                                     <RefreshCw className="w-4 h-4 mr-2" />
                                     Laad meer aanbevelingen
                                 </Button>
-                            </div>
+                            </div> */}
                         </div>
 
                         {/* Dashboard Footer */}
-                        <div className="p-4 bg-gray-50 dark:bg-slate-800 border-t border-gray-200 dark:border-gray-700 text-center">
+                        {/* <div className="p-4 bg-gray-50 dark:bg-slate-800 border-t border-gray-200 dark:border-gray-700 text-center">
                             <Button variant="primary" className="group">
                                 <Eye className="w-4 h-4 mr-2" />
                                 Bekijk alle 47 aanbevelingen
                                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                             </Button>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </section>
 
             {/* Benefits Section */}
-            <section className="py-16 px-4 bg-white dark:bg-slate-900">
+            {/* <section className="py-16 px-4 bg-white dark:bg-slate-900">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -517,10 +479,10 @@ export default function RecommendationsPage() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* Advanced Features Section */}
-            <section className="py-16 px-4 bg-gradient-to-br from-astral-50 to-blue-50 dark:from-astral-950/50 dark:to-blue-950/50">
+            {/* <section className="py-16 px-4 bg-gradient-to-br from-astral-50 to-blue-50 dark:from-astral-950/50 dark:to-blue-950/50">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -532,7 +494,6 @@ export default function RecommendationsPage() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {/* Smart Filtering */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
@@ -563,7 +524,7 @@ export default function RecommendationsPage() {
                             </div>
                         </div>
 
-                        {/* AI Predictions */}
+        
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
@@ -594,7 +555,7 @@ export default function RecommendationsPage() {
                             </div>
                         </div>
 
-                        {/* Real-time Alerts */}
+
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg">
@@ -625,7 +586,6 @@ export default function RecommendationsPage() {
                             </div>
                         </div>
 
-                        {/* Data Export */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
@@ -656,7 +616,6 @@ export default function RecommendationsPage() {
                             </div>
                         </div>
 
-                        {/* Team Collaboration */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg">
@@ -687,7 +646,6 @@ export default function RecommendationsPage() {
                             </div>
                         </div>
 
-                        {/* Data Quality */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg">
@@ -719,10 +677,10 @@ export default function RecommendationsPage() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* How It Works Section */}
-            <section className="py-16 px-4 bg-white dark:bg-slate-900">
+            <section className="py-16 px-4 bg-gradient-to-br from-astral-50 to-blue-50 dark:from-astral-950/50 dark:to-blue-950/50">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -740,21 +698,21 @@ export default function RecommendationsPage() {
                                 title: "Profiel Opstellen",
                                 description: "Creëer je gedetailleerde bedrijfsprofiel met expertise, regio's en voorkeuren",
                                 icon: <RiUserLine className="w-8 h-8" />,
-                                details: ["Sector specialisaties", "Geografische voorkeur", "Team grootte", "Financiële capaciteit", "Certificeringen", "Referentieprojecten"]
+                                details: ["Sector specialisaties", "Geografische voorkeur", "Team grootte"]
                             },
                             {
                                 step: "2", 
                                 title: "AI Matching",
-                                description: "Onze AI analyseert alle beschikbare aanbestedingen en berekent match-percentages",
+                                description: "Onze AI analyseer overheidsopdrachten en berekent match-percentages",
                                 icon: <Brain className="w-8 h-8" />,
-                                details: ["Real-time scanning", "Smart algoritmes", "Contextuelle analyse", "Concurrentie-evaluatie", "Success probability", "Trend detectie"]
+                                details: ["Real-time scanning", "Smart algoritmes", "Contextuelle analyse"]
                             },
                             {
                                 step: "3",
                                 title: "Gepersonaliseerde Lijst",
                                 description: "Ontvang dagelijks een lijst met de best passende aanbestedingen",
                                 icon: <Target className="w-8 h-8" />,
-                                details: ["Prioriteit ranking", "Match explanatie", "Success tips", "Deadline tracking", "Team sharing", "Export opties"]
+                                details: ["Match explanatie", "Success tips", "Deadline tracking"]
                             }
                         ].map((step, index) => (
                             <div key={index} className="relative">
@@ -790,7 +748,7 @@ export default function RecommendationsPage() {
             </section>
 
             {/* Success Stories */}
-            <section className="py-16 px-4 bg-gradient-to-br from-gray-50 via-white to-astral-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800">
+            {/* <section className="py-16 px-4 bg-gradient-to-br from-gray-50 via-white to-astral-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -872,7 +830,7 @@ export default function RecommendationsPage() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* CTA Section */}
             <section className="py-16 px-4 bg-gradient-to-br from-astral-600 to-blue-700 text-white">
@@ -885,20 +843,25 @@ export default function RecommendationsPage() {
                     </p>
                     
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Button href="/contact" variant="secondary" size="lg" className="group bg-white text-astral-600 hover:bg-gray-100">
+                        <Link href="/contact">
+                        <Button variant="secondary" className="group bg-white text-astral-600 hover:bg-gray-100">
                             <Play className="w-5 h-5 mr-2" />
                             Start gratis demo
                             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                         </Button>
-                        <Button href="/pricing" variant="outline" size="lg" className="border-white text-white hover:bg-white/10">
+                        </Link>
+                                    <Link href="/pricing">
+
+                        <Button variant="ghost" className="border-white text-white hover:bg-white/10">
                             <Eye className="w-5 h-5 mr-2" />
                             Bekijk tarieven
                         </Button>
+                        </Link>
                     </div>
-
+{/* 
                     <div className="mt-8 text-sm text-astral-200">
                         Geen kredietkaart vereist • 14 dagen gratis proberen • Directe toegang tot aanbevelingen
-                    </div>
+                    </div> */}
                 </div>
             </section>
 
@@ -921,20 +884,8 @@ export default function RecommendationsPage() {
                                 answer: "Onze AI behaalt een nauwkeurigheid van 95% bij het matchen van aanbestedingen met bedrijfsprofielen. De aanbevelingen worden steeds beter naarmate je meer gebruikt van het platform en feedback geeft op de relevantie van projecten."
                             },
                             {
-                                question: "Hoe vaak krijg ik nieuwe aanbevelingen?",
-                                answer: "Je ontvangt dagelijks nieuwe aanbevelingen indien er nieuwe relevante aanbestedingen beschikbaar zijn. Je kunt ook real-time meldingen ontvangen via email of SMS wanneer er een perfect passend project verschijnt."
-                            },
-                            {
-                                question: "Kan ik mijn voorkeuren aanpassen?",
-                                answer: "Ja, je kunt altijd je bedrijfsprofiel, geografische voorkeuren, sectoren en andere criteria aanpassen. Het systeem leert ook automatisch van je gedrag - welke aanbevelingen je bekijkt, opslaat of negeert."
-                            },
-                            {
                                 question: "Wat betekent het match-percentage?",
                                 answer: "Het match-percentage geeft aan hoe goed een aanbesteding past bij je bedrijfsprofiel. Het wordt berekend op basis van sector expertise, geografische locatie, eerdere projecten, bedrijfsgrootte en andere factoren. Projecten boven 80% zijn meestal zeer relevant."
-                            },
-                            {
-                                question: "Kan ik aanbevelingen delen met mijn team?",
-                                answer: "Ja, je kunt interessante aanbevelingen gemakkelijk delen met teamleden, notities toevoegen en samen beslissen welke projecten je wilt nastreven. Alle teamleden kunnen toegang krijgen tot dezelfde aanbevelingen."
                             },
                             {
                                 question: "Hoe snel zie ik nieuwe aanbestedingen?",
@@ -952,15 +903,6 @@ export default function RecommendationsPage() {
                         ))}
                     </div>
 
-                    <div className="text-center mt-12">
-                        <p className="text-gray-600 dark:text-gray-400 mb-4">
-                            Heb je nog andere vragen over onze aanbevelingen?
-                        </p>
-                        <Button href="/contact" variant="secondary">
-                            <RiArrowRightLine className="w-4 h-4 mr-2" />
-                            Neem contact op
-                        </Button>
-                    </div>
                 </div>
             </section>
 
@@ -977,10 +919,12 @@ export default function RecommendationsPage() {
                             </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">
-                            <Button href="/contact" variant="primary">
+                            <Link href="/pricing">
+                            <Button variant="primary">
                                 <Target className="w-4 h-4 mr-2" />
                                 Start vandaag
                             </Button>
+                            </Link>
                             <div className="text-center">
                                 <div className="text-sm text-gray-600 dark:text-gray-400">Starter plan vanaf:</div>
                                 <div className="text-xl font-bold text-gray-900 dark:text-white">€89<span className="text-sm font-normal">/maand</span></div>

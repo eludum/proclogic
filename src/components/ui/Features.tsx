@@ -1,5 +1,5 @@
 import { RiChatSmile2Line } from '@remixicon/react'
-import { Bot, Building2, CalendarClock, FileCheck, Search, TrendingUp } from 'lucide-react'
+import { Building2, CalendarClock, FileCheck, Search, TrendingUp } from 'lucide-react'
 
 
 const features = [

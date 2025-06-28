@@ -1,9 +1,7 @@
 "use client";
 import { Button } from '@/components/Button';
-import { RiArrowRightLine, RiBarChartLine, RiTrendingUpLine, RiFilterLine, RiSearchLine, RiEyeLine, RiDownloadLine, RiArrowUpLine, RiArrowDownLine } from '@remixicon/react';
-import { Award, CheckCircle, DollarSign, Search, TrendingUp, Users, BarChart3, PieChart, LineChart, Filter, Calendar, Building, MapPin, Target, Zap, Globe, Activity, Briefcase, ChevronDown, ChevronUp, ArrowUpRight, ArrowDownRight, Eye, Download, Play, Pause } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, CheckCircle, ChevronDown, ChevronUp, DollarSign, Eye, Filter, Globe, LineChart, MapPin, PieChart, Play, Target, TrendingUp, Users } from 'lucide-react';
 import Link from 'next/link';
-import { Logo } from '../../../public/Logo';
 import { useState } from 'react';
 
 export default function AnalysePage() {
@@ -11,7 +9,7 @@ export default function AnalysePage() {
     const [selectedTimeframe, setSelectedTimeframe] = useState('12m');
     const [showFilters, setShowFilters] = useState(false);
     const [selectedSector, setSelectedSector] = useState('all');
-    const [isPlaying, setIsPlaying] = useState(false);
+    // const [isPlaying, setIsPlaying] = useState(false);
     const [expandedInsight, setExpandedInsight] = useState<string | null>(null);
 
     // Mock analytics data with Belgian context
@@ -35,7 +33,7 @@ export default function AnalysePage() {
         {
             id: 'trends',
             icon: <TrendingUp className="w-6 h-6" />,
-            title: "Markttrends identificeren",
+            title: "Markttrends",
             description: "Ontdek groeiende sectoren en nieuwe kansen",
             details: "Met real-time analyse van alle Belgische aanbestedingen zie je direct welke sectoren groeien. Energie-contracten stegen 25% dit jaar, IT-projecten 18%. Perfect om je strategie aan te passen.",
             features: ["Real-time sector monitoring", "Groeivoorspellingen", "Marktopportuniteiten", "Competitieve insights"]
@@ -43,7 +41,7 @@ export default function AnalysePage() {
         {
             id: 'competition',
             icon: <Users className="w-6 h-6" />,
-            title: "Concurrentie-analyse",
+            title: "Concurrentie",
             description: "Zie wie wint en leer van hun aanpak",
             details: "Analyseer welke bedrijven succesvol zijn in jouw sector. Zie hun winnende strategieën, gemiddelde biedingen en geografische focus. Verbeter je eigen kansen.",
             features: ["Concurrent tracking", "Win-rate analyse", "Prijsstrategie insights", "Geografische mapping"]
@@ -51,19 +49,19 @@ export default function AnalysePage() {
         {
             id: 'value',
             icon: <DollarSign className="w-6 h-6" />,
-            title: "Waardeanalyse & Trends",
+            title: "Waardeanalyse",
             description: "Optimaliseer je biedstrategie met data",
             details: "Historische contractwaarden, gemiddelde biedingen per sector en regionale prijsverschillen. Bepaal je optimale biedstrategie met data-gedreven inzichten.",
             features: ["Prijstrend analyse", "Regionale verschillen", "Biedstrategie tips", "ROI voorspellingen"]
         }
     ];
 
-    const quickStats = [
-        { label: "Totale contracten", value: "12.847", change: "+15%", trend: "up" },
-        { label: "Totale waarde", value: "€2.1B", change: "+12%", trend: "up" },
-        { label: "Actieve organisaties", value: "1.834", change: "+8%", trend: "up" },
-        { label: "Gem. contractwaarde", value: "€164K", change: "-3%", trend: "down" }
-    ];
+    // const quickStats = [
+    //     { label: "Totale contracten", value: "12.847", change: "+15%", trend: "up" },
+    //     { label: "Totale waarde", value: "€2.1B", change: "+12%", trend: "up" },
+    //     { label: "Actieve organisaties", value: "1.834", change: "+8%", trend: "up" },
+    //     { label: "Gem. contractwaarde", value: "€164K", change: "-3%", trend: "down" }
+    // ];
 
     const timeframes = [
         { value: '1m', label: '1 maand' },
@@ -77,18 +75,19 @@ export default function AnalysePage() {
         <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 pt-25">
 
             {/* Hero Section with Interactive Elements */}
-            <section className="pt-12 pb-8 px-4">
+            <section className="pt-12 px-4">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300 mb-8">
             Gunning analyse
           </h1>
                         <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
-                            Krijg diepgaand inzicht in toegekende aanbestedingen. Ontdek trends, analyseer concurrenten
-                            en verbeter je strategie met data-gedreven inzichten van meer dan 50.000 Belgische contracten.
+                            Krijg diepgaand inzicht in toegekende aanbestedingen. <br></br> Ontdek trends, analyseer concurrenten
+                            en verbeter je strategie met data-gedreven inzichten.
                         </p>
                         
-                        {/* Quick Action Buttons */}
+                        
+                        {/* Quick Action Buttons
                         <div className="flex flex-wrap justify-center gap-4 mb-8">
                             <Button variant="primary" className="group">
                                 <Play className="w-4 h-4 mr-2" />
@@ -99,10 +98,9 @@ export default function AnalysePage() {
                                 <Download className="w-4 h-4 mr-2" />
                                 Voorbeeldrapport downloaden
                             </Button>
-                        </div>
+                        </div> */}
                     </div>
-
-                    {/* Quick Stats Bar */}
+{/* 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
                         {quickStats.map((stat, index) => (
                             <div key={index} className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm rounded-xl p-4 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
@@ -120,7 +118,7 @@ export default function AnalysePage() {
                                 <div className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</div>
                             </div>
                         ))}
-                    </div>
+                    </div> */}
                 </div>
             </section>
 
@@ -131,7 +129,7 @@ export default function AnalysePage() {
                         {/* Dashboard Header with Controls */}
                         <div className="p-6 border-b border-gray-200 dark:border-gray-800 bg-gradient-to-r from-astral-50 to-blue-50 dark:from-astral-900/20 dark:to-blue-900/20">
                             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Live Analytics Dashboard</h3>
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Gunningen</h3>
                                 <div className="flex items-center space-x-3">
                                     <select 
                                         value={selectedTimeframe} 
@@ -150,13 +148,13 @@ export default function AnalysePage() {
                                         Filters
                                         {showFilters ? <ChevronUp className="w-4 h-4 ml-2" /> : <ChevronDown className="w-4 h-4 ml-2" />}
                                     </button>
-                                    <button 
+                                    {/* <button 
                                         onClick={() => setIsPlaying(!isPlaying)}
                                         className="flex items-center text-sm px-3 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg hover:bg-green-200 dark:hover:bg-green-800 transition-colors"
                                     >
                                         {isPlaying ? <Pause className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
                                         {isPlaying ? 'Pause' : 'Live'}
-                                    </button>
+                                    </button> */}
                                 </div>
                             </div>
 
@@ -180,7 +178,7 @@ export default function AnalysePage() {
                                     <div>
                                         <label className="block text-sm font-medium mb-2">Regio</label>
                                         <select className="w-full text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-slate-700">
-                                            <option>Alle regio's</option>
+                                            <option>Alle regio`&apos;s</option>
                                             <option>Vlaanderen</option>
                                             <option>Wallonië</option>
                                             <option>Brussel</option>
@@ -228,7 +226,6 @@ export default function AnalysePage() {
                                 <div className="space-y-6">
                                     {/* Recent Contracts Table */}
                                     <div>
-                                        <h4 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Recente Gunningen</h4>
                                         <div className="overflow-x-auto">
                                             <table className="w-full">
                                                 <thead className="bg-gray-50 dark:bg-slate-800">
@@ -280,7 +277,6 @@ export default function AnalysePage() {
 
                             {activeTab === 'sectors' && (
                                 <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Sector Analyse</h4>
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                         {sectorData.map((sector, index) => (
                                             <div key={index} className="bg-gray-50 dark:bg-slate-800 rounded-lg p-4 hover:shadow-md transition-all duration-300 cursor-pointer">
@@ -305,7 +301,6 @@ export default function AnalysePage() {
 
                             {activeTab === 'trends' && (
                                 <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Markttrends</h4>
                                     <div className="bg-gray-50 dark:bg-slate-800 rounded-lg p-6 text-center">
                                         <LineChart className="w-16 h-16 mx-auto mb-4 text-astral-500" />
                                         <p className="text-gray-600 dark:text-gray-400">Interactieve trendgrafiek wordt hier weergegeven</p>
@@ -316,7 +311,6 @@ export default function AnalysePage() {
 
                             {activeTab === 'regions' && (
                                 <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Regionale Verdeling</h4>
                                     <div className="bg-gray-50 dark:bg-slate-800 rounded-lg p-6 text-center">
                                         <Globe className="w-16 h-16 mx-auto mb-4 text-astral-500" />
                                         <p className="text-gray-600 dark:text-gray-400">Interactieve kaart van België wordt hier weergegeven</p>
@@ -396,7 +390,7 @@ export default function AnalysePage() {
             </section>
 
             {/* Interactive Features Showcase */}
-            <section className="py-16 px-4 bg-gradient-to-br from-astral-50 to-blue-50 dark:from-astral-950/50 dark:to-blue-950/50">
+            {/* <section className="py-16 px-4 bg-gradient-to-br from-astral-50 to-blue-50 dark:from-astral-950/50 dark:to-blue-950/50">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -408,7 +402,6 @@ export default function AnalysePage() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {/* Real-time Monitoring */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
@@ -435,7 +428,6 @@ export default function AnalysePage() {
                             </div>
                         </div>
 
-                        {/* Advanced Filtering */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
@@ -462,7 +454,6 @@ export default function AnalysePage() {
                             </div>
                         </div>
 
-                        {/* Export & Reporting */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
@@ -489,7 +480,6 @@ export default function AnalysePage() {
                             </div>
                         </div>
 
-                        {/* AI-Powered Insights */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg">
@@ -516,7 +506,6 @@ export default function AnalysePage() {
                             </div>
                         </div>
 
-                        {/* Team Collaboration */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg">
@@ -543,7 +532,6 @@ export default function AnalysePage() {
                             </div>
                         </div>
 
-                        {/* Mobile Access */}
                         <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
                             <div className="flex items-center mb-4">
                                 <div className="p-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg">
@@ -571,10 +559,10 @@ export default function AnalysePage() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* How It Works Section */}
-            <section className="py-16 px-4 bg-white dark:bg-slate-900">
+            {/* <section className="py-16 px-4 bg-white dark:bg-slate-900">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -610,7 +598,6 @@ export default function AnalysePage() {
                             }
                         ].map((step, index) => (
                             <div key={index} className="relative">
-                                {/* Connection Line */}
                                 {index < 2 && (
                                     <div className="hidden md:block absolute top-16 left-full w-full h-0.5 bg-gradient-to-r from-astral-200 to-astral-300 dark:from-astral-800 dark:to-astral-700 z-0"></div>
                                 )}
@@ -639,9 +626,9 @@ export default function AnalysePage() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
-            {/* Testimonials/Case Studies */}
+            {/* Testimonials/Case Studies
             <section className="py-16 px-4 bg-gradient-to-br from-gray-50 via-white to-astral-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
@@ -714,7 +701,7 @@ export default function AnalysePage() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* CTA Section */}
             <section className="py-16 px-4 bg-gradient-to-br from-astral-600 to-blue-700 text-white">
@@ -727,20 +714,25 @@ export default function AnalysePage() {
                     </p>
                     
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Button href="/contact" variant="secondary" size="lg" className="group bg-white text-astral-600 hover:bg-gray-100">
+                        <Link href="/contact">
+                        <Button variant="secondary" className="group bg-white text-astral-600 hover:bg-gray-100">
                             <Play className="w-5 h-5 mr-2" />
                             Start gratis demo
-                            <ArrowUpRight className="w-5 h-5 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                            <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                         </Button>
-                        <Button href="/pricing" variant="outline" size="lg" className="border-white text-white hover:bg-white/10">
+                        </Link>
+                                    <Link href="/pricing">
+
+                        <Button variant="ghost" className="border-white text-white hover:bg-white/10">
                             <Eye className="w-5 h-5 mr-2" />
                             Bekijk tarieven
                         </Button>
+                        </Link>
                     </div>
 
-                    <div className="mt-8 text-sm text-astral-200">
+                    {/* <div className="mt-8 text-sm text-astral-200">
                         Geen kredietkaart vereist • 14 dagen gratis proberen • Annuleer wanneer je wilt
-                    </div>
+                    </div> */}
                 </div>
             </section>
 
@@ -763,21 +755,17 @@ export default function AnalysePage() {
                                 answer: "Onze data wordt dagelijks bijgewerkt. Nieuwe contracten verschijnen binnen het uur in je analytics dashboard, zodat je altijd werkt met de meest recente informatie."
                             },
                             {
-                                question: "Kan ik data exporteren voor eigen analyses?",
-                                answer: "Ja, je kunt alle data exporteren naar Excel, CSV of PDF formaat. Ook kan je op maat rapporten aanvragen en deze delen met je team of stakeholders."
-                            },
-                            {
                                 question: "Welke sectoren worden gedekt door de analytics?",
-                                answer: "We dekken alle sectoren waarin publieke aanbestedingen plaatsvinden: bouw, IT, energie, transport, diensten, consultancy, en meer. Onze database bevat contracten van meer dan 3.000 Belgische organisaties."
+                                answer: "We dekken alle sectoren waarin publieke aanbestedingen plaatsvinden: bouw, IT, energie, transport, diensten, consultancy, en meer. Onze database bevat contracten alle Belgische overheidsorganisaties."
+                            },
+                                                        {
+                                question: "Welke sectoren worden gedekt door de analytics?",
+                                answer: "We dekken alle sectoren waarin publieke aanbestedingen plaatsvinden: bouw, IT, energie, transport, diensten, consultancy, en meer. Onze database bevat contracten alle Belgische overheidsorganisaties."
                             },
                             {
-                                question: "Kan ik alerts instellen voor specifieke trends?",
-                                answer: "Absoluut! Je kunt custom alerts instellen voor prijsveranderingen, nieuwe sectoren, specifieke organisaties, of wanneer bepaalde concurrenten actief worden in jouw markt."
-                            },
-                            {
-                                question: "Hoe helpt de AI bij het analyseren van trends?",
-                                answer: "Onze AI identificeert patronen die mensen vaak missen: seizoensgebonden trends, correlaties tussen verschillende sectoren, voorspellingen van toekomstige kansen, en anomalieën die kunnen duiden op nieuwe marktmogelijkheden."
-                            }
+    question: "Kan ik analytics combineren met mijn interne bedrijfsdata?",
+    answer: "Via onze API kan je interne data en project data combineren met onze marktanalytics. Dit geeft je een compleet beeld van je performance versus marktpotentieel."
+}
                         ].map((faq, index) => (
                             <div key={index} className="bg-gray-50 dark:bg-slate-800 rounded-lg p-6 hover:shadow-md transition-all duration-300">
                                 <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
@@ -788,6 +776,33 @@ export default function AnalysePage() {
                                 </p>
                             </div>
                         ))}
+                    </div>
+                </div>
+            </section>
+
+                                    <section className="py-8 px-4 bg-gradient-to-r from-gray-100 to-astral-100 dark:from-slate-800 dark:to-slate-700">
+                <div className="max-w-6xl mx-auto">
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                                Analyseer en win publieke aanbestedingen vandaag nog
+                            </h3>
+                            <p className="text-gray-600 dark:text-gray-400">
+                                Analyseer je competitie en maak de beste keuzes om te winnen
+                            </p>
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-3">
+                            <Link href="/pricing">
+                            <Button variant="primary">
+                                <Target className="w-4 h-4 mr-2" />
+                                Start vandaag
+                            </Button>
+                            </Link>
+                            <div className="text-center">
+                                <div className="text-sm text-gray-600 dark:text-gray-400">Team plan vanaf:</div>
+                                <div className="text-xl font-bold text-gray-900 dark:text-white">€170<span className="text-sm font-normal">/maand</span></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>

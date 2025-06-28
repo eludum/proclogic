@@ -202,7 +202,7 @@ export default function HowItWorksSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />
-                  <span className="text-sm">Direct AI-samenvattingen van alle documenten</span>
+                  <span className="text-sm">Direct AI samenvattingen van alle documenten</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle size={18} className="text-green-500 mt-0.5 shrink-0" />

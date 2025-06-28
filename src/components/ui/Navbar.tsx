@@ -3,7 +3,7 @@
 import { siteConfig } from "@/app/siteConfig"
 import useScroll from "@/lib/use-scroll"
 import { cx } from "@/lib/utils"
-import { RiCloseLine, RiMenuLine, RiArrowDownSLine, RiChatSmile2Line, RiSearchLine, RiBarChart2Line } from "@remixicon/react"
+import { RiArrowDownSLine, RiBarChart2Line, RiChatSmile2Line, RiCloseLine, RiMenuLine, RiSearchLine } from "@remixicon/react"
 import Link from "next/link"
 import React from "react"
 import { Logo } from "../../../public/Logo"
@@ -53,14 +53,14 @@ export function Navigation() {
       description: "Gepersonaliseerde aanbevelingen"
     },
     {
-      name: "Procy AI",
+      name: "Procy",
       href: "/procy",
       icon: <RiChatSmile2Line className="w-5 h-5" />,
 
       description: "Je intellegente assistent "
     },
     {
-      name: "Analytics",
+      name: "Analyse",
       href: "/analytics", 
       icon: <RiBarChart2Line className="w-5 h-5" />,
 
