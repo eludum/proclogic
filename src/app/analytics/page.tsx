@@ -35,8 +35,8 @@ export default function AnalysePage() {
             icon: <TrendingUp className="w-6 h-6" />,
             title: "Markttrends",
             description: "Ontdek groeiende sectoren en nieuwe kansen",
-            details: "Met real-time analyse van alle Belgische aanbestedingen zie je direct welke sectoren groeien. Energie-contracten stegen 25% dit jaar, IT-projecten 18%. Perfect om je strategie aan te passen.",
-            features: ["Real-time sector monitoring", "Groeivoorspellingen", "Marktopportuniteiten", "Competitieve insights"]
+            details: "Met real-time analyse van alle Belgische aanbestedingen zie je direct welke sectoren groeien. Perfect om je strategie aan te passen.",
+            features: ["Real-time sector monitoring", "Marktopportuniteiten", "Competitieve insights"]
         },
         {
             id: 'competition',
@@ -44,7 +44,7 @@ export default function AnalysePage() {
             title: "Concurrentie",
             description: "Zie wie wint en leer van hun aanpak",
             details: "Analyseer welke bedrijven succesvol zijn in jouw sector. Zie hun winnende strategieën, gemiddelde biedingen en geografische focus. Verbeter je eigen kansen.",
-            features: ["Concurrent tracking", "Win-rate analyse", "Prijsstrategie insights", "Geografische mapping"]
+            features: ["Concurrent tracking", "Prijsstrategie insights", "Geografische mapping"]
         },
         {
             id: 'value',
@@ -52,7 +52,7 @@ export default function AnalysePage() {
             title: "Waardeanalyse",
             description: "Optimaliseer je biedstrategie met data",
             details: "Historische contractwaarden, gemiddelde biedingen per sector en regionale prijsverschillen. Bepaal je optimale biedstrategie met data-gedreven inzichten.",
-            features: ["Prijstrend analyse", "Regionale verschillen", "Biedstrategie tips", "ROI voorspellingen"]
+            features: ["Prijstrend analyse", "Regionale verschillen", "Biedstrategie tips"]
         }
     ];
 
@@ -317,14 +317,6 @@ export default function AnalysePage() {
                             )}
                         </div>
 
-                        {/* Dashboard Footer */}
-                        <div className="p-4 bg-gray-50 dark:bg-slate-800 border-t border-gray-200 dark:border-gray-700 text-center">
-                            <Button variant="primary" className="group">
-                                <Eye className="w-4 h-4 mr-2" />
-                                Bekijk volledige analytics
-                                <ArrowUpRight className="w-4 h-4 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                            </Button>
-                        </div>
                     </div>
                 </div>
             </section>

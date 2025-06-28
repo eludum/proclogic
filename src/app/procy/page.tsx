@@ -670,10 +670,10 @@ export default function ProcyPage() {
             <section className="py-16 px-4 bg-gradient-to-br from-astral-600 to-blue-700 text-white">
                 <div className="max-w-4xl mx-auto text-center">
                     <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                        Klaar om kennis te maken met Procy?
+                        Verhoog je winrate met Procy
                     </h2>
                     <p className="text-xl mb-8 text-astral-100">
-                        Start vandaag nog en ervaar hoe AI jouw aanbestedingsproces kan transformeren.
+                        Snellere analyse, betere offertes, meer gewonnen contracten.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
