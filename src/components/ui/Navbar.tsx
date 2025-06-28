@@ -61,7 +61,7 @@ export function Navigation() {
     },
     {
       name: "Analyse",
-      href: "/analytics", 
+      href: "/analytics",
       icon: <RiBarChart2Line className="w-5 h-5" />,
 
       description: "Inzicht in toegekende aanbestedingen"
@@ -93,7 +93,7 @@ export function Navigation() {
               </div>
             </div>
           </Link>
-          
+
           <nav className="hidden md:absolute md:left-1/2 md:top-1/2 md:block md:-translate-x-1/2 md:-translate-y-1/2 md:transform">
             <div className="flex items-center gap-10 font-medium">
               {/* Product Dropdown */}
@@ -106,14 +106,14 @@ export function Navigation() {
                   className="flex items-center px-2 py-4 text-gray-900 dark:text-gray-50 hover:text-astral-700 dark:hover:text-astral-300 transition-colors"
                 >
                   Product
-                  <RiArrowDownSLine 
+                  <RiArrowDownSLine
                     className={cx(
                       "ml-1 h-4 w-4 transition-transform duration-200",
                       productDropdownOpen ? "rotate-180" : ""
                     )}
                   />
                 </button>
-                
+
                 {productDropdownOpen && (
                   <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-80 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-[60]">
                     <div className="px-4 py-2 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
@@ -142,7 +142,7 @@ export function Navigation() {
                   </div>
                 )}
               </div>
-              
+
               <Link
                 className="px-2 py-1 text-gray-900 dark:text-gray-50 hover:text-astral-700 dark:hover:text-astral-300 transition-colors"
                 href={siteConfig.baseLinks.pricing}
@@ -152,7 +152,7 @@ export function Navigation() {
               <SearchDialog />
             </div>
           </nav>
-          
+
           <div className="gap-2 md:flex-row hidden md:flex">
             <Link href="https://app.proclogic.be/">
               <Button className="h-10 font-semibold bg-transparent border border-astral-500 text-astral-700 hover:bg-astral-50 dark:hover:bg-astral-900/20">
@@ -165,7 +165,7 @@ export function Navigation() {
               </Button>
             </Link>
           </div>
-          
+
           <div className="flex gap-x-2 md:hidden">
             <Link href="https://app.proclogic.be/">
               <Button className="h-10 font-semibold bg-transparent border border-astral-500 text-astral-700 hover:bg-astral-50 text-xs">
@@ -190,7 +190,7 @@ export function Navigation() {
             </Button>
           </div>
         </div>
-        
+
         {/* Mobile Navigation */}
         <nav
           className={cx(
@@ -205,19 +205,19 @@ export function Navigation() {
                 className="flex items-center justify-between w-full text-left text-gray-900 dark:text-gray-100 hover:text-astral-700 dark:hover:text-astral-300 transition-colors"
               >
                 Product
-                <RiArrowDownSLine 
+                <RiArrowDownSLine
                   className={cx(
                     "h-5 w-5 transition-transform duration-200",
                     mobileProductOpen ? "rotate-180" : ""
                   )}
                 />
               </button>
-              
+
               {mobileProductOpen && (
                 <ul className="space-y-3 mt-3 ml-4">
                   {features.map((feature) => (
                     <li key={feature.name} onClick={() => setOpen(false)}>
-                      <Link 
+                      <Link
                         href={feature.href}
                         className="flex items-center text-base text-gray-700 dark:text-gray-300 hover:text-astral-700 dark:hover:text-astral-300 transition-colors"
                       >
@@ -232,7 +232,7 @@ export function Navigation() {
               )}
             </li>
             <li onClick={() => setOpen(false)}>
-              <Link 
+              <Link
                 href={siteConfig.baseLinks.pricing}
                 className="text-gray-900 dark:text-gray-100 hover:text-astral-700 dark:hover:text-astral-300 transition-colors"
               >

@@ -44,7 +44,7 @@ export default function RecommendationsPage() {
             description: 'Volledige renovatie van 3 verdiepingen inclusief energetische maatregelen'
         },
         {
-            id: 'rec-2', 
+            id: 'rec-2',
             title: 'IT-infrastructuur modernisering',
             organisation: 'VDAB',
             sector: 'IT & Technologie',
@@ -150,13 +150,13 @@ export default function RecommendationsPage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300 mb-8">
-            Gepersonaliseerde aanbevelingen
-          </h1>
+                            Gepersonaliseerde aanbevelingen
+                        </h1>
                         <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
                             Laat AI de perfect passende overheidsopdrachten voor jou vinden. <br></br>
                             Vergroot je klantenbestand met gekwalificeerde leads en mis nooit meer een kans die bij je bedrijf past.
                         </p>
-                        
+
                         {/* Quick Action Buttons */}
                         {/* <div className="flex flex-wrap justify-center gap-4 mb-8">
                             <Button variant="primary" className="group">
@@ -233,9 +233,7 @@ export default function RecommendationsPage() {
                             <div className="flex flex-wrap items-center justify-between gap-4">
                                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Aanbevolen aanbestedingen</h3>
                                 <div className="flex items-center space-x-3">
-
-
-                                    <button 
+                                    <button
                                         onClick={() => setShowFilters(!showFilters)}
                                         className="flex items-center text-sm px-3 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors"
                                     >
@@ -246,33 +244,13 @@ export default function RecommendationsPage() {
                                 </div>
                             </div>
 
-                            {/* Filter Tabs */}
-                            {/* <div className="flex flex-wrap gap-2 mb-4">
-                                {filterOptions.map(filter => (
-                                    <button
-                                        key={filter.value}
-                                        onClick={() => setActiveFilter(filter.value)}
-                                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                                            activeFilter === filter.value 
-                                                ? 'bg-astral-600 text-white shadow-md' 
-                                                : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-700 border border-gray-200 dark:border-gray-700'
-                                        }`}
-                                    >
-                                        {filter.label}
-                                        <span className="ml-2 px-2 py-0.5 bg-black/10 rounded-full text-xs">
-                                            {filter.count}
-                                        </span>
-                                    </button>
-                                ))}
-                            </div> */}
-
                             {/* Expandable Advanced Filters */}
                             {showFilters && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 dark:bg-slate-800 rounded-lg">
                                     <div>
                                         <label className="block text-sm font-medium mb-2">Minimum match %</label>
-                                        <select 
-                                            value={selectedMatch} 
+                                        <select
+                                            value={selectedMatch}
                                             onChange={(e) => setSelectedMatch(e.target.value)}
                                             className="w-full text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-slate-700"
                                         >
@@ -311,132 +289,177 @@ export default function RecommendationsPage() {
                             <div className="space-y-4">
                                 {mockRecommendations.map((rec) => (
                                     <div key={rec.id} className="bg-gray-50 dark:bg-slate-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300 cursor-pointer">
-                                        <div className="flex items-start justify-between mb-4">
-                                            <div className="flex-1">
-                                                <div className="flex items-center gap-3 mb-2">
-                                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{rec.title}</h4>
-                                                    {rec.newBadge && (
-                                                        <span className="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium rounded-full">
-                                                            Nieuw
-                                                        </span>
-                                                    )}
-                                                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                                                        rec.urgency === 'high' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400' :
-                                                        rec.urgency === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
-                                                        'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-400'
-                                                    }`}>
-                                                        {rec.urgency === 'high' ? 'Urgent' : rec.urgency === 'medium' ? 'Normaal' : 'Ruim de tijd'}
+                                        {/* Mobile Layout */}
+                                        <div className="block md:hidden">
+                                            <div className="flex items-center gap-2 mb-3">
+                                                <h4 className="text-lg font-semibold text-gray-900 dark:text-white flex-1">{rec.title}</h4>
+                                                {rec.newBadge && (
+                                                    <span className="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium rounded-full">
+                                                        Nieuw
                                                     </span>
-                                                </div>
-                                                <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-2">
-                                                    <Building className="w-4 h-4 mr-2" />
-                                                    {rec.organisation}
-                                                    <span className="mx-2">•</span>
-                                                    {rec.sector}
-                                                    <span className="mx-2">•</span>
-                                                    <Calendar className="w-4 h-4 mr-1" />
-                                                    {rec.deadline}
-                                                </div>
-                                                <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">{rec.description}</p>
-                                                <div className="flex items-center gap-2 mb-3">
-                                                    {rec.tags.map((tag, index) => (
-                                                        <span key={index} className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs rounded-full">
-                                                            {tag}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                                <div className="text-sm text-astral-600 dark:text-astral-400 mb-3">
-                                                    <Lightbulb className="w-4 h-4 inline mr-2" />
-                                                    {rec.reason}
-                                                </div>
+                                                )}
                                             </div>
-                                            <div className="text-right ml-4">
-                                                <div className="text-xl font-bold text-gray-900 dark:text-white mb-2">{rec.value}</div>
-                                                <div className="flex items-center justify-end mb-2">
-                                                    <div className="text-right mr-3">
-                                                        <div className="text-sm text-gray-600 dark:text-gray-400">Match</div>
-                                                        <div className="text-2xl font-bold text-astral-600 dark:text-astral-400">{rec.match}%</div>
-                                                    </div>
-                                                    <div className="w-16 h-16 relative">
-                                                        <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 36 36">
+
+                                            <div className="flex items-center justify-between mb-3">
+                                                <span className={`px-2 py-1 text-xs font-medium rounded-full ${rec.urgency === 'high' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400' :
+                                                        rec.urgency === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
+                                                            'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-400'
+                                                    }`}>
+                                                    {rec.urgency === 'high' ? 'Urgent' : rec.urgency === 'medium' ? 'Normaal' : 'Ruim de tijd'}
+                                                </span>
+                                                <div className="text-lg font-bold text-gray-900 dark:text-white">{rec.value}</div>
+                                            </div>
+
+                                            <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-3">
+                                                <Building className="w-4 h-4 mr-2 flex-shrink-0" />
+                                                <span className="truncate">{rec.organisation}</span>
+                                                <span className="mx-2">•</span>
+                                                <span className="truncate">{rec.sector}</span>
+                                            </div>
+
+                                            <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-3">
+                                                <Calendar className="w-4 h-4 mr-2 flex-shrink-0" />
+                                                {rec.deadline}
+                                            </div>
+
+                                            <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">{rec.description}</p>
+
+                                            <div className="flex flex-wrap gap-2 mb-3">
+                                                {rec.tags.map((tag, index) => (
+                                                    <span key={index} className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs rounded-full">
+                                                        {tag}
+                                                    </span>
+                                                ))}
+                                            </div>
+
+                                            <div className="text-sm text-astral-600 dark:text-astral-400 mb-4">
+                                                <Lightbulb className="w-4 h-4 inline mr-2" />
+                                                {rec.reason}
+                                            </div>
+
+                                            {/* Mobile Match Section */}
+                                            <div className="flex items-center justify-between bg-white dark:bg-slate-700 rounded-lg p-3 border border-gray-200 dark:border-gray-600">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="w-12 h-12 relative">
+                                                        <svg className="w-12 h-12 transform -rotate-90" viewBox="0 0 36 36">
                                                             <path
                                                                 d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831"
                                                                 fill="none"
                                                                 stroke="currentColor"
-                                                                strokeWidth="2"
-                                                                className="text-gray-200 dark:text-gray-700"
+                                                                strokeWidth="3"
+                                                                className="text-gray-200 dark:text-gray-600"
                                                             />
                                                             <path
                                                                 d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831"
                                                                 fill="none"
                                                                 stroke="currentColor"
-                                                                strokeWidth="2"
+                                                                strokeWidth="3"
                                                                 strokeDasharray={`${rec.match}, 100`}
                                                                 className="text-astral-500"
                                                             />
                                                         </svg>
+                                                        <div className="absolute inset-0 flex items-center justify-center">
+                                                            <span className="text-sm font-bold text-astral-600 dark:text-astral-400">{rec.match}%</span>
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <div className="text-xs text-gray-500 dark:text-gray-400">Match score</div>
+                                                        <div className="text-sm font-medium text-gray-900 dark:text-white">Uitstekende match</div>
                                                     </div>
                                                 </div>
                                                 <div className="flex gap-2">
-                                                    <button className="p-2 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-md transition-all">
-                                                        <Heart className="w-4 h-4 text-gray-600 dark:text-gray-400 hover:text-red-500" />
+                                                    <button className="p-2 bg-gray-100 dark:bg-slate-600 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-500 transition-colors">
+                                                        <Heart className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                                                     </button>
-                                                    <button className="p-2 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-md transition-all">
-                                                        <Eye className="w-4 h-4 text-gray-600 dark:text-gray-400 hover:text-blue-500" />
+                                                    <button className="p-2 bg-gray-100 dark:bg-slate-600 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-500 transition-colors">
+                                                        <Eye className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                                                     </button>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        {/* Expandable details */}
-                                        {/* <div className={`overflow-hidden transition-all duration-300 ${
-                                            expandedCard === rec.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                                        }`}>
-                                            <div className="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
-                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                                    <div>
-                                                        <h5 className="font-medium text-gray-900 dark:text-white mb-2">Waarom dit past bij je bedrijf:</h5>
-                                                        <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
-                                                            <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Sector expertise match</li>
-                                                            <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Geografische voorkeur</li>
-                                                            <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Vergelijkbare projecten</li>
-                                                        </ul>
+                                        {/* Desktop Layout */}
+                                        <div className="hidden md:block">
+                                            <div className="flex items-start justify-between mb-4">
+                                                <div className="flex-1">
+                                                    <div className="flex items-center gap-3 mb-2">
+                                                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{rec.title}</h4>
+                                                        {rec.newBadge && (
+                                                            <span className="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium rounded-full">
+                                                                Nieuw
+                                                            </span>
+                                                        )}
+                                                        <span className={`px-2 py-1 text-xs font-medium rounded-full ${rec.urgency === 'high' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400' :
+                                                                rec.urgency === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
+                                                                    'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-400'
+                                                            }`}>
+                                                            {rec.urgency === 'high' ? 'Urgent' : rec.urgency === 'medium' ? 'Normaal' : 'Ruim de tijd'}
+                                                        </span>
+                                                    </div>
+                                                    <div className="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-2">
+                                                        <Building className="w-4 h-4 mr-2" />
+                                                        {rec.organisation}
+                                                        <span className="mx-2">•</span>
+                                                        {rec.sector}
+                                                        <span className="mx-2">•</span>
+                                                        <Calendar className="w-4 h-4 mr-1" />
+                                                        {rec.deadline}
+                                                    </div>
+                                                    <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">{rec.description}</p>
+                                                    <div className="flex items-center gap-2 mb-3">
+                                                        {rec.tags.map((tag, index) => (
+                                                            <span key={index} className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs rounded-full">
+                                                                {tag}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                    <div className="text-sm text-astral-600 dark:text-astral-400 mb-3">
+                                                        <Lightbulb className="w-4 h-4 inline mr-2" />
+                                                        {rec.reason}
+                                                    </div>
+                                                </div>
+                                                <div className="text-right ml-4">
+                                                    <div className="text-xl font-bold text-gray-900 dark:text-white mb-2">{rec.value}</div>
+                                                    <div className="flex items-center justify-end mb-2">
+                                                        <div className="text-right mr-3">
+                                                            <div className="text-sm text-gray-600 dark:text-gray-400">Match</div>
+                                                            <div className="text-2xl font-bold text-astral-600 dark:text-astral-400">{rec.match}%</div>
+                                                        </div>
+                                                        <div className="w-16 h-16 relative">
+                                                            <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 36 36">
+                                                                <path
+                                                                    d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831"
+                                                                    fill="none"
+                                                                    stroke="currentColor"
+                                                                    strokeWidth="2"
+                                                                    className="text-gray-200 dark:text-gray-700"
+                                                                />
+                                                                <path
+                                                                    d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831"
+                                                                    fill="none"
+                                                                    stroke="currentColor"
+                                                                    strokeWidth="2"
+                                                                    strokeDasharray={`${rec.match}, 100`}
+                                                                    className="text-astral-500"
+                                                                />
+                                                            </svg>
+                                                        </div>
+                                                    </div>
+                                                    <div className="flex gap-2">
+                                                        <button className="p-2 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-md transition-all">
+                                                            <Heart className="w-4 h-4 text-gray-600 dark:text-gray-400 hover:text-red-500" />
+                                                        </button>
+                                                        <button className="p-2 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-md transition-all">
+                                                            <Eye className="w-4 h-4 text-gray-600 dark:text-gray-400 hover:text-blue-500" />
+                                                        </button>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div> */}
-{/* 
-                                        <button
-                                            onClick={() => setExpandedCard(expandedCard === rec.id ? null : rec.id)}
-                                            className="flex items-center text-astral-600 dark:text-astral-400 hover:text-astral-700 dark:hover:text-astral-300 text-sm font-medium mt-4 group-hover:translate-x-1 transition-all"
-                                        >
-                                            {expandedCard === rec.id ? 'Minder details' : 'Meer details'}
-                                            {expandedCard === rec.id ? 
-                                                <ChevronUp className="w-4 h-4 ml-1" /> : 
-                                                <ChevronDown className="w-4 h-4 ml-1" />
-                                            }
-                                        </button> */}
+                                        </div>
                                     </div>
                                 ))}
                             </div>
-
-                            {/* Load More */}
-                            {/* <div className="text-center mt-8">
-                                <Button variant="secondary">
-                                    <RefreshCw className="w-4 h-4 mr-2" />
-                                    Laad meer aanbevelingen
-                                </Button>
-                            </div> */}
                         </div>
-
-                        {/* Dashboard Footer */}
-                        {/* <div className="p-4 bg-gray-50 dark:bg-slate-800 border-t border-gray-200 dark:border-gray-700 text-center">
-                            <Button variant="primary" className="group">
-                                <Eye className="w-4 h-4 mr-2" />
-                                Bekijk alle 47 aanbevelingen
-                                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                            </Button>
-                        </div> */}
                     </div>
                 </div>
             </section>
@@ -701,7 +724,7 @@ export default function RecommendationsPage() {
                                 details: ["Sector specialisaties", "Geografische voorkeur", "Team grootte"]
                             },
                             {
-                                step: "2", 
+                                step: "2",
                                 title: "AI Matching",
                                 description: "Onze AI analyseer overheidsopdrachten en berekent match-percentages",
                                 icon: <Brain className="w-8 h-8" />,
@@ -720,7 +743,7 @@ export default function RecommendationsPage() {
                                 {index < 2 && (
                                     <div className="hidden md:block absolute top-16 left-full w-full h-0.5 bg-gradient-to-r from-astral-200 to-astral-300 dark:from-astral-800 dark:to-astral-700 z-0"></div>
                                 )}
-                                
+
                                 <div className="relative z-10 bg-gray-50 dark:bg-slate-800 rounded-xl p-6 hover:shadow-lg transition-all duration-300 h-full">
                                     <div className="flex items-center mb-4">
                                         <div className="flex items-center justify-center w-12 h-12 bg-astral-100 dark:bg-astral-900/30 text-astral-600 dark:text-astral-400 rounded-full mr-4 font-bold text-lg">
@@ -841,24 +864,24 @@ export default function RecommendationsPage() {
                     <p className="text-xl mb-8 text-astral-100">
                         Begin vandaag nog met gepersonaliseerde aanbevelingen en vergroot je klantenbestand met gekwalificeerde leads.
                     </p>
-                    
+
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link href="/contact">
-                        <Button variant="secondary" className="group bg-white text-astral-600 hover:bg-gray-100">
-                            <Play className="w-5 h-5 mr-2" />
-                            Start gratis demo
-                            <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                        </Button>
+                            <Button variant="secondary" className="group bg-white text-astral-600 hover:bg-gray-100">
+                                <Play className="w-5 h-5 mr-2" />
+                                Start gratis demo
+                                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                            </Button>
                         </Link>
-                                    <Link href="/pricing">
+                        <Link href="/pricing">
 
-                        <Button variant="ghost" className="border-white text-white hover:bg-white/10">
-                            <Eye className="w-5 h-5 mr-2" />
-                            Bekijk tarieven
-                        </Button>
+                            <Button variant="ghost" className="border-white text-white hover:bg-white/10">
+                                <Eye className="w-5 h-5 mr-2" />
+                                Bekijk tarieven
+                            </Button>
                         </Link>
                     </div>
-{/* 
+                    {/* 
                     <div className="mt-8 text-sm text-astral-200">
                         Geen kredietkaart vereist • 14 dagen gratis proberen • Directe toegang tot aanbevelingen
                     </div> */}
@@ -920,10 +943,10 @@ export default function RecommendationsPage() {
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">
                             <Link href="/pricing">
-                            <Button variant="primary">
-                                <Target className="w-4 h-4 mr-2" />
-                                Start vandaag
-                            </Button>
+                                <Button variant="primary">
+                                    <Target className="w-4 h-4 mr-2" />
+                                    Start vandaag
+                                </Button>
                             </Link>
                             <div className="text-center">
                                 <div className="text-sm text-gray-600 dark:text-gray-400">Starter plan vanaf:</div>

@@ -31,7 +31,7 @@ export default function ProcyPage() {
             timestamp: "14:23"
         },
         {
-            role: "user", 
+            role: "user",
             content: "Analyseer deze aanbesteding voor renovatie gemeentehuis Gent",
             timestamp: "14:24"
         },
@@ -98,21 +98,21 @@ export default function ProcyPage() {
     // ];
 
     const useCases = [
-        { 
-            id: 'offerte', 
-            label: 'Offerte schrijven', 
+        {
+            id: 'offerte',
+            label: 'Offerte schrijven',
             description: 'Stap-voor-stap hulp bij het opstellen van professionele offertes',
             example: "Maak een offerte voor de renovatie van een schoolgebouw met duurzame materialen"
         },
-        { 
-            id: 'analyse', 
-            label: 'Document analyse', 
+        {
+            id: 'analyse',
+            label: 'Document analyse',
             description: 'Snelle analyse van complexe aanbestedingsdocumenten',
             example: "Analyseer de technische specificaties van dit IT-infrastructuur project"
         },
-        { 
-            id: 'strategie', 
-            label: 'Strategie advies', 
+        {
+            id: 'strategie',
+            label: 'Strategie advies',
             description: 'Strategische aanbevelingen voor het winnen van contracten',
             example: "Wat is de beste benadering voor deze energiebesparende renovatie?"
         },
@@ -122,15 +122,6 @@ export default function ProcyPage() {
         //     description: 'Inzicht in concurrenten en marktpositie',
         //     example: "Wie zijn mijn belangrijkste concurrenten in de bouwsector in Vlaanderen?"
         // }
-    ];
-
-    const integrations = [
-        { name: 'Microsoft Office', logo: '📄', status: 'Actief', description: 'Word, Excel, PowerPoint integratie' },
-        { name: 'Google Workspace', logo: '📊', status: 'Actief', description: 'Docs, Sheets, Drive sync' },
-        { name: 'Salesforce CRM', logo: '💼', status: 'Binnenkort', description: 'Lead en opportunity management' },
-        { name: 'Slack', logo: '💬', status: 'Actief', description: 'Team communicatie' },
-        { name: 'Dropbox', logo: '📁', status: 'Actief', description: 'Document storage' },
-        { name: 'Zapier', logo: '⚡', status: 'Binnenkort', description: '1000+ app connecties' }
     ];
 
     // const quickStats = [
@@ -148,13 +139,13 @@ export default function ProcyPage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300 mb-8">
-            Ontmoet Procy
-          </h1>
+                            Ontmoet Procy
+                        </h1>
                         <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
                             Je persoonlijke AI assistent voor publieke aanbestedingen. <br></br>
                             Analyseer documenten, schrijf offertes en win meer contracten met intelligente ondersteuning.
                         </p>
-                        
+
                         {/* Quick Action Buttons */}
                         {/* <div className="flex flex-wrap justify-center gap-4 mb-8">
                             <Button variant="primary" className="group">
@@ -169,174 +160,171 @@ export default function ProcyPage() {
                         </div> */}
 
 
-                    {/* Interactive Chat Demo */}
-                <div className="max-w-6xl mx-auto">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-                        {/* Demo Header */}
-                        <div className="p-6 border-b border-gray-200 dark:border-gray-800 bg-gradient-to-r from-astral-50 to-blue-50 dark:from-astral-900/20 dark:to-blue-900/20">
-                            <div className="flex items-center justify-between mb-6">
-                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Procy in actie</h3>
+                        {/* Interactive Chat Demo */}
+                        <div className="max-w-6xl mx-auto">
+                            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+                                {/* Demo Header */}
+                                <div className="p-6 border-b border-gray-200 dark:border-gray-800 bg-gradient-to-r from-astral-50 to-blue-50 dark:from-astral-900/20 dark:to-blue-900/20">
+                                    <div className="flex items-center justify-between mb-6">
+                                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Procy in actie</h3>
 
-                            </div>
+                                    </div>
 
-                            {/* Demo Tabs */}
-                            <div className="flex flex-wrap gap-2">
-                                {[
-                                    { id: 'chat', label: 'Chat', icon: MessageSquare },
-                                                                        { id: 'analysis', label: 'Documenten', icon: FileSearch },
+                                    {/* Demo Tabs */}
+                                    <div className="flex flex-wrap gap-2">
+                                        {[
+                                            { id: 'analysis', label: 'Documenten', icon: FileSearch },
+                                            { id: 'chat', label: 'Chat', icon: MessageSquare },
 
-                                    { id: 'offerte', label: 'Offerte Helper', icon: PenTool },
-                                ].map(tab => (
-                                    <button
-                                        key={tab.id}
-                                        onClick={() => setActiveDemo(tab.id)}
-                                        className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                                            activeDemo === tab.id 
-                                                ? 'bg-astral-600 text-white shadow-md' 
-                                                : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-700 border border-gray-200 dark:border-gray-700'
-                                        }`}
-                                    >
-                                        <tab.icon className="w-4 h-4 mr-2" />
-                                        {tab.label}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Demo Content */}
-                        <div className="p-6">
-                            {activeDemo === 'chat' && (
-                                <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Chat</h4>
-                                    <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4 max-h-96 overflow-y-auto space-y-4">
-                                        {mockChatMessages.map((message, index) => (
-                                            <div key={index} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                                <div className={`max-w-[80%] p-4 rounded-2xl ${
-                                                    message.role === 'user'
-                                                        ? 'bg-astral-600 text-white'
-                                                        : 'bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600'
-                                                }`}>
-                                                    <p className="whitespace-pre-line text-sm">{message.content}</p>
-                                                    <div className="text-xs text-gray-500 mt-2">{message.timestamp}</div>
-                                                </div>
-                                            </div>
+                                            { id: 'offerte', label: 'Offerte Helper', icon: PenTool },
+                                        ].map(tab => (
+                                            <button
+                                                key={tab.id}
+                                                onClick={() => setActiveDemo(tab.id)}
+                                                className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeDemo === tab.id
+                                                    ? 'bg-astral-600 text-white shadow-md'
+                                                    : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-700 border border-gray-200 dark:border-gray-700'
+                                                    }`}
+                                            >
+                                                <tab.icon className="w-4 h-4 mr-2" />
+                                                {tab.label}
+                                            </button>
                                         ))}
                                     </div>
-                                    <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                                        <div className="flex items-center space-x-3">
-                                            <input
-                                                type="text"
-                                                placeholder="Stel een vraag over aanbestedingen..."
-                                                className="flex-1 bg-white dark:bg-slate-700 border border-gray-300 dark:border-gray-600 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-astral-500"
-                                                disabled
-                                            />
-                                            <button className="p-3 bg-astral-600 text-white rounded-xl hover:bg-astral-700 transition-colors disabled:opacity-50" disabled>
-                                                <RiSendPlaneLine className="w-5 h-5" />
-                                            </button>
-                                        </div>
-                                    </div>
                                 </div>
-                            )}
 
-                            {activeDemo === 'analysis' && (
-                                <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Document analyse</h4>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                        <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4">
-                                            <h5 className="font-medium text-gray-900 dark:text-white mb-3">Geüploade documenten</h5>
-                                            <div className="space-y-3">
-                                                {[
-                                                    { name: 'Technische_specificaties.pdf', size: '2.4 MB', status: 'Geanalyseerd', confidence: '98%' },
-                                                    { name: 'Bestekstekeningen.dwg', size: '15.8 MB', status: 'Bezig...', confidence: '—' },
-                                                    { name: 'Milieuvergunning.pdf', size: '1.2 MB', status: 'Geanalyseerd', confidence: '95%' }
-                                                ].map((doc, index) => (
-                                                    <div key={index} className="flex items-center justify-between p-3 bg-white dark:bg-slate-700 rounded-lg border border-gray-200 dark:border-gray-600">
-                                                        <div className="flex items-center">
-                                                            <FileText className="w-5 h-5 text-blue-500 mr-3" />
-                                                            <div>
-                                                                <div className="font-medium text-sm text-gray-900 dark:text-white">{doc.name}</div>
-                                                                <div className="text-xs text-gray-500">{doc.size}</div>
-                                                            </div>
+                                {/* Demo Content */}
+                                <div className="p-6">
+                                    {activeDemo === 'chat' && (
+                                        <div className="space-y-6">
+                                            <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Chat</h4>
+                                            <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4 max-h-96 overflow-y-auto space-y-4">
+                                                {mockChatMessages.map((message, index) => (
+                                                    <div key={index} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                                                        <div className={`max-w-[80%] p-4 rounded-2xl ${message.role === 'user'
+                                                            ? 'bg-astral-600 text-white'
+                                                            : 'bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600'
+                                                            }`}>
+                                                            <p className="whitespace-pre-line text-sm">{message.content}</p>
+                                                            <div className="text-xs text-gray-500 mt-2">{message.timestamp}</div>
                                                         </div>
                                                     </div>
                                                 ))}
                                             </div>
-                                        </div>
-                                        <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4">
-                                            <h5 className="font-medium text-gray-900 dark:text-white mb-3">Analyse</h5>
-                                            <div className="space-y-4">
-                                                <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
-                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Budget extractie</div>
-                                                    <div className="text-lg font-bold text-green-600">€2.850.000</div>
-                                                    <div className="text-xs text-gray-500">Excl. BTW, 18 maanden looptijd</div>
-                                                </div>
-                                                <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
-                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Compliance score</div>
-                                                    <div className="text-lg font-bold text-blue-600">94%</div>
-                                                    <div className="text-xs text-gray-500">Voldoet aan alle hoofdvereisten</div>
-                                                </div>
-                                                <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
-                                                    <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Match score</div>
-                                                    <div className="text-lg font-bold text-astral-600">87%</div>
-                                                    <div className="text-xs text-gray-500">Sterke match met bedrijfsprofiel</div>
+                                            <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                                                <div className="flex items-center space-x-3">
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Stel een vraag over aanbestedingen..."
+                                                        className="flex-1 bg-white dark:bg-slate-700 border border-gray-300 dark:border-gray-600 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-astral-500"
+                                                        disabled
+                                                    />
+                                                    <button className="p-3 bg-astral-600 text-white rounded-xl hover:bg-astral-700 transition-colors disabled:opacity-50" disabled>
+                                                        <RiSendPlaneLine className="w-5 h-5" />
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            )}
+                                    )}
 
-                            {activeDemo === 'offerte' && (
-                                <div className="space-y-6">
-                                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Offerte assistent</h4>
-                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                                        {useCases.map(useCase => (
-                                            <button
-                                                key={useCase.id}
-                                                onClick={() => setSelectedUseCase(useCase.id)}
-                                                className={`p-4 rounded-lg text-left transition-all ${
-                                                    selectedUseCase === useCase.id 
-                                                        ? 'bg-astral-100 dark:bg-astral-900/30 border-2 border-astral-300 dark:border-astral-700' 
-                                                        : 'bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-slate-700'
-                                                }`}
-                                            >
-                                                <h5 className="font-medium text-gray-900 dark:text-white mb-2">{useCase.label}</h5>
-                                                <p className="text-sm text-gray-600 dark:text-gray-400">{useCase.description}</p>
-                                            </button>
-                                        ))}
-                                    </div>
-                                    <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-6">
-                                        <h5 className="font-medium text-gray-900 dark:text-white mb-4">
-                                            Voorbeeld: {useCases.find(uc => uc.id === selectedUseCase)?.label}
-                                        </h5>
-                                        <div className="bg-white dark:bg-slate-700 rounded-lg p-4 border-l-4 border-astral-500">
-                                            <p className="text-sm text-gray-700 dark:text-gray-300 italic">
-                                                &quot;{useCases.find(uc => uc.id === selectedUseCase)?.example}&quot;
-                                            </p>
+                                    {activeDemo === 'analysis' && (
+                                        <div className="space-y-6">
+                                            <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Document analyse</h4>
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4">
+                                                    <h5 className="font-medium text-gray-900 dark:text-white mb-3">Geüploade documenten</h5>
+                                                    <div className="space-y-3">
+                                                        {[
+                                                            { name: 'Technische_specificaties.pdf', size: '2.4 MB', status: 'Geanalyseerd', confidence: '98%' },
+                                                            { name: 'Bestekstekeningen.dwg', size: '15.8 MB', status: 'Bezig...', confidence: '—' },
+                                                            { name: 'Milieuvergunning.pdf', size: '1.2 MB', status: 'Geanalyseerd', confidence: '95%' }
+                                                        ].map((doc, index) => (
+                                                            <div key={index} className="flex items-center justify-between p-3 bg-white dark:bg-slate-700 rounded-lg border border-gray-200 dark:border-gray-600">
+                                                                <div className="flex items-center">
+                                                                    <FileText className="w-5 h-5 text-blue-500 mr-3" />
+                                                                    <div>
+                                                                        <div className="font-medium text-sm text-gray-900 dark:text-white">{doc.name}</div>
+                                                                        <div className="text-xs text-gray-500">{doc.size}</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                                <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-4">
+                                                    <h5 className="font-medium text-gray-900 dark:text-white mb-3">Analyse</h5>
+                                                    <div className="space-y-4">
+                                                        <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
+                                                            <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Budget extractie</div>
+                                                            <div className="text-lg font-bold text-green-600">€2.850.000</div>
+                                                            <div className="text-xs text-gray-500">Excl. BTW, 18 maanden looptijd</div>
+                                                        </div>
+                                                        <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
+                                                            <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Compliance score</div>
+                                                            <div className="text-lg font-bold text-blue-600">94%</div>
+                                                            <div className="text-xs text-gray-500">Voldoet aan alle hoofdvereisten</div>
+                                                        </div>
+                                                        <div className="p-3 bg-white dark:bg-slate-700 rounded-lg">
+                                                            <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">Match score</div>
+                                                            <div className="text-lg font-bold text-astral-600">87%</div>
+                                                            <div className="text-xs text-gray-500">Sterke match met bedrijfsprofiel</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div className="mt-4 space-y-2">
-                                            <div className="text-sm font-medium text-gray-900 dark:text-white">Procy&apos;s respons bevat:</div>
-                                            <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                                                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Gestructureerde offerte-opzet</li>
-                                                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Relevante technische specificaties</li>
-                                                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Pricing guidelines</li>
-                                                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Compliance checklist</li>
-                                            </ul>
+                                    )}
+
+                                    {activeDemo === 'offerte' && (
+                                        <div className="space-y-6">
+                                            <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Offerte assistent</h4>
+                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                                {useCases.map(useCase => (
+                                                    <button
+                                                        key={useCase.id}
+                                                        onClick={() => setSelectedUseCase(useCase.id)}
+                                                        className={`p-4 rounded-lg text-left transition-all ${selectedUseCase === useCase.id
+                                                            ? 'bg-astral-100 dark:bg-astral-900/30 border-2 border-astral-300 dark:border-astral-700'
+                                                            : 'bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-slate-700'
+                                                            }`}
+                                                    >
+                                                        <h5 className="font-medium text-gray-900 dark:text-white mb-2">{useCase.label}</h5>
+                                                        <p className="text-sm text-gray-600 dark:text-gray-400">{useCase.description}</p>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                            <div className="bg-gray-50 dark:bg-slate-800 rounded-xl p-6">
+                                                <h5 className="font-medium text-gray-900 dark:text-white mb-4">
+                                                    Voorbeeld: {useCases.find(uc => uc.id === selectedUseCase)?.label}
+                                                </h5>
+                                                <div className="bg-white dark:bg-slate-700 rounded-lg p-4 border-l-4 border-astral-500">
+                                                    <p className="text-sm text-gray-700 dark:text-gray-300 italic">
+                                                        &quot;{useCases.find(uc => uc.id === selectedUseCase)?.example}&quot;
+                                                    </p>
+                                                </div>
+                                                <div className="mt-4 space-y-2">
+                                                    <div className="text-sm font-medium text-gray-900 dark:text-white">Procy&apos;s respons bevat:</div>
+                                                    <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                                        <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Gestructureerde offerte-opzet</li>
+                                                        <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Relevante technische specificaties</li>
+                                                        <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Pricing guidelines</li>
+                                                        <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Compliance checklist</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
+                                    )}
                                 </div>
-                            )}
+                            </div>
                         </div>
+
                     </div>
                 </div>
-
-                    </div>
-                    </div>
             </section>
 
             {/* Benefits Section */}
             <section className="py-16 px-4 bg-gradient-to-br from-astral-50 to-blue-50 dark:from-astral-950/50 dark:to-blue-950/50">
-                <div className="max-w-6xl mx-auto"> 
+                <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
                             Waarom kiezen voor Procy?
@@ -687,21 +675,21 @@ export default function ProcyPage() {
                     <p className="text-xl mb-8 text-astral-100">
                         Start vandaag nog en ervaar hoe AI jouw aanbestedingsproces kan transformeren.
                     </p>
-                    
+
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link href="/contact">
-                        <Button variant="secondary" className="group bg-white text-astral-600 hover:bg-gray-100">
-                            <Play className="w-5 h-5 mr-2" />
-                            Start gratis demo
-                            <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                        </Button>
+                            <Button variant="secondary" className="group bg-white text-astral-600 hover:bg-gray-100">
+                                <Play className="w-5 h-5 mr-2" />
+                                Start gratis demo
+                                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                            </Button>
                         </Link>
-                                    <Link href="/pricing">
+                        <Link href="/pricing">
 
-                        <Button variant="ghost" className="border-white text-white hover:bg-white/10">
-                            <Eye className="w-5 h-5 mr-2" />
-                            Bekijk tarieven
-                        </Button>
+                            <Button variant="ghost" className="border-white text-white hover:bg-white/10">
+                                <Eye className="w-5 h-5 mr-2" />
+                                Bekijk tarieven
+                            </Button>
                         </Link>
                     </div>
 
@@ -790,7 +778,7 @@ export default function ProcyPage() {
                     </div>
                 </div>
             </section> */}
-                        <section className="py-8 px-4 bg-gradient-to-r from-gray-100 to-astral-100 dark:from-slate-800 dark:to-slate-700">
+            <section className="py-8 px-4 bg-gradient-to-r from-gray-100 to-astral-100 dark:from-slate-800 dark:to-slate-700">
                 <div className="max-w-6xl mx-auto">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div>
@@ -803,10 +791,10 @@ export default function ProcyPage() {
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">
                             <Link href="/pricing">
-                            <Button variant="primary">
-                                <Target className="w-4 h-4 mr-2" />
-                                Start vandaag
-                            </Button>
+                                <Button variant="primary">
+                                    <Target className="w-4 h-4 mr-2" />
+                                    Start vandaag
+                                </Button>
                             </Link>
                             <div className="text-center">
                                 <div className="text-sm text-gray-600 dark:text-gray-400">Starter plan vanaf:</div>

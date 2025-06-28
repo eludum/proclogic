@@ -79,14 +79,14 @@ export default function AnalysePage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300 mb-8">
-            Gunning analyse
-          </h1>
+                            Gunning analyse
+                        </h1>
                         <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                             Krijg diepgaand inzicht in toegekende aanbestedingen. <br></br> Ontdek trends, analyseer concurrenten
                             en verbeter je strategie met data-gedreven inzichten.
                         </p>
-                        
-                        
+
+
                         {/* Quick Action Buttons
                         <div className="flex flex-wrap justify-center gap-4 mb-8">
                             <Button variant="primary" className="group">
@@ -100,7 +100,7 @@ export default function AnalysePage() {
                             </Button>
                         </div> */}
                     </div>
-{/* 
+                    {/* 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
                         {quickStats.map((stat, index) => (
                             <div key={index} className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm rounded-xl p-4 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all duration-300">
@@ -131,8 +131,8 @@ export default function AnalysePage() {
                             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Gunningen</h3>
                                 <div className="flex items-center space-x-3">
-                                    <select 
-                                        value={selectedTimeframe} 
+                                    <select
+                                        value={selectedTimeframe}
                                         onChange={(e) => setSelectedTimeframe(e.target.value)}
                                         className="text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-astral-500"
                                     >
@@ -140,7 +140,7 @@ export default function AnalysePage() {
                                             <option key={tf.value} value={tf.value}>{tf.label}</option>
                                         ))}
                                     </select>
-                                    <button 
+                                    <button
                                         onClick={() => setShowFilters(!showFilters)}
                                         className="flex items-center text-sm px-3 py-2 bg-astral-100 dark:bg-astral-900/30 text-astral-700 dark:text-astral-300 rounded-lg hover:bg-astral-200 dark:hover:bg-astral-800 transition-colors"
                                     >
@@ -163,8 +163,8 @@ export default function AnalysePage() {
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 dark:bg-slate-800 rounded-lg">
                                     <div>
                                         <label className="block text-sm font-medium mb-2">Sector</label>
-                                        <select 
-                                            value={selectedSector} 
+                                        <select
+                                            value={selectedSector}
                                             onChange={(e) => setSelectedSector(e.target.value)}
                                             className="w-full text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-slate-700"
                                         >
@@ -207,11 +207,10 @@ export default function AnalysePage() {
                                     <button
                                         key={tab.id}
                                         onClick={() => setActiveTab(tab.id)}
-                                        className={`flex items-center px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                                            activeTab === tab.id 
-                                                ? 'bg-white dark:bg-slate-700 text-astral-600 dark:text-astral-400 shadow-sm' 
-                                                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
-                                        }`}
+                                        className={`flex items-center px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === tab.id
+                                            ? 'bg-white dark:bg-slate-700 text-astral-600 dark:text-astral-400 shadow-sm'
+                                            : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                                            }`}
                                     >
                                         <tab.icon className="w-4 h-4 mr-2" />
                                         {tab.label}
@@ -256,13 +255,12 @@ export default function AnalysePage() {
                                                             </td>
                                                             <td className="px-4 py-4 font-medium text-gray-900 dark:text-white">{row.waarde}</td>
                                                             <td className="px-4 py-4">
-                                                                <div className={`flex items-center text-sm ${
-                                                                    row.trend === 'up' ? 'text-green-600' : 
+                                                                <div className={`flex items-center text-sm ${row.trend === 'up' ? 'text-green-600' :
                                                                     row.trend === 'down' ? 'text-red-600' : 'text-gray-600'
-                                                                }`}>
-                                                                    {row.trend === 'up' ? <ArrowUpRight className="w-4 h-4 mr-1" /> : 
-                                                                     row.trend === 'down' ? <ArrowDownRight className="w-4 h-4 mr-1" /> : 
-                                                                     <Activity className="w-4 h-4 mr-1" />}
+                                                                    }`}>
+                                                                    {row.trend === 'up' ? <ArrowUpRight className="w-4 h-4 mr-1" /> :
+                                                                        row.trend === 'down' ? <ArrowDownRight className="w-4 h-4 mr-1" /> :
+                                                                            <Activity className="w-4 h-4 mr-1" />}
                                                                     {row.change}
                                                                 </div>
                                                             </td>
@@ -282,9 +280,8 @@ export default function AnalysePage() {
                                             <div key={index} className="bg-gray-50 dark:bg-slate-800 rounded-lg p-4 hover:shadow-md transition-all duration-300 cursor-pointer">
                                                 <div className="flex items-center justify-between mb-3">
                                                     <div className={`w-4 h-4 rounded-full ${sector.color}`}></div>
-                                                    <span className={`text-sm font-medium ${
-                                                        sector.growth.startsWith('+') ? 'text-green-600' : 'text-red-600'
-                                                    }`}>
+                                                    <span className={`text-sm font-medium ${sector.growth.startsWith('+') ? 'text-green-600' : 'text-red-600'
+                                                        }`}>
                                                         {sector.growth}
                                                     </span>
                                                 </div>
@@ -355,10 +352,9 @@ export default function AnalysePage() {
                                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{insight.title}</h3>
                                     </div>
                                     <p className="text-gray-600 dark:text-gray-400 mb-4">{insight.description}</p>
-                                    
-                                    <div className={`overflow-hidden transition-all duration-300 ${
-                                        expandedInsight === insight.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                                    }`}>
+
+                                    <div className={`overflow-hidden transition-all duration-300 ${expandedInsight === insight.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                                        }`}>
                                         <div className="space-y-4">
                                             <p className="text-sm text-gray-600 dark:text-gray-400">{insight.details}</p>
                                             <div className="space-y-2">
@@ -376,9 +372,9 @@ export default function AnalysePage() {
                                         onClick={() => setExpandedInsight(expandedInsight === insight.id ? null : insight.id)}
                                         className="flex items-center text-astral-600 dark:text-astral-400 hover:text-astral-700 dark:hover:text-astral-300 text-sm font-medium mt-4 group-hover:translate-x-1 transition-all"
                                     >
-                                        {expandedInsight === insight.id ? 'Minder details' : 'Meer details'                                        }
-                                        {expandedInsight === insight.id ? 
-                                            <ChevronUp className="w-4 h-4 ml-1" /> : 
+                                        {expandedInsight === insight.id ? 'Minder details' : 'Meer details'}
+                                        {expandedInsight === insight.id ?
+                                            <ChevronUp className="w-4 h-4 ml-1" /> :
                                             <ChevronDown className="w-4 h-4 ml-1" />
                                         }
                                     </button>
@@ -712,21 +708,21 @@ export default function AnalysePage() {
                     <p className="text-xl mb-8 text-astral-100">
                         Begin vandaag nog met analyseren en ontdek de kansen die je concurrent nog niet heeft gezien.
                     </p>
-                    
+
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link href="/contact">
-                        <Button variant="secondary" className="group bg-white text-astral-600 hover:bg-gray-100">
-                            <Play className="w-5 h-5 mr-2" />
-                            Start gratis demo
-                            <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                        </Button>
+                            <Button variant="secondary" className="group bg-white text-astral-600 hover:bg-gray-100">
+                                <Play className="w-5 h-5 mr-2" />
+                                Start gratis demo
+                                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                            </Button>
                         </Link>
-                                    <Link href="/pricing">
+                        <Link href="/pricing">
 
-                        <Button variant="ghost" className="border-white text-white hover:bg-white/10">
-                            <Eye className="w-5 h-5 mr-2" />
-                            Bekijk tarieven
-                        </Button>
+                            <Button variant="ghost" className="border-white text-white hover:bg-white/10">
+                                <Eye className="w-5 h-5 mr-2" />
+                                Bekijk tarieven
+                            </Button>
                         </Link>
                     </div>
 
@@ -758,14 +754,14 @@ export default function AnalysePage() {
                                 question: "Welke sectoren worden gedekt door de analytics?",
                                 answer: "We dekken alle sectoren waarin publieke aanbestedingen plaatsvinden: bouw, IT, energie, transport, diensten, consultancy, en meer. Onze database bevat contracten alle Belgische overheidsorganisaties."
                             },
-                                                        {
+                            {
                                 question: "Welke sectoren worden gedekt door de analytics?",
                                 answer: "We dekken alle sectoren waarin publieke aanbestedingen plaatsvinden: bouw, IT, energie, transport, diensten, consultancy, en meer. Onze database bevat contracten alle Belgische overheidsorganisaties."
                             },
                             {
-    question: "Kan ik analytics combineren met mijn interne bedrijfsdata?",
-    answer: "Via onze API kan je interne data en project data combineren met onze marktanalytics. Dit geeft je een compleet beeld van je performance versus marktpotentieel."
-}
+                                question: "Kan ik analytics combineren met mijn interne bedrijfsdata?",
+                                answer: "Via onze API kan je interne data en project data combineren met onze marktanalytics. Dit geeft je een compleet beeld van je performance versus marktpotentieel."
+                            }
                         ].map((faq, index) => (
                             <div key={index} className="bg-gray-50 dark:bg-slate-800 rounded-lg p-6 hover:shadow-md transition-all duration-300">
                                 <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
@@ -780,7 +776,7 @@ export default function AnalysePage() {
                 </div>
             </section>
 
-                                    <section className="py-8 px-4 bg-gradient-to-r from-gray-100 to-astral-100 dark:from-slate-800 dark:to-slate-700">
+            <section className="py-8 px-4 bg-gradient-to-r from-gray-100 to-astral-100 dark:from-slate-800 dark:to-slate-700">
                 <div className="max-w-6xl mx-auto">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div>
@@ -788,15 +784,15 @@ export default function AnalysePage() {
                                 Van gokken naar winnen met analyse
                             </h3>
                             <p className="text-gray-600 dark:text-gray-400">
-    Zie precies wat je concurrenten winnen, voor welke prijzen, en waar jouw kansen liggen
+                                Zie precies wat je concurrenten winnen, voor welke prijzen, en waar jouw kansen liggen
                             </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">
                             <Link href="/pricing">
-                            <Button variant="primary">
-                                <Target className="w-4 h-4 mr-2" />
-                                Start vandaag
-                            </Button>
+                                <Button variant="primary">
+                                    <Target className="w-4 h-4 mr-2" />
+                                    Start vandaag
+                                </Button>
                             </Link>
                             <div className="text-center">
                                 <div className="text-sm text-gray-600 dark:text-gray-400">Team plan vanaf:</div>
