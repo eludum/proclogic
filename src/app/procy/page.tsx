@@ -859,10 +859,10 @@ export default function ProcyPage() {
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div>
                             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                                Start meteen met Procy te gebruiken
+                                Geen tijd om alle documenten door te nemen?
                             </h3>
                             <p className="text-gray-600 dark:text-gray-400">
-                                Maak sneller betere offertes en vergroot je kan kans op succes
+                                Procy leest alles voor je en geeft je precies de inzichten die je nodig hebt om te winnen
                             </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">

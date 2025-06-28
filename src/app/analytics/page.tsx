@@ -785,10 +785,10 @@ export default function AnalysePage() {
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div>
                             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                                Analyseer en win publieke aanbestedingen vandaag nog
+                                Van gokken naar winnen met analyse
                             </h3>
                             <p className="text-gray-600 dark:text-gray-400">
-                                Analyseer je competitie en maak de beste keuzes om te winnen
+    Zie precies wat je concurrenten winnen, voor welke prijzen, en waar jouw kansen liggen
                             </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">

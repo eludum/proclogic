@@ -912,10 +912,10 @@ export default function RecommendationsPage() {
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div>
                             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                                Begin nu met gepersonaliseerde aanbevelingen
+                                Mis nooit meer de perfecte aanbesteding
                             </h3>
                             <p className="text-gray-600 dark:text-gray-400">
-                                Vergroot je klantenbestand en mis nooit meer een perfecte kans
+                                Automatische alerts voor kansen die matchen met jouw profiel
                             </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">
