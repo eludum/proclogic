@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     question: "Kan ik met Procy direct vragen stellen over aanbestedingen?",
-    answer: "Ja, ProcLogic beschikt over een ingebouwde AI-assistent genaamd Procy waarmee je vragen kan stellen over specifieke aanbestedingen. Procy heeft toegang tot alle documenten en kan snel antwoorden geven over vereisten, deadlines en andere belangrijke details. Dit helpt je om sneller te beslissen of een aanbesteding geschikt is voor je bedrijf."
+    answer: "Ja, ProcLogic beschikt over een ingebouwde AI assistent genaamd Procy waarmee je vragen kan stellen over specifieke aanbestedingen. Procy heeft toegang tot alle documenten en kan snel antwoorden geven over vereisten, deadlines en andere belangrijke details. Dit helpt je om sneller te beslissen of een aanbesteding geschikt is voor je bedrijf."
   },
   {
     question: "Hoe beveiligd is mijn bedrijfsinformatie in ProcLogic?",

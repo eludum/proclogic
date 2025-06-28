@@ -48,7 +48,7 @@ const plans: Plan[] = [
     features: [
       "Chat met Procy",
       "Aanbevelingen op maat",
-      "AI-samenvatting van publicaties",
+      "AI samenvatting van publicaties",
       "Geavanceerde zoekmachine",
       "Verlopende aanbestedingen bekijken",
     ],
@@ -70,7 +70,7 @@ const plans: Plan[] = [
     capacity: ["Onbeperkt aantal gebruikers", "Premium ondersteuning"],
     features: [
       "Alles uit Starter",
-      "AI-samenvatting van alle bestanden",
+      "AI samenvatting van alle bestanden",
       "Concurrentieanalyse",
       "Overzichtsbord",
       "Werkruimtes (binnenkort)",
@@ -143,15 +143,15 @@ const sections: Section[] = [
     ],
   },
   {
-    name: "AI & intelligentie",
+    name: "AI & Intelligentie",
     features: [
       {
-        name: "AI-samenvatting beschrijving",
+        name: "AI samenvatting beschrijving",
         tooltip: "Laat AI de belangrijkste punten uit de beschrijving halen.",
         plans: { "Starter": true, "Team": true, "Custom": true },
       },
       {
-        name: "AI-samenvatting alle documenten",
+        name: "AI samenvatting alle documenten",
         tooltip: "AI verwerkt en vat alle documenten samen voor een compleet overzicht.",
         plans: { "Team": true, "Custom": true },
       },
