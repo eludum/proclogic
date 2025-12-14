@@ -1,6 +1,5 @@
-import React from 'react';
-import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
 interface SuccessProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -25,14 +24,14 @@ export default async function Success({ searchParams }: SuccessProps) {
           </div>
           <h1 className="text-white text-center font-bold text-2xl mt-4">Betaling succesvol!</h1>
         </div>
-        
+
         <div className="p-6 md:p-8">
           <div className="space-y-6">
             <div className="text-center">
               <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-100">Dank je voor het vertrouwen in ProcLogic</h2>
               <p className="text-gray-600 dark:text-gray-300 mt-2">Jouw abonnement is nu actief</p>
             </div>
-            
+
             <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
               <h3 className="font-medium text-gray-900 dark:text-gray-100">Volgende stappen:</h3>
               <ul className="mt-2 space-y-2 text-gray-700 dark:text-gray-300">
@@ -62,7 +61,7 @@ export default async function Success({ searchParams }: SuccessProps) {
                 Geen uitnodiging ontvangen? Check zeker je spamfolder! <br /> Nog altijd niet aangekomen?  <br /> Neem contact op via <a href="mailto:sales@proclogic.be" className="text-astral-600 dark:text-astral-400 font-medium hover:underline">sales@proclogic.be</a>
               </p>
             </div>
-            
+
             <div className="text-center pt-2">
               <Link href="/" className="inline-flex items-center text-astral-600 dark:text-astral-400 font-medium hover:underline">
                 <svg className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -73,7 +72,7 @@ export default async function Success({ searchParams }: SuccessProps) {
             </div>
           </div>
         </div>
-        
+
         <div className="bg-gray-50 dark:bg-gray-700 px-6 py-4 border-t border-gray-200 dark:border-gray-600">
           <p className="text-center text-gray-600 dark:text-gray-400 text-sm">
             Voor vragen kunt u contact opnemen via <a href="mailto:info@proclogic.be" className="text-astral-600 dark:text-astral-400 hover:underline">info@proclogic.be</a>
