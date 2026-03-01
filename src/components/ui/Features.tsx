@@ -14,11 +14,6 @@ const features = [
     description: "Onze AI-tool analyseert lange en complexe aanbestedingsdocumenten en biedt beknopte samenvattingen, zodat je snel kunt bepalen welke kansen je wilt benutten.",
   },
   {
-    icon: Building2,
-    title: "Complete dekking",
-    description: "Ontdek alle langlopende contractmogelijkheden en terugkerende opdrachten in diverse sectoren, van A tot Z.",
-  },
-  {
     icon: FileCheck,
     title: "Inzichtelijke analyses",
     description: "Krijg waardevolle inzichten over je concurrenten: ontdek wie ze zijn en welke opdrachten ze hebben gewonnen voor welke prijs.",
