@@ -100,7 +100,7 @@ export default function Footer() {
             </div>
             <div>
               <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">
-                open-source
+                Open-source
               </h3>
               <ul
                 role="list"

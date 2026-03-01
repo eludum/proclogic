@@ -61,7 +61,7 @@ const plans: Plan[] = [
     name: "Managed",
     price: "€100",
     regularPrice: "",
-    yearlyPrice: "€100",
+    yearlyPrice: "€1200",
     yearlyRegularPrice: "",
     description:
       "Volledig beheerde cloud oplossing. Direct aan de slag zonder technische setup.",
@@ -211,25 +211,12 @@ export default function Pricing() {
         }}
       >
         <div className="text-center">
-          <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300">
-            Open-source & Transparant
-          </h1>
           <p className="mt-6 max-w-2xl mx-auto text-lg text-gray-700 dark:text-gray-400">
             ProcLogic is volledig open-source. Host het zelf of gebruik onze managed service.
             Geen verborgen kosten, geen limieten, volledige transparantie.
           </p>
         </div>
 
-
-        {/* Open-source Banner */}
-        <div className="mt-6 bg-green-50 p-4 rounded-lg border border-green-200 dark:bg-green-900/20 dark:border-green-800">
-          <p className="font-medium text-green-800 dark:text-green-200">
-            <span className="underline decoration-2 decoration-green-400">Open-source</span>: Bekijk onze code op <Link href="https://github.com/eludum/proclogic_api" className="font-bold underline inline-flex items-center gap-1" target="_blank" rel="noopener noreferrer">
-              GitHub
-              <RiArrowRightUpLine className="w-4 h-4" />
-            </Link> en draag bij aan het project!
-          </p>
-        </div>
       </section>
 
       {/* Yearly/Monthly toggle */}
@@ -297,7 +284,7 @@ export default function Pricing() {
                     </div>
                     <div className="relative flex justify-center">
                       <span className="bg-white px-3 text-xs font-medium text-astral-600 dark:bg-gray-950 dark:text-astral-400">
-                        Meest gekozen
+                        Direct starten
                       </span>
                     </div>
                   </div>
