@@ -75,8 +75,8 @@ const plans: Plan[] = [
     isCustom: false,
     ctaLink: "/contact",
     ctaText: "Start met Managed",
-    priceid_monthly: "price_1RBOldABaZbvY9eV10z06R9u",
-    priceid_yearly: "price_1RBOldABaZbvY9eV10z06R9u",
+    priceid_monthly: "price_1T6IkhABaZbvY9eVzt3U6Ncr",
+    priceid_yearly: "price_1T6Im2ABaZbvY9eV7MQFa0JT",
   },
 ];
 
