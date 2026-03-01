@@ -30,7 +30,7 @@ export default function Testimonial() {
                   width={200}
                   height={200}
                   src="/images/logo-ebm-bv.png"
-                  alt="Portrait of Aykut Aksoy"
+                  alt="EBM logo"
                 />
               </div>
 
@@ -38,7 +38,7 @@ export default function Testimonial() {
               <p className="text-astral-200 dark:text-astral-300 mb-3">Bedrijfsleider</p>
 
               <a
-                href="https://ebmbvba.be/"
+                href="https://ebmbv.be/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group mt-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-lg text-white transition-colors duration-300 flex items-center"

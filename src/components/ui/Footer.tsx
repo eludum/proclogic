@@ -100,12 +100,12 @@ export default function Footer() {
             </div>
             <div>
               <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">
-                Open Source
+                open-source
               </h3>
               <ul
                 role="list"
                 className="mt-6 space-y-4"
-                aria-label="Quick links Open Source"
+                aria-label="Quick links open-source"
               >
                 {navigation.opensource.map((item) => (
                   <li key={item.name} className="w-fit">

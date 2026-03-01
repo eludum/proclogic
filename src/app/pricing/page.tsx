@@ -13,7 +13,7 @@ import {
   RiNotificationLine,
   RiSearchLine,
   RiSubtractLine,
-  RiTimeLine
+  RiArrowRightUpLine
 } from "@remixicon/react";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -37,71 +37,48 @@ interface Plan {
 
 const plans: Plan[] = [
   {
-    name: "Starter",
-    price: "€89",
-    regularPrice: "€178",
-    yearlyPrice: "€81",
-    yearlyRegularPrice: "€162",
+    name: "Self-hosted",
+    price: "Gratis",
+    regularPrice: "",
+    yearlyPrice: "Gratis",
+    yearlyRegularPrice: "",
     description:
-      "Voor bedrijven die regelmatig inschrijven op aanbestedingen.",
-    capacity: ["Onbeperkt aantal gebruikers", "Direct starten"],
+      "Host ProcLogic zelf op je eigen infrastructuur. Volledige controle en transparantie.",
+    capacity: ["Open-source software", "Volledig gratis"],
     features: [
-      "Chat met Procy",
-      "Aanbevelingen op maat",
-      "AI samenvatting van publicaties",
-      "Geavanceerde zoekmachine",
-      "Verlopende aanbestedingen bekijken",
+      "Alle features inbegrepen",
+      "Geen limieten of restricties",
+      "Volledige toegang tot broncode",
+      "Zelf te hosten op eigen servers",
+      "Community support via GitHub",
     ],
     isRecommended: false,
     isCustom: false,
-    ctaLink: "/contact",
-    ctaText: "Ga door met Starter",
-    priceid_monthly: "price_1RBOldABaZbvY9eV10z06R9u",
-    priceid_yearly: "price_1RBOldABaZbvY9eV50sLUqke",
+    ctaLink: "https://github.com/eludum/proclogic_api",
+    ctaText: "Bekijk op GitHub",
   },
   {
-    name: "Team",
-    price: "€189",
-    regularPrice: "€378",
-    yearlyPrice: "€170",
-    yearlyRegularPrice: "€340",
+    name: "Managed",
+    price: "€100",
+    regularPrice: "",
+    yearlyPrice: "€100",
+    yearlyRegularPrice: "",
     description:
-      "Uitgebreide mogelijkheden voor teams die meerdere aanbestedingen volgen.",
-    capacity: ["Onbeperkt aantal gebruikers", "Premium ondersteuning"],
+      "Volledig beheerde cloud oplossing. Direct aan de slag zonder technische setup.",
+    capacity: ["Onbeperkt aantal gebruikers", "Premium support"],
     features: [
-      "Alles uit Starter",
-      "AI samenvatting van alle bestanden",
-      "Concurrentieanalyse",
-      "Overzichtsbord",
-      "Werkruimtes (binnenkort)",
+      "Alle features inbegrepen",
+      "Geen limieten of restricties",
+      "Automatische updates",
+      "Gehost en beheerd door ons",
+      "Premium ondersteuning",
     ],
     isRecommended: true,
     isCustom: false,
     ctaLink: "/contact",
-    ctaText: "Ga door met Team",
-    priceid_monthly: "price_1RBOldABaZbvY9eV3bL67Ilo",
-    priceid_yearly: "price_1RBOldABaZbvY9eVKg26Nqmm",
-  },
-  {
-    name: "Custom",
-    price: "Op maat",
-    regularPrice: "",
-    yearlyPrice: "Op maat",
-    yearlyRegularPrice: "",
-    description:
-      "Enterprise-oplossing voor grotere organisaties met specifieke wensen.",
-    capacity: ["Onbeperkt aantal gebruikers", "Persoonlijke accountmanager"],
-    features: [
-      "Alles uit Team",
-      "API-integratie",
-      "Op maat ontwikkelde AI-modellen",
-      "SLA-garanties",
-      "Uitgebreide analysemogelijkheden",
-    ],
-    isRecommended: false,
-    isCustom: true,
-    ctaLink: "/contact",
-    ctaText: "Contacteer sales",
+    ctaText: "Start met Managed",
+    priceid_monthly: "price_1RBOldABaZbvY9eV10z06R9u",
+    priceid_yearly: "price_1RBOldABaZbvY9eV10z06R9u",
   },
 ];
 
@@ -118,87 +95,69 @@ interface Section {
 
 const sections: Section[] = [
   {
-    name: "Zoeken & weergave",
+    name: "Functionaliteiten",
     features: [
       {
         name: "Zoeken op titel en beschrijving",
         tooltip: "Doorzoek aanbestedingen op relevante trefwoorden en beschrijvingen.",
-        plans: { "Starter": true, "Team": true, "Custom": true },
+        plans: { "Self-hosted": true, "Managed": true },
       },
       {
         name: "Bekijk actieve aanbestedingen",
         tooltip: "Zie alle aanbestedingen die momenteel actief zijn.",
-        plans: { "Starter": true, "Team": true, "Custom": true },
+        plans: { "Self-hosted": true, "Managed": true },
       },
       {
         name: "Documenten bekijken",
         tooltip: "Toegang tot de documenten die bij aanbestedingen worden geleverd.",
-        plans: { "Starter": "Alle documenten", "Team": "Alle documenten", "Custom": "Alle documenten" },
+        plans: { "Self-hosted": "Onbeperkt", "Managed": "Onbeperkt" },
       },
-      {
-        name: "Deadlines en sectoren",
-        tooltip: "Bekijk belangrijke deadlines en sectorcategorieën.",
-        plans: { "Starter": true, "Team": true, "Custom": true },
-      },
-    ],
-  },
-  {
-    name: "AI & Intelligentie",
-    features: [
       {
         name: "AI samenvatting beschrijving",
         tooltip: "Laat AI de belangrijkste punten uit de beschrijving halen.",
-        plans: { "Starter": true, "Team": true, "Custom": true },
+        plans: { "Self-hosted": true, "Managed": true },
       },
       {
         name: "AI samenvatting alle documenten",
         tooltip: "AI verwerkt en vat alle documenten samen voor een compleet overzicht.",
-        plans: { "Team": true, "Custom": true },
+        plans: { "Self-hosted": true, "Managed": true },
       },
       {
         name: "Aanbevelingen op maat",
         tooltip: "Krijg persoonlijke aanbevelingen die passen bij uw bedrijfsprofiel.",
-        plans: { "Starter": true, "Team": true, "Custom": true },
+        plans: { "Self-hosted": true, "Managed": true },
       },
       {
         name: "Concurrentieanalyse",
         tooltip: "Inzicht in wat concurrenten hebben gewonnen en voor welk bedrag.",
-        plans: { "Team": true, "Custom": true },
-      },
-      {
-        name: "Op maat ontwikkelde AI-modellen",
-        tooltip: "Specifiek voor uw sector aangepaste AI-modellen.",
-        plans: { "Custom": true },
-      },
-    ],
-  },
-  {
-    name: "Werkproces",
-    features: [
-      {
-        name: "Updates via dashboard",
-        tooltip: "Updates ontvangen over aangepaste aanbestedingen, nieuwe aanbevelingen en naderende deadlines.",
-        plans: { "Starter": true, "Team": true, "Custom": true },
-      },
-      {
-        name: "Dagelijkse relevante publicaties",
-        tooltip: "AI selecteert dagelijks de meest relevante aanbestedingen voor u.",
-        plans: { "Starter": "Onbeperkt", "Team": "Onbeperkt", "Custom": "Onbeperkt" },
+        plans: { "Self-hosted": true, "Managed": true },
       },
       {
         name: "Werkruimtes",
         tooltip: "Organiseer uw werk in aparte werkruimtes voor verschillende projecten.",
-        plans: { "Team": true, "Custom": true },
+        plans: { "Self-hosted": true, "Managed": true },
       },
       {
-        name: "Interne documenten koppelen",
-        tooltip: "Voeg interne documenten zoals prijslijsten toe aan aanbestedingen.",
-        plans: { "Team": true, "Custom": true },
+        name: "API-integratie",
+        tooltip: "Volledige toegang tot de API voor custom integraties.",
+        plans: { "Self-hosted": true, "Managed": true },
+      },
+    ],
+  },
+  {
+    name: "Hosting & Beheer",
+    features: [
+      {
+        name: "Hosting locatie",
+        plans: { "Self-hosted": "Eigen servers", "Managed": "Beheerd voor u" },
       },
       {
-        name: "Aangepaste workflows",
-        tooltip: "Creëer workflows specifiek voor uw organisatie.",
-        plans: { "Custom": true },
+        name: "Automatische updates",
+        plans: { "Self-hosted": "Handmatig", "Managed": "Automatisch" },
+      },
+      {
+        name: "Back-ups",
+        plans: { "Self-hosted": "Zelf te configureren", "Managed": "Dagelijks automatisch" },
       },
     ],
   },
@@ -206,24 +165,22 @@ const sections: Section[] = [
     name: "Ondersteuning",
     features: [
       {
+        name: "Community support",
+        tooltip: "Hulp via GitHub issues en discussies.",
+        plans: { "Self-hosted": true, "Managed": true },
+      },
+      {
+        name: "Technische ondersteuning",
+        tooltip: "Direct contact met ons team via email.",
+        plans: { "Self-hosted": "Best effort basis", "Managed": "Premium ondersteuning" },
+      },
+      {
         name: "Onboarding & training",
-        plans: { "Starter": "€99 (optioneel)", "Team": "€99 (optioneel)", "Custom": "Aangepast" },
+        plans: { "Self-hosted": "Via documentatie", "Managed": "Persoonlijk" },
       },
       {
         name: "Gebruikers",
-        plans: { "Starter": "Onbeperkt", "Team": "Onbeperkt", "Custom": "Onbeperkt" },
-      },
-      {
-        name: "Profielconfiguratie",
-        plans: { "Starter": "Basis", "Team": "Geavanceerd", "Custom": "Op maat" },
-      },
-      {
-        name: "SLA-garanties",
-        plans: { "Custom": true },
-      },
-      {
-        name: "Persoonlijke accountmanager",
-        plans: { "Custom": true },
+        plans: { "Self-hosted": "Onbeperkt", "Managed": "Onbeperkt" },
       },
     ],
   },
@@ -235,11 +192,6 @@ export default function Pricing() {
   // Calculate prices based on billing period
   const getPlanPrice = (plan: Plan) => {
     return yearly ? plan.yearlyPrice : plan.price;
-  };
-
-  // Get regular price (for strike-through)
-  const getRegularPrice = (plan: Plan) => {
-    return yearly ? plan.yearlyRegularPrice : plan.regularPrice;
   };
 
   // Get the correct price ID based on the billing period
@@ -260,28 +212,22 @@ export default function Pricing() {
       >
         <div className="text-center">
           <h1 className="mt-2 inline-block bg-gradient-to-br from-astral-700 to-astral-500 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-astral-400 dark:to-astral-300">
-            Onze plannen groeien met je mee
+            Open-source & Transparant
           </h1>
           <p className="mt-6 max-w-2xl mx-auto text-lg text-gray-700 dark:text-gray-400">
-            Wij bieden verschillende abonnementen aan die je helpen bij het winnen van overheidsopdrachten.
-            Kies het abonnement dat het beste bij je budget past en laat het met je bedrijf meegroeien.
+            ProcLogic is volledig open-source. Host het zelf of gebruik onze managed service.
+            Geen verborgen kosten, geen limieten, volledige transparantie.
           </p>
         </div>
 
 
-        {/* Gratis zoekfunctie banner */}
-        <div className="mt-3 bg-astral-50 p-4 rounded-lg border border-astral-200 dark:bg-astral-900/20 dark:border-astral-800">
-          <p className="font-medium text-astral-800 dark:text-astral-200">
-            <span className="underline decoration-2 decoration-astral-400">Nieuw</span>: Begin direct met onze <Link href="https://app.proclogic.be/search" className="font-bold underline">gratis zoekfunctie</Link> zonder account!
-          </p>
-        </div>
-
-
-        {/* Early Bird Banner */}
-        <div className="mt-6 bg-yellow-50 p-4 rounded-lg border border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800">
-          <p className="font-medium text-yellow-800 dark:text-yellow-200 flex items-center">
-            <RiTimeLine className="w-5 h-5 mr-2" />
-            <span><span className="font-bold">Early Bird Deal:</span> Profiteer nu van 50% korting op alle abonnementen. Beperkte tijd beschikbaar!</span>
+        {/* Open-source Banner */}
+        <div className="mt-6 bg-green-50 p-4 rounded-lg border border-green-200 dark:bg-green-900/20 dark:border-green-800">
+          <p className="font-medium text-green-800 dark:text-green-200">
+            <span className="underline decoration-2 decoration-green-400">Open-source</span>: Bekijk onze code op <Link href="https://github.com/eludum/proclogic_api" className="font-bold underline inline-flex items-center gap-1" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <RiArrowRightUpLine className="w-4 h-4" />
+            </Link> en draag bij aan het project!
           </p>
         </div>
       </section>
@@ -322,9 +268,6 @@ export default function Pricing() {
             )}
           >
             Jaarlijks
-            <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300">
-              10% korting
-            </span>
           </button>
         </div>
       </section>
@@ -339,7 +282,7 @@ export default function Pricing() {
           animationFillMode: "backwards",
         }}
       >
-        <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-2 max-w-4xl mx-auto">
           {plans.map((plan, planIdx) => (
             <div key={planIdx} className="mt-6 flex flex-col h-full">
               {/* Plan header with recommended banner */}
@@ -365,45 +308,31 @@ export default function Pricing() {
                 </div>
               )}
 
-              <div className="mx-auto max-w-md flex flex-col h-full">
+              <div className="mx-auto max-w-md flex flex-col h-full w-full">
                 <div className="flex-grow">
                   {/* Plan name */}
                   <h2 className="mt-6 text-sm font-semibold text-gray-900 dark:text-gray-50">
                     {plan.name}
                   </h2>
 
-                  {/* Price display with early bird discount */}
+                  {/* Price display */}
                   <div className="mt-3 flex flex-col">
-                    {!plan.isCustom && (
-                      <div className="flex items-center gap-x-2 mb-1">
-                        <span className="text-sm font-medium text-gray-500 dark:text-gray-400 line-through">
-                          {getRegularPrice(plan)}
-                        </span>
-                        <span className="text-xs px-2 py-0.5 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 rounded-full">
-                          50% korting
-                        </span>
-                      </div>
-                    )}
-
-                    {plan.isCustom && (
-                      <div className="flex items-center gap-x-2 mb-1">
-                        <span className="text-xs px-2 py-0.5 dark:bg-yellow-900/30 dark:text-yellow-300 rounded-full">
-                          <br />
-                        </span>
-                      </div>
-                    )}
-
                     <div className="flex items-center gap-x-3">
                       <span className="text-5xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">
                         {getPlanPrice(plan)}
                       </span>
-                      {!plan.isCustom && (
+                      {plan.name === "Managed" && (
                         <div className="text-xs text-gray-600 dark:text-gray-400">
-                          per {yearly ? "maand, jaarlijks betaald" : "maand, maandelijks betaald"} <br /> excl. BTW
+                          per maand <br /> excl. BTW
                         </div>
                       )}
                     </div>
                   </div>
+
+                  {/* Plan description */}
+                  <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
+                    {plan.description}
+                  </p>
 
                   {/* Plan features */}
                   <ul
@@ -449,18 +378,17 @@ export default function Pricing() {
                     ))}
                   </ul>
                 </div>
-                {/* CTA Button - Using form submission */}
+                {/* CTA Button */}
                 <div className="mt-8">
-                  {plan.isCustom ? (
+                  {plan.name === "Self-hosted" ? (
                     <Button
-                      onClick={() => window.location.href = plan.ctaLink}
+                      onClick={() => window.open(plan.ctaLink, "_blank")}
                       className="w-full justify-center"
                     >
                       {plan.ctaText}
                     </Button>
                   ) : (
                     <form action="/api/checkout_sessions" method="POST">
-                      {/* Hidden input to pass the price ID */}
                       <input type="hidden" name="priceId" value={getPriceId(plan) || ''} />
                       <Button
                         type="submit"
@@ -495,18 +423,8 @@ export default function Pricing() {
                 >
                   {plan.name}
                 </h2>
-                {!plan.isCustom && (
-                  <p className="text-sm font-normal text-gray-500 dark:text-gray-400 line-through">
-                    {yearly ? plan.yearlyRegularPrice : plan.regularPrice} {yearly ? " / maand (jaarlijks)" : " / per maand"}
-                  </p>
-                )}
                 <p className="text-sm font-normal text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  {yearly ? plan.yearlyPrice : plan.price} {!plan.isCustom && (yearly ? " / maand (jaarlijks)" : " / per maand")}
-                  {!plan.isCustom && (
-                    <span className="text-xs px-2 py-0.5 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 rounded-full">
-                      50% korting
-                    </span>
-                  )}
+                  {yearly ? plan.yearlyPrice : plan.price} {plan.name === "Managed" && " / per maand"}
                 </p>
 
               </div>
@@ -559,10 +477,9 @@ export default function Pricing() {
             <table className="w-full table-fixed border-separate border-spacing-0 text-left">
               <caption className="sr-only">Vergelijking van abonnementen</caption>
               <colgroup>
-                <col className="w-2/5" />
-                <col className="w-1/5" />
-                <col className="w-1/5" />
-                <col className="w-1/5" />
+                <col className="w-1/2" />
+                <col className="w-1/4" />
+                <col className="w-1/4" />
               </colgroup>
               <thead className="sticky top-28">
                 <tr>
@@ -587,18 +504,8 @@ export default function Pricing() {
                       >
                         {plan.name}
                       </div>
-                      {!plan.isCustom && (
-                        <div className="text-sm font-normal text-gray-500 dark:text-gray-400 line-through mb-1">
-                          {yearly ? plan.yearlyRegularPrice : plan.regularPrice}
-                        </div>
-                      )}
                       <div className="flex items-center text-sm font-normal text-gray-600 dark:text-gray-400">
                         {yearly ? plan.yearlyPrice : plan.price}
-                        {!plan.isCustom && (
-                          <span className="ml-2 text-xs px-2 py-0.5 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 rounded-full">
-                            50% korting
-                          </span>
-                        )}
                       </div>
                     </th>
                   ))}
@@ -610,7 +517,7 @@ export default function Pricing() {
                     <tr>
                       <th
                         scope="colgroup"
-                        colSpan={4}
+                        colSpan={3}
                         className={cx(
                           sectionIdx === 0 ? "pt-14" : "pt-10",
                           "border-b border-gray-100 pb-4 text-base font-semibold leading-6 text-gray-900 dark:border-gray-800 dark:text-gray-50",

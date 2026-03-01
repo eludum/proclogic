@@ -30,8 +30,8 @@ const features = [
   },
   {
     icon: Code2,
-    title: "100% Open Source",
-    description: "Volledig transparant en open source platform. Vertrouw op code die iedereen kan inspecteren, bijdragen en verbeteren. Geen vendor lock-in, volledige controle.",
+    title: "100% open-source",
+    description: "Volledig transparant en open-source platform. Vertrouw op code die iedereen kan inspecteren, bijdragen en verbeteren. Geen vendor lock-in, volledige controle.",
   },
 ]
 
