@@ -1,5 +1,5 @@
 import { RiChatSmile2Line } from '@remixicon/react'
-import { Building2, CalendarClock, FileCheck, Search, TrendingUp } from 'lucide-react'
+import { Building2, CalendarClock, FileCheck, Search, TrendingUp, Code2 } from 'lucide-react'
 
 
 const features = [
@@ -32,6 +32,11 @@ const features = [
     icon: TrendingUp,
     title: "Efficiënter proces",
     description: "Stel gerichtere offertes op met een hogere slaagkans dan traditionele methoden, dankzij de krachtige inzichten van ons platform.",
+  },
+  {
+    icon: Code2,
+    title: "100% Open Source",
+    description: "Volledig transparant en open source platform. Vertrouw op code die iedereen kan inspecteren, bijdragen en verbeteren. Geen vendor lock-in, volledige controle.",
   },
 ]
 
