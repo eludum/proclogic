@@ -12,10 +12,8 @@ import {
   RiInformationLine,
   RiNotificationLine,
   RiSearchLine,
-  RiSubtractLine,
-  RiArrowRightUpLine
+  RiSubtractLine
 } from "@remixicon/react";
-import Link from "next/link";
 import { Fragment } from "react";
 
 interface Plan {
