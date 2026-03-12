@@ -302,8 +302,8 @@ export default function RecommendationsPage() {
 
                                             <div className="flex items-center justify-between mb-3">
                                                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${rec.urgency === 'high' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400' :
-                                                        rec.urgency === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
-                                                            'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-400'
+                                                    rec.urgency === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
+                                                        'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-400'
                                                     }`}>
                                                     {rec.urgency === 'high' ? 'Urgent' : rec.urgency === 'medium' ? 'Normaal' : 'Ruim de tijd'}
                                                 </span>
@@ -390,8 +390,8 @@ export default function RecommendationsPage() {
                                                             </span>
                                                         )}
                                                         <span className={`px-2 py-1 text-xs font-medium rounded-full ${rec.urgency === 'high' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400' :
-                                                                rec.urgency === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
-                                                                    'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-400'
+                                                            rec.urgency === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
+                                                                'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-400'
                                                             }`}>
                                                             {rec.urgency === 'high' ? 'Urgent' : rec.urgency === 'medium' ? 'Normaal' : 'Ruim de tijd'}
                                                         </span>
@@ -949,8 +949,8 @@ export default function RecommendationsPage() {
                                 </Button>
                             </Link>
                             <div className="text-center">
-                                <div className="text-sm text-gray-600 dark:text-gray-400">Starter plan vanaf:</div>
-                                <div className="text-xl font-bold text-gray-900 dark:text-white">€89<span className="text-sm font-normal">/maand</span></div>
+                                <div className="text-sm text-gray-600 dark:text-gray-400">Managed plan:</div>
+                                <div className="text-xl font-bold text-gray-900 dark:text-white">€100<span className="text-sm font-normal">/maand</span></div>
                             </div>
                         </div>
                     </div>
