@@ -308,7 +308,7 @@ export default function Pricing() {
                       </span>
                       {plan.name === "Managed" && (
                         <div className="text-xs text-gray-600 dark:text-gray-400">
-                          per maand <br /> excl. BTW
+                          {yearly ? "per jaar" : "per maand"} <br /> excl. BTW
                         </div>
                       )}
                     </div>
@@ -409,7 +409,7 @@ export default function Pricing() {
                   {plan.name}
                 </h2>
                 <p className="text-sm font-normal text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                  {yearly ? plan.yearlyPrice : plan.price} {plan.name === "Managed" && " / per maand"}
+                  {yearly ? plan.yearlyPrice : plan.price} {plan.name === "Managed" && (yearly ? " / per jaar" : " / per maand")}
                 </p>
 
               </div>
