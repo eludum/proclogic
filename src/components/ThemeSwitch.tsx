@@ -1,9 +1,10 @@
 "use client"
+import { useIsHydrated } from "@/lib/use-is-hydrated"
 import { cx, focusRing } from "@/lib/utils"
 import * as RadioGroupPrimitives from "@radix-ui/react-radio-group"
 import { RiComputerLine, RiMoonLine, RiSunLine } from "@remixicon/react"
 import { useTheme } from "next-themes"
-import React, { useEffect, useState } from "react"
+import React from "react"
 
 // Based on Tremor Raw RadioGroup [v0.0.0]
 
@@ -59,12 +60,8 @@ RadioGroupItem.displayName = "RadioGroupItem"
 export { RadioGroup, RadioGroupItem }
 
 const ThemeSwitch = () => {
-  const [mounted, setMounted] = useState(false)
+  const mounted = useIsHydrated()
   const { theme, setTheme } = useTheme()
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   if (!mounted) {
     return null
