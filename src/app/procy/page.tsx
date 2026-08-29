@@ -428,7 +428,7 @@ export default function ProcyPage() {
                                     Bij elke aanbesteding kun je Procy de gunningendatabank laten doorzoeken naar
                                     opdrachten die er echt op lijken. Hij zoekt met eigen zoektermen, leest wat hij
                                     vindt en schrijft per resultaat op waaróm het lijkt — inhoudelijk, niet omdat
-                                    de CPV-code toevallig gelijk is. Dat kost ongeveer anderhalve minuut, dus je
+                                    de CPV-code toevallig gelijk is. Dat kost ongeveer een minuut, dus je
                                     start het zelf; daarna staat het er meteen.
                                 </p>
                             </div>
