@@ -473,23 +473,24 @@ export default function AnalysePage() {
                                 <div className="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg">
                                     <Zap className="w-6 h-6 text-yellow-600 dark:text-yellow-400" />
                                 </div>
-                                <h3 className="text-lg font-semibold ml-3 text-gray-900 dark:text-white">AI-Gedreven Inzichten</h3>
+                                <h3 className="text-lg font-semibold ml-3 text-gray-900 dark:text-white">AI met toegang tot de data</h3>
                             </div>
                             <p className="text-gray-600 dark:text-gray-400 mb-4">
-                                Onze AI analyseert patronen en geeft je slimme aanbevelingen voor betere resultaten.
+                                Procy doorzoekt dezelfde gunningendatabank als deze analysepagina, en beantwoordt je vragen
+                                met echte dossiers in plaats van een schatting.
                             </p>
                             <div className="space-y-2">
                                 <div className="flex items-center text-sm">
                                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                                    <span className="text-gray-600 dark:text-gray-400">Voorspellende analyse</span>
+                                    <span className="text-gray-600 dark:text-gray-400">Vergelijkbare gunningen bij elke opdracht</span>
                                 </div>
                                 <div className="flex items-center text-sm">
                                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                                    <span className="text-gray-600 dark:text-gray-400">Anomalie detectie</span>
+                                    <span className="text-gray-600 dark:text-gray-400">Wie wint wat, en voor welk bedrag</span>
                                 </div>
                                 <div className="flex items-center text-sm">
                                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                                    <span className="text-gray-600 dark:text-gray-400">Slimme aanbevelingen</span>
+                                    <span className="text-gray-600 dark:text-gray-400">Elk antwoord met bron en link</span>
                                 </div>
                             </div>
                         </div>
@@ -744,11 +745,11 @@ export default function AnalysePage() {
                             },
                             {
                                 question: "Welke sectoren worden gedekt door de analytics?",
-                                answer: "We dekken alle sectoren waarin publieke aanbestedingen plaatsvinden: bouw, IT, energie, transport, diensten, consultancy, en meer. Onze database bevat contracten alle Belgische overheidsorganisaties."
+                                answer: "We dekken alle sectoren waarin publieke aanbestedingen plaatsvinden: bouw, IT, energie, transport, diensten, consultancy, en meer. Onze database bevat contracten van alle Belgische overheidsorganisaties."
                             },
                             {
-                                question: "Welke sectoren worden gedekt door de analytics?",
-                                answer: "We dekken alle sectoren waarin publieke aanbestedingen plaatsvinden: bouw, IT, energie, transport, diensten, consultancy, en meer. Onze database bevat contracten alle Belgische overheidsorganisaties."
+                                question: "Hoe worden vergelijkbare gunningen bepaald?",
+                                answer: "Bij elke aanbesteding doorzoekt Procy de gunningendatabank op zoek naar opdrachten die er echt op lijken: hij vergelijkt de inhoud van het bestek, niet alleen de CPV-code of de aanbestedende dienst. Per resultaat zie je hoe sterk het overeenkomt en waarom. Alles wat je te zien krijgt is een bestaand dossier."
                             },
                             {
                                 question: "Kan ik analytics combineren met mijn interne bedrijfsdata?",

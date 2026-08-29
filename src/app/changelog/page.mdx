@@ -1,3 +1,48 @@
+<ChangelogEntry version="v0.6" date="28 augustus 2026">
+## Procy krijgt toegang tot de databank
+
+Tot nu kende Procy alleen de aanbesteding die je open had staan. Vroeg je naar
+vergelijkbare opdrachten of naar wat zulk werk doorgaans kost, dan antwoordde hij
+uit het hoofd. Dat is voorbij: Procy doorzoekt nu live onze volledige databank van
+Belgische aanbestedingen en gunningen.
+
+### Vergelijkbare gunningen, nu echt gezocht
+
+In v0.3 kozen we vergelijkbare gunningen op basis van CPV-code, aanbestedende dienst
+en regio. Dat werkte, maar het keek nooit naar de *inhoud* van een opdracht — twee
+totaal verschillende werken bij dezelfde stad scoorden hoger dan hetzelfde werk bij
+een andere stad.
+
+- **Inhoudelijke vergelijking**: Procy leest titel en beschrijving en zoekt zelf verder tot hij genoeg gevonden heeft
+- **Een score die klopt**: het matchpercentage is nu een echte inschatting van gelijkenis, geen opgeteld puntentotaal
+- **Uitleg per resultaat**: bij elke gunning staat in één zin waarom ze vergelijkbaar is
+- **Altijd echte dossiers**: Procy mag alleen opdrachten tonen die hij effectief in de databank terugvond
+
+### Nieuwe vragen die Procy nu beantwoordt
+
+- "Wie wint dit soort opdrachten meestal?"
+- "Wat is de gemiddelde gunningswaarde in deze sector?"
+- "Welke aanbestedende diensten kopen dit het vaakst aan?"
+- "Lopen er nu nog gelijkaardige opdrachten?"
+
+Elk antwoord komt met de opdracht erbij, inclusief link, zodat je het zelf kan nakijken.
+
+### Uitgebreidere analyse
+
+De gunninganalyse is uitgebreid met opsplitsingen per sector, regio, winnaar,
+leverancier en aanbestedende dienst, plus een tijdlijn van gegunde waarde. Zoeken
+in gunningen kijkt voortaan ook in de titel en de beschrijving, niet enkel in
+organisatienamen.
+
+### Bugfixes
+
+- Titels van opdrachten werden op sommige plaatsen als beschrijving weergegeven
+- Bij het bijwerken van een aankondiging konden percelen hun titel en beschrijving verliezen
+- De sectie "Vergelijkbare gunningen" toont nu een laadindicator en een duidelijke melding wanneer er niets gevonden wordt
+- Links in een gesprek met Procy zijn nu aanklikbaar
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v0.5" date="29 oktober 2025">
 ## Verbeterde AI & Performance
 

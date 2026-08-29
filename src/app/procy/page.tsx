@@ -116,12 +116,12 @@ export default function ProcyPage() {
             description: 'Strategische aanbevelingen voor het winnen van contracten',
             example: "Wat is de beste benadering voor deze energiebesparende renovatie?"
         },
-        // { 
-        //     id: 'research', 
-        //     label: 'Concurrent research', 
-        //     description: 'Inzicht in concurrenten en marktpositie',
-        //     example: "Wie zijn mijn belangrijkste concurrenten in de bouwsector in Vlaanderen?"
-        // }
+        {
+            id: 'research',
+            label: 'Markt- en concurrentieonderzoek',
+            description: 'Wie wint wat, voor welke bedragen, in jouw sector en regio',
+            example: "Wie zijn mijn belangrijkste concurrenten in de bouwsector in Vlaanderen?"
+        }
     ];
 
     // const quickStats = [
@@ -143,7 +143,9 @@ export default function ProcyPage() {
                         </h1>
                         <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
                             Je persoonlijke AI assistent voor publieke aanbestedingen. <br></br>
-                            Analyseer documenten, schrijf offertes en win meer contracten met intelligente ondersteuning.
+                            Procy doorzoekt live de volledige databank van Belgische aanbestedingen en gunningen —
+                            vraag naar vergelijkbare opdrachten, marktprijzen of wie het meestal wint, en krijg antwoorden
+                            met bronvermelding in plaats van een inschatting.
                         </p>
 
                         {/* Quick Action Buttons */}
@@ -713,6 +715,10 @@ export default function ProcyPage() {
 
                     <div className="space-y-6">
                         {[
+                            {
+                                question: "Waar haalt Procy zijn cijfers vandaan?",
+                                answer: "Uit onze eigen databank van Belgische aanbestedingen en gunningen. Procy doorzoekt die live tijdens het gesprek: hij zoekt zelf, verfijnt zijn zoekopdracht en baseert zijn antwoord op wat hij effectief terugvindt. Elke opdracht of gunning die hij noemt is een echt dossier met een link, zodat je het zelf kan nakijken. Vindt hij niets, dan zegt hij dat — hij verzint geen resultaten."
+                            },
                             {
                                 question: "Hoe intelligent is Procy vergeleken met ChatGPT?",
                                 answer: "Procy is specifiek getraind voor overheidsopdrachten en kent alle relevante wetgeving, procedures en terminologie. Terwijl ChatGPT algemene kennis heeft, is Procy gespecialiseerd in overheidsopdrachten en kan veel nauwkeurigere en relevantere antwoorden geven voor dit domein."
