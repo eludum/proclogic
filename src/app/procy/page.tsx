@@ -4,7 +4,10 @@ import { Button } from '@/components/Button';
 import { RiSendPlaneLine } from '@remixicon/react';
 import {
     ArrowRight,
+    BarChart3,
+    Building2,
     CheckCircle, Clock,
+    Database,
     Eye,
     FileSearch,
     FileText,
@@ -12,7 +15,9 @@ import {
     MessageSquare,
     PenTool,
     Play,
+    Search,
     Shield,
+    Sparkles,
     Target
 } from 'lucide-react';
 import Link from 'next/link';
@@ -320,6 +325,114 @@ export default function ProcyPage() {
                             </div>
                         </div>
 
+                    </div>
+                </div>
+            </section>
+
+            {/* What Procy can actually look up. Deliberately concrete: these map to
+                real queries he runs against the database, not aspirational copy. */}
+            <section className="py-16 px-4">
+                <div className="max-w-6xl mx-auto">
+                    <div className="text-center mb-12">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-astral-50 dark:bg-astral-900/30 text-astral-700 dark:text-astral-300 text-sm font-medium mb-4">
+                            <Database className="w-4 h-4" />
+                            Leest de databank, verzint niets
+                        </div>
+                        <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
+                            Wat Procy voor je kan opzoeken
+                        </h2>
+                        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                            Procy stelt zelf zoekopdrachten op en voert ze uit op de databank van Belgische
+                            aanbestedingen en gunningen. Elk antwoord verwijst naar echte records — geen
+                            samenvatting uit het hoofd van een taalmodel.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-astral-100 dark:bg-astral-900/30 rounded-lg">
+                                    <Search className="w-6 h-6 text-astral-600 dark:text-astral-400" />
+                                </div>
+                                <h3 className="text-lg font-semibold ml-3 text-gray-900 dark:text-white">Opdrachten zoeken</h3>
+                            </div>
+                            <p className="text-gray-600 dark:text-gray-400 mb-4">
+                                Zoeken op inhoud, sector, regio, bedrag of deadline — in lopende aanbestedingen
+                                én in afgesloten gunningen.
+                            </p>
+                            <div className="space-y-2">
+                                {["Volledige tekst, niet alleen de titel", "CPV-codes en NUTS-regio's", "Deadlines die eraan komen"].map((t) => (
+                                    <div key={t} className="flex items-center text-sm">
+                                        <CheckCircle className="w-4 h-4 text-green-500 mr-2 shrink-0" />
+                                        <span className="text-gray-600 dark:text-gray-400">{t}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-astral-100 dark:bg-astral-900/30 rounded-lg">
+                                    <BarChart3 className="w-6 h-6 text-astral-600 dark:text-astral-400" />
+                                </div>
+                                <h3 className="text-lg font-semibold ml-3 text-gray-900 dark:text-white">Marktcijfers opvragen</h3>
+                            </div>
+                            <p className="text-gray-600 dark:text-gray-400 mb-4">
+                                Wat wordt er in jouw sector gegund, aan wie, en voor welke bedragen — met de
+                                evolutie over de tijd.
+                            </p>
+                            <div className="space-y-2">
+                                {["Gunningen per sector en per regio", "Wie wint er het vaakst", "Bedragen en trends per periode"].map((t) => (
+                                    <div key={t} className="flex items-center text-sm">
+                                        <CheckCircle className="w-4 h-4 text-green-500 mr-2 shrink-0" />
+                                        <span className="text-gray-600 dark:text-gray-400">{t}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-astral-100 dark:bg-astral-900/30 rounded-lg">
+                                    <Building2 className="w-6 h-6 text-astral-600 dark:text-astral-400" />
+                                </div>
+                                <h3 className="text-lg font-semibold ml-3 text-gray-900 dark:text-white">Organisaties natrekken</h3>
+                            </div>
+                            <p className="text-gray-600 dark:text-gray-400 mb-4">
+                                Opzoeken wat een aanbestedende dienst uitschrijft, of waar een concurrent
+                                eerder gewonnen heeft.
+                            </p>
+                            <div className="space-y-2">
+                                {["Profiel van kopers en winnaars", "Geschiedenis per organisatie", "Gekoppeld aan je eigen bedrijfsprofiel"].map((t) => (
+                                    <div key={t} className="flex items-center text-sm">
+                                        <CheckCircle className="w-4 h-4 text-green-500 mr-2 shrink-0" />
+                                        <span className="text-gray-600 dark:text-gray-400">{t}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* The opt-in deep comparison. Honest about the wait, because it is
+                        the reason the feature is a button instead of automatic. */}
+                    <div className="mt-8 rounded-xl border border-astral-200 dark:border-astral-900/50 bg-gradient-to-br from-astral-50 to-white dark:from-astral-950/40 dark:to-slate-900 p-6 sm:p-8">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-astral-100 dark:border-astral-900/50 shrink-0 w-fit">
+                                <Sparkles className="w-6 h-6 text-astral-600 dark:text-astral-400" />
+                            </div>
+                            <div>
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                                    Vergelijkbare gunningen, met uitleg
+                                </h3>
+                                <p className="text-gray-600 dark:text-gray-400">
+                                    Bij elke aanbesteding kun je Procy de gunningendatabank laten doorzoeken naar
+                                    opdrachten die er echt op lijken. Hij zoekt met eigen zoektermen, leest wat hij
+                                    vindt en schrijft per resultaat op waaróm het lijkt — inhoudelijk, niet omdat
+                                    de CPV-code toevallig gelijk is. Dat kost ongeveer anderhalve minuut, dus je
+                                    start het zelf; daarna staat het er meteen.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
