@@ -4,7 +4,9 @@
 // which is the direct equivalent of the old { "extends": "next/core-web-vitals" }.
 import coreWebVitals from "eslint-config-next/core-web-vitals";
 
-export default [
+const config = [
   ...coreWebVitals,
   { ignores: [".next/**", "node_modules/**", "next-env.d.ts"] },
 ];
+
+export default config;
