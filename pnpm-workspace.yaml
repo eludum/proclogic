@@ -1,0 +1,10 @@
+# Not a workspace definition — pnpm reads its build-script policy from here.
+#
+# pnpm 10+ refuses to run a dependency's install scripts unless it is listed,
+# and since 11 an unlisted one is a hard `ERR_PNPM_IGNORED_BUILDS` failure
+# rather than a warning. `eslint-config-next` 16.3 pulls `unrs-resolver`, which
+# compiles a native resolver at install time, so without this every
+# `pnpm install` (and therefore `pnpm lint`, which checks dep status first)
+# exits 1. Mirrors the same file in the ml-tech frontend.
+allowBuilds:
+  unrs-resolver: true
