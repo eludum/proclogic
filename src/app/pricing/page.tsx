@@ -131,11 +131,6 @@ const sections: Section[] = [
         plans: { "Self-hosted": true, "Managed": true },
       },
       {
-        name: "Werkruimtes",
-        tooltip: "Organiseer uw werk in aparte werkruimtes voor verschillende projecten.",
-        plans: { "Self-hosted": true, "Managed": true },
-      },
-      {
         name: "API-integratie",
         tooltip: "Volledige toegang tot de API voor custom integraties.",
         plans: { "Self-hosted": true, "Managed": true },
