@@ -1,3 +1,10 @@
+import type { Metadata } from "next"
+
+// Unlinked template leftover — keep it out of the index.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+}
+
 export default function Layout({
   children,
 }: Readonly<{

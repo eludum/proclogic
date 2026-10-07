@@ -1,3 +1,9 @@
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/changelog" },
+}
+
 import Balancer from "react-wrap-balancer"
 
 export default function Layout({
