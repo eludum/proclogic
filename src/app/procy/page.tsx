@@ -917,7 +917,7 @@ export default function ProcyPage() {
                             </Link>
                             <div className="text-center">
                                 <div className="text-sm text-gray-600 dark:text-gray-400">Managed plan:</div>
-                                <div className="text-xl font-bold text-gray-900 dark:text-white">€100<span className="text-sm font-normal">/maand</span></div>
+                                <div className="text-xl font-bold text-gray-900 dark:text-white">€79<span className="text-sm font-normal">/maand</span></div>
                             </div>
                         </div>
                     </div>

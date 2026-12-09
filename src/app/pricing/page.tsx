@@ -48,6 +48,7 @@ const plans: Plan[] = [
       "Geen limieten of restricties",
       "Volledige toegang tot broncode",
       "Zelf te hosten op eigen servers",
+      "API en MCP-server voor AI-agents",
       "Community support via GitHub",
     ],
     isRecommended: false,
@@ -57,9 +58,9 @@ const plans: Plan[] = [
   },
   {
     name: "Managed",
-    price: "€100",
+    price: "€79",
     regularPrice: "",
-    yearlyPrice: "€1200",
+    yearlyPrice: "€790",
     yearlyRegularPrice: "",
     description:
       "Volledig beheerde cloud oplossing. Direct aan de slag zonder technische setup.",
@@ -69,14 +70,17 @@ const plans: Plan[] = [
       "Geen limieten of restricties",
       "Automatische updates",
       "Gehost en beheerd door ons",
+      "AI-agents verbinden met OAuth, zonder setup",
+      "Agentgebruik inbegrepen, zonder meter",
+      "Accounts aanmaken via de API",
       "Premium ondersteuning",
     ],
     isRecommended: true,
     isCustom: false,
     ctaLink: "/contact",
     ctaText: "Start met Managed",
-    priceid_monthly: "price_1T6IkhABaZbvY9eVzt3U6Ncr",
-    priceid_yearly: "price_1T6Im2ABaZbvY9eV7MQFa0JT",
+    priceid_monthly: "price_1UkhLqABaZbvY9eVXKS4PPd4",
+    priceid_yearly: "price_1UkhLqABaZbvY9eVEVKPYkcv",
   },
 ];
 
@@ -134,6 +138,36 @@ const sections: Section[] = [
         name: "API-integratie",
         tooltip: "Volledige toegang tot de API voor custom integraties.",
         plans: { "Self-hosted": true, "Managed": true },
+      },
+    ],
+  },
+  {
+    name: "AI-agents & API",
+    features: [
+      {
+        name: "MCP-server voor Claude, ChatGPT en andere agents",
+        tooltip: "Je agent doorzoekt aanbestedingen en gunningen met dezelfde tools als Procy.",
+        plans: { "Self-hosted": true, "Managed": true },
+      },
+      {
+        name: "Inloggen via OAuth",
+        tooltip: "De agent vindt zelf waar hij moet aanmelden. Jij geeft één keer toestemming.",
+        plans: { "Self-hosted": "Zelf te configureren", "Managed": "Werkt meteen" },
+      },
+      {
+        name: "Accounts aanmaken via de API",
+        tooltip: "Een agent of partner maakt een bedrijfsprofiel en API-sleutel aan met één call.",
+        plans: { "Self-hosted": "Zelf te beheren", "Managed": "Door ons beheerd" },
+      },
+      {
+        name: "Live gebruiksmeting",
+        tooltip: "Elke API-call, MCP-tool en elk AI-antwoord van een agent wordt geteld.",
+        plans: { "Self-hosted": true, "Managed": true },
+      },
+      {
+        name: "Betalen per gebruik",
+        tooltip: "Gebruik door agents wordt live doorgegeven aan de facturatie.",
+        plans: { "Self-hosted": "Met je eigen Stripe", "Managed": "Geregeld" },
       },
     ],
   },
@@ -386,6 +420,59 @@ export default function Pricing() {
         </div>
       </section>
 
+
+      {/* Pay per use for AI agents */}
+      <section
+        id="agent-pricing"
+        aria-labelledby="agent-pricing-title"
+        className="mx-auto mt-20 max-w-4xl rounded-xl bg-gray-400/5 p-6 ring-1 ring-inset ring-gray-200 sm:p-8 dark:ring-gray-800"
+      >
+        <h2
+          id="agent-pricing-title"
+          className="text-lg font-semibold text-gray-900 dark:text-gray-50"
+        >
+          Alleen een AI-agent? Betaal per gebruik
+        </h2>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          Geen abonnement en geen vaste kost. Je agent maakt zelf een account aan en
+          krijgt elke maand een gratis tegoed. Daarna betaal je enkel wat hij gebruikt.
+          Bij Managed is agentgebruik inbegrepen.
+        </p>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-800">
+                <th className="py-2 pr-4 font-medium text-gray-900 dark:text-gray-50">Gebruik</th>
+                <th className="py-2 pr-4 font-medium text-gray-900 dark:text-gray-50">Gratis per maand</th>
+                <th className="py-2 font-medium text-gray-900 dark:text-gray-50">Daarna, excl. BTW</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-700 dark:text-gray-300">
+              <tr className="border-b border-gray-100 dark:border-gray-900">
+                <td className="py-2 pr-4">API-call</td>
+                <td className="py-2 pr-4 tabular-nums">1.000</td>
+                <td className="py-2 tabular-nums">€0,002 per call</td>
+              </tr>
+              <tr className="border-b border-gray-100 dark:border-gray-900">
+                <td className="py-2 pr-4">MCP-tool (zoeken, gunningen, statistieken)</td>
+                <td className="py-2 pr-4 tabular-nums">250</td>
+                <td className="py-2 tabular-nums">€0,01 per call</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4">AI-antwoord van Procy</td>
+                <td className="py-2 pr-4 tabular-nums">25</td>
+                <td className="py-2 tabular-nums">€0,08 per antwoord</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <a
+          href="/agents"
+          className="mt-6 inline-block text-sm font-medium text-astral-600 hover:text-astral-700 dark:text-astral-400"
+        >
+          Zo koppel je je agent →
+        </a>
+      </section>
 
       {/* plan details (xs-lg)*/}
       <section

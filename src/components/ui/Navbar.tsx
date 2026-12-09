@@ -3,7 +3,7 @@
 import { siteConfig } from "@/app/siteConfig"
 import useScroll from "@/lib/use-scroll"
 import { cx } from "@/lib/utils"
-import { RiArrowDownSLine, RiBarChart2Line, RiChatSmile2Line, RiCloseLine, RiMenuLine, RiSearchLine } from "@remixicon/react"
+import { RiArrowDownSLine, RiBarChart2Line, RiChatSmile2Line, RiCloseLine, RiMenuLine, RiRobot2Line, RiSearchLine } from "@remixicon/react"
 import Link from "next/link"
 import React from "react"
 import { Logo } from "../../../public/Logo"
@@ -65,6 +65,13 @@ export function Navigation() {
       icon: <RiBarChart2Line className="w-5 h-5" />,
 
       description: "Inzicht in toegekende aanbestedingen"
+    },
+    {
+      name: "AI-agents & API",
+      href: "/agents",
+      icon: <RiRobot2Line className="w-5 h-5" />,
+
+      description: "Koppel Claude, ChatGPT of je eigen agent"
     }
   ]
 
@@ -72,7 +79,7 @@ export function Navigation() {
     <header
       className={cx(
         "fixed inset-x-3 top-4 z-50 mx-auto flex max-w-6xl transform-gpu animate-slide-down-fade justify-center rounded-xl border border-transparent px-3 py-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1.03)] will-change-transform",
-        open === true ? (mobileProductOpen ? "h-90 overflow-hidden" : "h-58 overflow-hidden") : "h-16",
+        open === true ? (mobileProductOpen ? "h-101 overflow-hidden" : "h-58 overflow-hidden") : "h-16",
         scrolled || open === true
           ? "backdrop-blur-nav max-w-6xl border-gray-100 bg-white/80 shadow-xl shadow-black/5 dark:border-white/15 dark:bg-black/70"
           : "bg-white/0 dark:bg-gray-950/0",

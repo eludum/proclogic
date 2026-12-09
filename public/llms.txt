@@ -1,0 +1,30 @@
+# ProcLogic
+
+> Open-source (MIT) platform for Belgian public procurement: open tenders, awarded contracts (gunningen), buyers, winners and contract values. Usable by people at app.proclogic.be and by AI agents through an MCP server and a REST API.
+
+ProcLogic builds its own procurement database: it collects Belgian publications and award notices, links and enriches them (buyers, winners, values, CPV, regions), summarises tender documents with AI and matches tenders to a company profile. Self-host it for free, or use the managed service at proclogic.be.
+
+## For AI agents
+
+- MCP server (Streamable HTTP): https://api.proclogic.be/mcp
+- Agent manifest (auth, provisioning, billing in one document): https://api.proclogic.be/.well-known/agent.json
+- OAuth 2.1 protected resource metadata: https://api.proclogic.be/.well-known/oauth-protected-resource
+- Authentication: OAuth with dynamic client registration (the user consents once), or an API key (`Authorization: Bearer plk_...`)
+- Account provisioning: `POST /provisioning/signup` with the user's OAuth token creates the company profile and returns an API key
+- Billing: `GET /billing/plans`, `POST /billing/checkout` returns a payment link for a human; usage (API requests, MCP tool calls, AI messages) is metered in real time; `GET /billing/usage`
+- Pricing (EUR, excl. VAT): pay per use with no base fee. Each month the first 1,000 API requests, 250 MCP tool calls and 25 AI answers are free, then EUR 0.002, EUR 0.01 and EUR 0.08 each. Managed (EUR 79/month or EUR 790/year) includes agent use. Self-hosting is free.
+- Free, unauthenticated search: `GET https://api.proclogic.be/publications/free/search/?search_term=...`
+
+## Main MCP tools
+
+- search_publications, get_publication, find_similar_publications, publications_with_upcoming_deadlines
+- search_awards, get_award, award_market_stats, awards_by_sector, awards_by_region, awards_by_winner, awards_by_buyer, awards_timeseries, find_similar_awards
+- search_organisations, get_organisation_profile, lookup_cpv, lookup_nuts
+- get_my_company_profile, my_publications
+
+## Docs
+
+- [AI agents page (Dutch)](https://www.proclogic.be/agents)
+- [API source and agent access documentation](https://github.com/eludum/proclogic_api#agent-access)
+- [Pricing: self-hosted (free) vs managed](https://www.proclogic.be/pricing)
+- [Changelog](https://www.proclogic.be/changelog)

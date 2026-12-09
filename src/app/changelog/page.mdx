@@ -1,3 +1,39 @@
+<ChangelogEntry version="v0.7" date="9 december 2026">
+## ProcLogic werkt nu ook voor AI-agents
+
+Je kan ProcLogic nu koppelen aan Claude, ChatGPT, Cursor of je eigen AI-agent. De
+agent doorzoekt dezelfde databank als Procy: lopende aanbestedingen, gunningen,
+kopers en winnaars, telkens met een link naar de bron.
+
+### Inloggen zonder sleutels over te tikken
+
+Voeg `https://api.proclogic.be/mcp` toe als connector. De agent vindt zelf waar hij
+moet aanmelden (OAuth). Jij logt één keer in en geeft toestemming.
+
+### Een account aanmaken via de API
+
+Na die toestemming maakt de agent met één call je bedrijfsprofiel en een eigen
+API-sleutel aan. Je kan sleutels beperken tot alleen lezen en ze op elk moment
+intrekken. Partners kunnen accounts aanmaken met een beheerderssleutel.
+
+### Betalen per gebruik
+
+Gebruik door agents wordt live gemeten. Elke maand zijn 1.000 API-calls, 250
+MCP-tools en 25 AI-antwoorden gratis. Daarna betaal je €0,002, €0,01 en €0,08 per
+stuk, zonder vaste kost. De agent kan zelf een betaallink aanvragen.
+
+### Managed wordt goedkoper
+
+Managed kost voortaan €79 per maand of €790 per jaar (was €100 en €1.200), en
+agentgebruik zit erbij inbegrepen.
+
+### Open source, zoals altijd
+
+Dit zit allemaal in de open-source code. Bij self-hosting koppel je het aan je eigen
+login en (optioneel) je eigen Stripe. Bij Managed werkt het meteen. Meer op de
+[pagina over AI-agents](/agents).
+</ChangelogEntry>
+
 <ChangelogEntry version="v0.6" date="28 augustus 2026">
 ## Procy krijgt toegang tot de databank
 
