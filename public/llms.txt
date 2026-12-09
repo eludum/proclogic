@@ -2,7 +2,7 @@
 
 > Open-source (MIT) platform for Belgian public procurement: open tenders, awarded contracts (gunningen), buyers, winners and contract values. Usable by people at app.proclogic.be and by AI agents through an MCP server and a REST API.
 
-ProcLogic ingests publications from the Belgian e-Procurement platform (BOSA), summarises tender documents with AI and matches tenders to a company profile. Self-host it for free, or use the managed service at proclogic.be.
+ProcLogic builds its own procurement database: it collects Belgian publications and award notices, links and enriches them (buyers, winners, values, CPV, regions), summarises tender documents with AI and matches tenders to a company profile. Self-host it for free, or use the managed service at proclogic.be.
 
 ## For AI agents
 
@@ -12,6 +12,7 @@ ProcLogic ingests publications from the Belgian e-Procurement platform (BOSA), s
 - Authentication: OAuth with dynamic client registration (the user consents once), or an API key (`Authorization: Bearer plk_...`)
 - Account provisioning: `POST /provisioning/signup` with the user's OAuth token creates the company profile and returns an API key
 - Billing: `GET /billing/plans`, `POST /billing/checkout` returns a payment link for a human; usage (API requests, MCP tool calls, AI messages) is metered in real time; `GET /billing/usage`
+- Pricing (EUR, excl. VAT): pay per use with no base fee. Each month the first 1,000 API requests, 250 MCP tool calls and 25 AI answers are free, then EUR 0.002, EUR 0.01 and EUR 0.08 each. Managed (EUR 79/month or EUR 790/year) includes agent use. Self-hosting is free.
 - Free, unauthenticated search: `GET https://api.proclogic.be/publications/free/search/?search_term=...`
 
 ## Main MCP tools

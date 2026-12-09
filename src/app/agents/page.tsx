@@ -24,7 +24,7 @@ const steps = [
   {
     icon: CreditCard,
     title: "Betalen per gebruik",
-    text: "Elke API-call, elke MCP-tool en elk AI-antwoord wordt live geteld en meteen doorgegeven aan de facturatie. De agent kan zelf een betaallink aanvragen; jij betaalt en hij werkt verder.",
+    text: "Elke maand gratis: 1.000 API-calls, 250 MCP-tools en 25 AI-antwoorden. Daarna €0,002, €0,01 en €0,08 per stuk, live geteld. De agent vraagt zelf een betaallink aan; jij betaalt en hij werkt verder.",
   },
 ]
 
@@ -61,7 +61,8 @@ const comparison: [string, string, string][] = [
   ["Accounts aanmaken via de API", "Inbegrepen, zelf beheren", "Inbegrepen, wij beheren"],
   ["Live gebruiksmeting", "Lokaal, zichtbaar via /billing/usage", "Lokaal en live naar facturatie"],
   ["Facturatie per gebruik", "Optioneel, met je eigen Stripe", "Geregeld"],
-  ["Toegang tot de BOSA-data", "Eigen API-toegang aanvragen bij BOSA", "Geregeld"],
+  ["De ProcLogic-databank (verrijkt, gelinkt en gemodelleerd)", "Zelf opbouwen met de open-source scraper", "Inbegrepen"],
+  ["Prijs", "Gratis", "€79 per maand, agentgebruik inbegrepen"],
 ]
 
 export default function AgentsPage() {

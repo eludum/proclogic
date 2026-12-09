@@ -10,6 +10,16 @@ export async function POST(request: Request) {
     const formData = await request.formData();
     const priceId = formData.get('priceId') as string;
 
+    // Only the Managed plans are sold here. Agent (pay-per-use) checkout goes
+    // through the API's POST /billing/checkout, which links it to a company.
+    const allowedPrices = [
+      'price_1UkhLqABaZbvY9eVXKS4PPd4', // Managed, EUR 79 / month
+      'price_1UkhLqABaZbvY9eVEVKPYkcv', // Managed, EUR 790 / year
+    ];
+    if (!allowedPrices.includes(priceId)) {
+      return NextResponse.json({ error: 'Unknown plan' }, { status: 400 });
+    }
+
     // Create Checkout Sessions from body params
     const session = await stripe.checkout.sessions.create({
       line_items: [
