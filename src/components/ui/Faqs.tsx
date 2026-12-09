@@ -15,8 +15,12 @@ const faqs = [
     answer: "ProcLogic gebruikt AI-technologie om je bedrijfsprofiel te vergelijken met beschikbare aanbestedingen. Het systeem analyseert factoren zoals je sector, regio, activiteiten en accreditaties om een matchpercentage te berekenen. Aanbestedingen met een hoge match worden automatisch aanbevolen in je dashboard."
   },
   {
-    question: "Wat is het verschil tussen 'starter' en 'team' abonnement?",
-    answer: "Het 'starter' abonnement geeft je toegang tot de kernfunctionaliteiten, waaronder het vinden van aanbestedingen via standaardfilters en het opslaan van interessante kansen. Met het 'team' abonnement krijg je extra functies zoals diepgaande AI-analyses van documenten en prioritaire ondersteuning."
+    question: "Wat is het verschil tussen self-hosted en Managed?",
+    answer: "De software is dezelfde. ProcLogic is volledig open source, dus je kan alles zelf hosten zonder iets te betalen. Bij Managed hosten en beheren wij het voor je, met automatische updates en back-ups. Daarnaast is alles voor AI-agents al ingesteld: inloggen via OAuth, accounts aanmaken via de API en betalen per gebruik."
+  },
+  {
+    question: "Kan ik ProcLogic koppelen aan mijn eigen AI-agent?",
+    answer: "Ja. ProcLogic heeft een MCP-server op https://api.proclogic.be/mcp. Voeg die URL toe in Claude, ChatGPT, Cursor of je eigen agent en meld je één keer aan. Daarna kan de agent zelf aanbestedingen zoeken, gunningen vergelijken en concurrenten opvolgen. Hij kan ook zelf een account en een API-sleutel aanmaken, en betaalt per gebruik. Meer info vind je op de pagina over AI-agents."
   },
   {
     question: "Wat kan ik verwachten tijdens een onboarding?",

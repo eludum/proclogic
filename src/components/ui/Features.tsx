@@ -1,5 +1,5 @@
 import { RiChatSmile2Line } from '@remixicon/react'
-import { CalendarClock, FileCheck, Search, TrendingUp, Code2 } from 'lucide-react'
+import { Bot, CalendarClock, FileCheck, Search, Code2 } from 'lucide-react'
 
 
 const features = [
@@ -24,14 +24,16 @@ const features = [
     description: "Ontvang dagelijks relevante overheidsopdrachten die perfect aansluiten bij je bedrijfsprofiel, zodat je nooit een deadline mist.",
   },
   {
-    icon: TrendingUp,
-    title: "Efficiënter proces",
-    description: "Stel gerichtere offertes op met een hogere slaagkans dan traditionele methoden, dankzij de krachtige inzichten van ons platform.",
+    icon: Bot,
+    title: "Klaar voor AI-agents",
+    description: "Koppel Claude, ChatGPT of je eigen agent via MCP en OAuth. Je agent kan zelf een account aanmaken en betaalt per gebruik. Lees meer op de pagina over AI-agents.",
+    href: "/agents",
   },
   {
     icon: Code2,
     title: "100% open-source",
-    description: "Volledig transparant en open-source platform. Vertrouw op code die iedereen kan inspecteren, bijdragen en verbeteren. Geen vendor lock-in, volledige controle.",
+    description: "Alle code is open source onder de MIT-licentie, ook de API voor agents. Iedereen kan ze nakijken en verbeteren, en je kan ze zelf hosten. Je zit nergens aan vast.",
+    href: "https://github.com/eludum/proclogic_api",
   },
 ]
 
@@ -66,6 +68,14 @@ export default function Features() {
             <p className="mt-2 text-base text-gray-600 dark:text-gray-400">
               {feature.description}
             </p>
+            {feature.href && (
+              <a
+                href={feature.href}
+                className="mt-4 inline-block text-sm font-medium text-astral-600 hover:text-astral-700 dark:text-astral-400"
+              >
+                Meer info →
+              </a>
+            )}
           </div>
         ))}
       </div>

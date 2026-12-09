@@ -7,6 +7,7 @@ const routes = [
   "/analytics",
   "/procy",
   "/recommendations",
+  "/agents",
   "/changelog",
   "/contact",
   "/privacy",
